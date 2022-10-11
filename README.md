@@ -1,5 +1,5 @@
 # takuzu-06e
-Loris Pineaud -> loris.pineaud@etu.u-bordeaux.fr
+
 
 
 
