@@ -10,7 +10,7 @@ target_link_libraries(game_text game m)
 
 
 #test Loris Pineaud
-add_test(test_lopineaud_dummy ./test_test_lopineaud_dummy)
+add_test(test_lopineaud_dummy ./test_lopineaud_dummy)
 
 #test Yanis Mahdi
 
