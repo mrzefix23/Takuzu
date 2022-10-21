@@ -16,6 +16,6 @@ target_link_libraries(game_text game m)
 add_test(test_lopineaud_dummy ./test_lopineaud_dummy)
 
 #test Yanis Mahdi
-
+add_test(game_test_ymahdi001 ./game_test_ymahdi001 dummy)
 
 #test Nolan Boillot
