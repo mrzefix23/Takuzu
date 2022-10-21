@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 2.6)
 project(src C)
+enable_testing()
 
 set(CMAKE_VERBOSE_MAKEFILE ON)
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
@@ -13,6 +14,7 @@ target_link_libraries(game_text game m)
 add_test(test_lopineaud_dummy ./test_lopineaud_dummy)
 
 #test Yanis Mahdi
-add_test(game_test_ymahdi001 ./game_test_ymahdi001 dummy)
+add_test(test_ymahdi001_dummy ./test_ymahdi001_dummy)
+add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
 
 #test Nolan Boillot
