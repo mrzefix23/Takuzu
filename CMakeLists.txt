@@ -14,8 +14,8 @@ target_link_libraries(game_text game m)
 
 
 #test Loris Pineaud
-add_test(test_lopineaud_dummy ./test_lopineaud_dummy)
-
+add_test(game_test_lopineaud_dummy ./game_test_lopineaud dummy)
+add_executable(game_test_lopineaud game_test_lopineaud.c)
 #test Yanis Mahdi
 add_test(test_ymahdi001_dummy ./test_ymahdi001_dummy)
 add_executable(game_test_ymahdi001 game_test_ymahdi001.c)

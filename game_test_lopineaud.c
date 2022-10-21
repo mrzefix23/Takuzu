@@ -1,6 +1,14 @@
+#define __USE_GNU
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+
 /* ********** TEST DUMMY ********** */
 
-bool test_dummy(){
+bool test_dummy(void){
     return true;
 }
 
@@ -22,7 +30,7 @@ int main(int argc, char *argv[])
   // start test
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
   bool ok = false;
-  if (strcmp("init_free", argv[1]) == 0)
+  if (strcmp("dummy", argv[1]) == 0)
     ok = test_dummy();
   else
   {
