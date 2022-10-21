@@ -1,6 +1,6 @@
 /* ********** TEST DUMMY ********** */
 
-void test_dummy(){
+bool test_dummy(){
     return true;
 }
 

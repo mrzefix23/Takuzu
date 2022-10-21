@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 2.6)
 project(src C)
 
+include(CTest)
+enable_testing()
+
 set(CMAKE_VERBOSE_MAKEFILE ON)
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 link_directories(${CMAKE_SOURCE_DIR})
