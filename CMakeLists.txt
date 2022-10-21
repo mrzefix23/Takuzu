@@ -8,3 +8,11 @@ link_directories(${CMAKE_SOURCE_DIR})
 add_executable(game_text game_text.c game.h game_aux.h)
 target_link_libraries(game_text game m)
 
+
+#test Loris Pineaud
+add_test(test_lopineaud_dummy ./test_test_lopineaud_dummy)
+
+#test Yanis Mahdi
+
+
+#test Nolan Boillot
