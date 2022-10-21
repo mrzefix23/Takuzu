@@ -5,7 +5,6 @@
 #include <string.h>
 
 
-
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(void){
