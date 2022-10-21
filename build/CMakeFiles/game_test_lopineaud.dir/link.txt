@@ -1,1 +1,0 @@
-/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/game_test_lopineaud.dir/game_test_lopineaud.c.o -o game_test_lopineaud   -L/autofs/unityaccount/cremi/ymahdi001/takuzu-06e 
