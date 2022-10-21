@@ -1,0 +1,1 @@
+/usr/bin/cc -std=c99 -g -Wall -rdynamic CMakeFiles/game_test_ymahdi001.dir/game_test_ymahdi001.c.o -o game_test_ymahdi001   -L/autofs/unityaccount/cremi/ymahdi001/takuzu-06e 

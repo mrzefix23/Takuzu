@@ -1,0 +1,18 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/autofs/unityaccount/cremi/ymahdi001/takuzu-06e/game_test_ymahdi001.c
+stdlib.h
+-
+stdio.h
+-
+stdbool.h
+-
+string.h
+-
+

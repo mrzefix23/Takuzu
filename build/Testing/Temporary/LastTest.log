@@ -1,0 +1,35 @@
+Start testing: Oct 21 16:57 CEST
+----------------------------------------------------------
+1/2 Testing: test_lopineaud_dummy
+1/2 Test: test_lopineaud_dummy
+Command: "/autofs/unityaccount/cremi/ymahdi001/takuzu-06e/build/game_test_lopineaud" "dummy"
+Directory: /autofs/unityaccount/cremi/ymahdi001/takuzu-06e/build
+"test_lopineaud_dummy" start time: Oct 21 16:57 CEST
+Output:
+----------------------------------------------------------
+=> Start test "dummy"
+Test "dummy" finished: SUCCESS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_lopineaud_dummy" end time: Oct 21 16:57 CEST
+"test_lopineaud_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_ymahdi001_dummy
+2/2 Test: test_ymahdi001_dummy
+Command: "/autofs/unityaccount/cremi/ymahdi001/takuzu-06e/build/game_test_ymahdi001" "dummy"
+Directory: /autofs/unityaccount/cremi/ymahdi001/takuzu-06e/build
+"test_ymahdi001_dummy" start time: Oct 21 16:57 CEST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_ymahdi001_dummy" end time: Oct 21 16:57 CEST
+"test_ymahdi001_dummy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 21 16:57 CEST
