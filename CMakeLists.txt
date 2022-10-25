@@ -27,13 +27,14 @@ add_test(game_check_move)
 #test Yanis Mahdi
 add_test(test_ymahdi001_dummy ./game_test_ymahdi001 dummy)
 add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
-add_test(game_new)
-add_test(game_new_empty)
-add_test(game_copy)
-add_test(game_equal)
-add_test(game_delete)
-add_test(game_set_square)
-add_test(game_get_square)
+
+add_test(test_ymahdi001_game_new ./game_test_ymahdi001 game_new )
+add_test(test_ymahdi001_game_new_empty ./game_test_ymahdi001 game_new_empty )
+add_test(test_ymahdi001_game_copy ./game_test_ymahdi001 game_copy )
+add_test(test_ymahdi001_game_equal ./game_test_ymahdi001 game_equal )
+add_test(test_ymahdi001_game_delete ./game_test_ymahdi001 game_delete )
+add_test(test_ymahdi001_game_set_square ./game_test_ymahdi001 game_set_square)
+add_test(test_ymahdi001_game_get_square ./game_test_ymahdi001 game_get_square)
 
 #test Nolan Boillot
 #add_test(game_play_move)
