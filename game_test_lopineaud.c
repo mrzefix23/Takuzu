@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
+#include "game_aux.h"
 
 /* ********** TEST DUMMY ********** */
 
@@ -14,37 +16,95 @@ bool test_dummy(){
 /* ********** TEST game_get_number ********** */
 
 bool test_game_get_number(){
-  return true;
+  game g = game_default();
+  game_play_move(g, 0 , 0 , S_ZERO);
+  bool test1 = game_get_number(g, 0, 1)==1;
+  bool test2 = game_get_number(g, 0, 2)==0;
+  bool test3 = game_get_number(g, 0, 0)==0;
+  bool test4 = game_get_number(g, 1, 0)==-1;
+  game_delete(g);
+  if(test1 && test2 && test3 && test4){
+    return true;
+  }
 }
 
 /* ********** TEST game_get_next_square ********** */
 bool test_game_get_next_square(){
-  return true;
+  game g = game_default();
+  game_play_move(g, 1 , 2 , S_ONE);
+  game_play_move(g, 2 , 3 , S_ZERO);
+  bool test1 = game_get_next_square(g, 2, 2,RIGHT,1)==S_ZERO;
+  bool test2 = game_get_next_square(g, 2, 2,LEFT,1)==S_IMMUTABLE_ZERO;
+  bool test3 = game_get_next_square(g, 2, 2,DOWN,2)==S_IMMUTABLE_ONE;
+  bool test4 = game_get_next_square(g, 2, 2,UP,1)==S_ONE;
+  bool test5 = game_get_next_square(g, 2, 2,LEFT,2)==S_EMPTY;
+  game_delete(g);
+  if(test1 && test2 && test3 && test4 && test5){
+    return true;
+  }
 }
 
+ // bool test3 = game_get_next_square(g, 0, 0,RIGHT,3)==0;
 /* ********** TEST game_get_next_number ********** */
 bool test_game_get_next_number(){
-  return true;
+  game g = game_default();
+  game_play_move(g, 1 , 2 , S_ONE);
+  bool test1 = game_get_next_number(g, 2, 2,RIGHT,2)==0;
+  bool test2 = game_get_next_number(g, 2, 2,LEFT,1)==0;
+  bool test3 = game_get_next_number(g, 2, 2,DOWN,2)==1;
+  bool test4 = game_get_next_number(g, 2, 2,UP,1)==1;
+  game_delete(g);
+  if(test1 && test2 && test3 &&test4){
+    return true;
+  }
 }
 
 /* ********** TEST game_is_empty ********** */
 bool test_game_is_empty(){
-  return true;
+  game g = game_default();
+  bool test1 = game_is_empty(g, 0, 0);  // S_EMPTY
+  bool test2 = !game_is_empty(g, 5, 5); // S_IMMUTABLE_ZERO
+  game_delete(g);
+  if (test1 && test2){
+    return true;
+  }
 }
-
 /* ********** TEST game_is_immutable ********** */
 bool test_game_is_immutable(){
-  return true;
+  game g = game_default();
+  bool test1 = !game_is_immutable(g, 0, 0);  // S_EMPTY
+  bool test2 = game_is_immutable(g, 5, 5); // S_IMMUTABLE_ZERO
+  game_delete(g);
+  if (test1 && test2){
+    return true;
+  }
 }
 
 /* ********** TEST game_has_error ********** */
 bool test_game_has_error(){
-  return true;
+  game g = game_default();
+  game_play_move(g, 0 , 0 , S_ZERO);
+  bool test1 = game_has_error(g,0,0)==0;
+  game_play_move(g, 1 , 0 , S_ONE);
+  bool test2 = game_has_error(g,0,1)!=0;
+  game_delete(g);
+  if (test1 && test2){
+    return true;
+  }
 }
 
 /* ********** TEST game_check_move ********** */
 bool test_game_check_move(){
+  game g = game_default();
+  game_play_move(g, 0 , 0 , S_ZERO);
+  bool test1 = game_has_error(g,0,0)==0;
+  bool test2 = game_has_error(g,0,1)!=0;
+  bool test3 = game_has_error(g,0,2)!=0;
+  game_delete(g);
   return true;
+  if (test1 ){
+    return true;
+  }
 }
 
 /* ********** USAGE ********** */

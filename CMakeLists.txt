@@ -12,17 +12,18 @@ link_directories(${CMAKE_SOURCE_DIR})
 add_executable(game_text game_text.c game.h game_aux.h)
 target_link_libraries(game_text game m)
 
-
 #test Loris Pineaud
-#add_test(test_lopineaud_dummy ./game_test_lopineaud dummy)
-#add_executable(game_test_lopineaud game_test_lopineaud.c)
-#add_test(test_lopineaud_game_get_number ./game_test_lopineaud game_get_number)
-#add_test(test_lopineaud_game_get_next_square ./game_test_lopineaud game_get_next_square)
-#add_test(test_lopineaud_game_get_next_number ./game_test_lopineaud game_get_next_number)
-#add_test(test_lopineaud_game_game_is_empty ./game_test_lopineaud game_is_empty)
-#add_test(test_lopineaud_game_game_is_immutable ./game_test_lopineaud game_is_immutable)
-#add_test(test_lopineaud_game_has_error ./game_test_lopineaud game_has_error)
-#add_test(test_lopineaud_game_check_move ./game_test_lopineaud game_check_move)
+add_test(test_lopineaud_dummy ./game_test_lopineaud dummy)
+add_executable(game_test_lopineaud game_test_lopineaud.c game.h game_aux.h)
+target_link_libraries(game_test_lopineaud game m)
+
+add_test(test_lopineaud_game_get_number ./game_test_lopineaud game_get_number)
+add_test(test_lopineaud_game_get_next_square ./game_test_lopineaud game_get_next_square)
+add_test(test_lopineaud_game_get_next_number ./game_test_lopineaud game_get_next_number)
+add_test(test_lopineaud_game_game_is_empty ./game_test_lopineaud game_is_empty)
+add_test(test_lopineaud_game_game_is_immutable ./game_test_lopineaud game_is_immutable)
+add_test(test_lopineaud_game_has_error ./game_test_lopineaud game_has_error)
+add_test(test_lopineaud_game_check_move ./game_test_lopineaud game_check_move)
 
 #test Yanis Mahdi
 add_test(test_ymahdi001_dummy ./game_test_ymahdi001 dummy)
