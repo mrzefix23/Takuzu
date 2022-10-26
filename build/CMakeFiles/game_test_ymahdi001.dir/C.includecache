@@ -1,0 +1,32 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/net/cremi/ymahdi001/takuzu-06e/game.h
+stdbool.h
+-
+
+/net/cremi/ymahdi001/takuzu-06e/game_aux.h
+stdbool.h
+-
+game.h
+/net/cremi/ymahdi001/takuzu-06e/game.h
+
+/net/cremi/ymahdi001/takuzu-06e/game_test_ymahdi001.c
+stdlib.h
+-
+stdio.h
+-
+stdbool.h
+-
+string.h
+-
+game.h
+/net/cremi/ymahdi001/takuzu-06e/game.h
+game_aux.h
+/net/cremi/ymahdi001/takuzu-06e/game_aux.h
+

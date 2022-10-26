@@ -1,0 +1,18 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/net/cremi/ymahdi001/takuzu-06e/game_test_lopineaud.c
+stdbool.h
+-
+stdio.h
+-
+stdlib.h
+-
+string.h
+-
+
