@@ -24,6 +24,8 @@ bool test_game_play_move(){
 /* ********** TEST game_is_over ********** */
 
 bool test_game_is_over(){
+  game g = game_default_solution();
+  game_is_over(g);
   return true;
 }
 
@@ -59,8 +61,7 @@ void usage(int argc, char *argv[])
 
 /* ********** MAIN ROUTINE ********** */
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]){
   if (argc == 1)
     usage(argc, argv);
 
@@ -69,26 +70,23 @@ int main(int argc, char *argv[])
   bool ok = false;
   if (strcmp("dummy", argv[1]) == 0)
     ok = test_dummy();
-  else if(strcmp("game_get_number", argv[1]) == 0){
-    ok = test_game_get_number();
+  else if(strcmp("game_play_move", argv[1]) == 0){
+    ok = test_game_play_move();
   }
-  else if(strcmp("game_get_next_square", argv[1]) == 0){
-    ok = test_game_get_next_square();
+  else if(strcmp("game_is_over", argv[1]) == 0){
+    ok = test_game_is_over();
   }
-  else if(strcmp("game_get_next_number", argv[1]) == 0){
-    ok = test_game_get_next_number();
+  else if(strcmp("game_restart", argv[1]) == 0){
+    ok = test_game_restart();
   }
-  else if(strcmp("game_is_empty", argv[1]) == 0){
-    ok = test_game_is_empty();
+  else if(strcmp("game_print", argv[1]) == 0){
+    ok = test_game_print();
   }
-  else if(strcmp("game_is_immutable", argv[1]) == 0){
-    ok = test_game_is_immutable();
+  else if(strcmp("game_default", argv[1]) == 0){
+    ok = test_game_default();
   }
-  else if(strcmp("game_has_error", argv[1]) == 0){
-    ok = test_game_has_error();
-  }
-  else if(strcmp("game_check_move", argv[1]) == 0){
-    ok = test_game_check_move();
+  else if(strcmp("game_default_solution", argv[1]) == 0){
+    ok = test_game_default_solution();
   }
   else
   {
