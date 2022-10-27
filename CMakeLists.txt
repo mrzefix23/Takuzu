@@ -40,9 +40,13 @@ add_test(test_ymahdi001_game_get_square ./game_test_ymahdi001 game_get_square)
  
 
 #test Nolan Boillot
-#add_test(game_play_move)
-#add_test(game_is_over)
-#add_test(game_restart)
-#add_test(game_print)
-#add_test(game_default)
-#add_test(game_default_solution)
+add_test(test_nboillot_dummy ./game_test_nboillot dummy)
+add_executable(game_test_nboillot game_test_nboillot.c game.h game_aux.h)
+target_link_libraries(game_test_nboillot game m)
+
+#add_test(test_nboillot_game_play_move ./game_test_nboillot game_play_move)
+#add_test(test_nboillot_game_is_over ./game_test_nboillot game_is_over)
+#add_test(test_nboillot_game_restart ./game_test_nboillot game_restart)
+#add_test(test_nboillot_game_print ./game_test_nboillot game_print)
+#add_test(test_nboillot_game_default ./game_test_nboillot game_default)
+#add_test(test_nboillot_game_default_solution ./game_test_nboillot game_default_solution)
