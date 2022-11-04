@@ -17,102 +17,119 @@
     }                                                                                 \
   } while (0)
 
-/**
- * @brief Standard unsigned integer type.
- **/
-typedef unsigned int uint;
-
-/**
- * @brief Size of the default game grid.
- **/
-#define DEFAULT_SIZE 6
-
-typedef enum {
-  S_EMPTY,          /**< an empty square */
-  S_ZERO,           /**< a zero square */
-  S_ONE,            /**< a one square */
-  S_IMMUTABLE_ZERO, /**< an immutable zero square */
-  S_IMMUTABLE_ONE,  /**< an immutable one square */
-} square;
-
-///////////////            !             ////////////
-
 bool test_dummy(){
     return true;
 }
 
 
 //nouveaux tests:
-square* gaame;
+
 bool test_game_new(){
-  game g = game_new(gaame);
-  ASSERT(g);
-  if(g!= NULL){
-    return true;
+  square gamegrid[6][6];
+  for(int i =0;i<6;i++){
+    for(int j = 0;j<6;j++){
+      gamegrid[i][j]= S_EMPTY;
+    }
   }
-  return false;
+  game g = game_new(gamegrid);
+  ASSERT(g);
+  if(g == 0){
+    return false;
+  }
+  game_delete(g);
+  return true;
 }
 
 bool test_game_new_empty(){
-    game game1 = game_new_empty();
-    ASSERT(game1);
-    if(game1 == NULL){
-      return true;
+  game game1 = game_new_empty();
+  for(int i =0;i<6;i++){
+    for(int j = 0;j<6;j++){
+      if (!game_get_square(game1,i,j)==S_EMPTY){
+        return false;
     }
-  return false;
+    }
+  }
+  game_delete(game1);
+  return true;
 }
 
 bool test_game_copy(){
   game game2 = game_default();
-  cgame cgame2 = game_copy(game2);
-  if(game2 == cgame2){
-    return true;
+  game gamecopy = game_copy(game2);
+  for(int i=0;i<DEFAULT_SIZE;i++){
+      for(int j=0;j<DEFAULT_SIZE;j++){
+        if(game_get_square(game2,i,j) != game_get_square(gamecopy,i,j)){
+            return false;
+        }
+        game_delete(game2);
+        game_delete(gamecopy);
+        return true;
+      }
   }
-  return false;
 }
 
 bool test_game_equal(){
   game game1 = game_default();
-  cgame cgame1 = game1;
-  if(game_equal(game1,cgame1)){
-    return true;
+  game game2 = game_default();
+  if(!game_equal(game1,game2)){
+    return false;
   }
-  return false;
+  game_set_square(game1,0,0,S_ONE);
+  game_set_square(game2,0,0,S_ONE);
+  if(!game_equal(game1,game2)){
+    return false;
+  }
+  game_set_square(game1,0,0,S_ZERO);
+  if(game_equal(game1,game2)){
+    return false;
+  }
+  game_delete(game1);
+  game_delete(game2);
+  return true;
 }
 
 bool test_game_delete(){
   game game3 = game_default();
+  ASSERT(game3);
   game_delete(game3);
-  if(game3 == NULL){
-    return true;
-  }
-  return false;
-  
+  return true;
 }
 
 bool test_game_set_square(){
-  game game4 = game_default();
-  ASSERT(game4);
-  uint i, j;
-  square s;
-  square s2;
-
-  game_set_square(game4,i,j,s2);
-  if(s == s2){
-    return true;
+  game game = game_default();
+  ASSERT(game);
+  game_set_square(game,0,0,S_ZERO);
+  if(!game_get_square(game,0,0)==S_ZERO){
+    return false;
   }
-  return false;
+  game_set_square(game,3,1,S_ONE);
+  if(!game_get_square(game,3,1)==S_ONE){
+    return false;
+  }
+  game_set_square(game,4,2,S_ONE);
+  if(game_get_square(game,4,2)==S_EMPTY){
+    return false;
+  }
+  game_delete(game);
+  return true;
 }
 
 bool test_game_get_square(){
-  game game5 = game_default();
-  ASSERT(game5);
-  uint i, j;
-  square s = game_get_square(game5,i,j);
-  if(s != 0){
-    return true;
+  game game = game_default();
+  ASSERT(game);
+  game_set_square(game,2,3,S_ONE);
+  if(!game_get_square(game,2,3)==S_ONE){
+    return false;
   }
-  return false;
+
+  game_set_square(game,3,0,S_ZERO);
+  if(!game_get_square(game,3,0)==S_ZERO){
+    return false;
+  }
+  game_delete(game);
+  return true;
+
+  
 }
 
 void usage(int argc, char *argv[])
@@ -126,7 +143,6 @@ int main(int argc, char *argv[]){
   if (argc == 1){
     usage(argc, argv);
   }
-
   // debut des tests
   bool ok = false;
 
