@@ -18,35 +18,70 @@ bool test_dummy(){
 /* ********** TEST game_play_move ********** */
 
 bool test_game_play_move(){
+  game g = game_default();
+  game_play_move(g, 0 , 0 , S_ZERO);
+  bool test1 = game_get_square(g, 0, 0) == S_ZERO;
+  game_delete(g);
+  if(test1 == 1){
     return true;
+  }
+  return false;
 }
 
 /* ********** TEST game_is_over ********** */
 
 bool test_game_is_over(){
   game g = game_default_solution();
-  game_is_over(g);
-  return true;
+  bool test1 = game_is_over(g)==1;
+  game_play_move(g, 0, 0, S_EMPTY);
+  bool test2 = game_is_over(g)==1;
+  game_delete(g);
+  if(test1 == 1 || test2 == 0){
+    return true;
+  }
+  return false;
 }
 
 /* ********** TEST game_restart ********** */
 bool test_game_restart(){
-  return true;
+  game g = game_default_solution();
+  game_restart(g);
+  bool test1 = game_is_over(g)==1;
+  game_delete(g);
+  if(test1 == 0){
+    return true;
+  }
+  return false;
 }
 
 /* ********** TEST game_print ********** */
 bool test_game_print(){
+  game g = game_default_solution();
+  game_print(g);
+  game_delete(g);
   return true;
 }
 
 /* ********** TEST game_default ********** */
 bool test_game_default(){
-  return true;
+  game g1 = game_default;
+  game g2 = game_default;
+  bool test1 = g1 == g2;
+  if(test1 == 1){
+    return true;
+  }
+  return false;
 }
 
 /* ********** TEST game_default_solution ********** */
 bool test_game_default_solution(){
-  return true;
+  game g = game_default_solution();
+  bool test1 = game_is_over(g)==1;
+  game_delete(g);
+  if(test1 == 1){
+    return true;
+  }
+  return false;
 }
 
 
