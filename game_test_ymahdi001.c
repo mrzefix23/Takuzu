@@ -61,11 +61,14 @@ bool test_game_copy(){
         if(game_get_square(game2,i,j) != game_get_square(gamecopy,i,j)){
             return false;
         }
-        game_delete(game2);
-        game_delete(gamecopy);
-        return true;
       }
   }
+  game_set_square(game2,0,0,S_ONE);
+  if(game_get_square(gamecopy,0,0)==S_ONE){
+    return false;
+  }
+  game_delete(game2);
+  return true;
 }
 
 bool test_game_equal(){
@@ -117,8 +120,16 @@ bool test_game_set_square(){
 bool test_game_get_square(){
   game game = game_default();
   ASSERT(game);
-  game_set_square(game,2,3,S_ONE);
-  if(!game_get_square(game,2,3)==S_ONE){
+  game_set_square(game,2,3,S_ZERO);
+  game_set_square(game,3,2,S_ONE);
+
+  if(!game_get_square(game,2,3)==S_ZERO){
+    game_delete(game);
+    return false;
+  }
+
+  if(!game_get_square(game,3,2)==S_ONE){
+    game_delete(game);
     return false;
   }
 
