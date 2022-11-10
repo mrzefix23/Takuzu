@@ -82,11 +82,11 @@ bool test_game_is_immutable(){
 
 /* ********** TEST game_has_error ********** */
 bool test_game_has_error(){
-  game g = game_default();
-  game_play_move(g, 0 , 0 , S_ZERO);
-  bool test1 = game_has_error(g,0,0)==0;
-  game_play_move(g, 1 , 0 , S_ONE);
-  bool test2 = game_has_error(g,0,1)!=0;
+  game g = game_default_solution();
+  game_play_move(g, 0 , 0 , S_ONE);
+  bool test1 = game_has_error(g,0,0)!=0;
+  game_play_move(g, 0 , 5 , S_ZERO);
+  bool test2 = game_has_error(g,0,5)!=0;
   game_delete(g);
   if (test1 && test2){
     return true;
@@ -96,13 +96,13 @@ bool test_game_has_error(){
 /* ********** TEST game_check_move ********** */
 bool test_game_check_move(){
   game g = game_default();
-  game_play_move(g, 0 , 0 , S_ZERO);
-  bool test1 = game_has_error(g,0,0)==0;
-  bool test2 = game_has_error(g,0,1)!=0;
-  bool test3 = game_has_error(g,0,2)!=0;
+  bool test1 = game_check_move(g,DEFAULT_SIZE,0, S_ZERO)==false;
+  bool test2 = game_check_move(g,0,DEFAULT_SIZE, S_ZERO)==false;
+  bool test3 = game_check_move(g,0,0, S_IMMUTABLE_ZERO)==false;
+  bool test4 = game_check_move(g,5,5, S_ZERO)==false;
   game_delete(g);
   return true;
-  if (test1 ){
+  if (test1 && test2 && test3 && test4){
     return true;
   }
 }
