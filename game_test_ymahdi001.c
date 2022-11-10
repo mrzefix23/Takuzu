@@ -170,10 +170,15 @@ bool test_game_get_square(){
 
   game_set_square(game,0,0,S_EMPTY);
   game_set_square(game,3,2,S_ONE);
+  game_set_square(game,0,1,S_IMMUTABLE_ZERO);
+  game_set_square(game,3,3,S_IMMUTABLE_ONE);
 
   bool test1 = game_get_square(game,0,0) == S_EMPTY;
   bool test2 = game_get_square(game,3,2) == S_ONE;
   bool test3 = game_get_square(game,0,0) != S_ONE;
+  bool test4 = game_get_number(game,0,1) == S_IMMUTABLE_ZERO;
+  bool test5 = game_get_number(game,3,3) == S_IMMUTABLE_ONE;
+  bool test6 = game_get_number(game,0,1) != S_IMMUTABLE_ONE;
 
   if (test1 && test2 && test3){
     game_delete(game);
