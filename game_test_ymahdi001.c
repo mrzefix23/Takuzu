@@ -171,6 +171,12 @@ bool test_game_get_square(){
     game_delete(game);
     return false;
   }
+
+  if(game_get_square(game,0,0)==S_ONE){
+    game_delete(game);
+    return false;
+  }
+
   
   game_delete(game);
   return true;
