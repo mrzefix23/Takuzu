@@ -154,37 +154,31 @@ bool test_game_set_square(){
   return true;
 }
 
-////////////////: TEST_GAME_GET ////////
+
+
+////////////////: TEST_GAME_GET_SQUARE ////////
 
 bool test_game_get_square(){
-  game game = game_default();
+  game game= game_default();
   ASSERT(game);
-  game_set_square(game,0,0,S_ZERO);
+
+  game_set_square(game,0,0,S_EMPTY);
   game_set_square(game,3,2,S_ONE);
 
-  if(!game_get_square(game,0,0)==S_ZERO){
-    game_delete(game);
-    return false;
-  }
+  bool test1 = game_get_square(game,0,0) == S_EMPTY;
+  bool test2 = game_get_square(game,3,2) == S_ONE;
+  bool test3 = !game_get_square(game,0,0) == S_ONE;
 
-  if(!game_get_square(game,3,2)==S_ONE){
+  if (test1 && test2 && test3){
     game_delete(game);
-    return false;
+    return true;
   }
-
-  if(game_get_square(game,0,0)==S_ONE){
-    game_delete(game);
-    return false;
-  }
-
-  
   game_delete(game);
-  return true;
-
+  return false;
 }
 
-void usage(int argc, char *argv[])
-{
+
+void usage(int argc, char *argv[]){
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
 }
