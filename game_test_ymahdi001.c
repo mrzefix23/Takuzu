@@ -22,7 +22,7 @@ bool test_dummy(){
 }
 
 
-//nouveaux tests:
+////nouveaux tests:
 
 bool test_game_new(){
   square gamegrid[6][6];
