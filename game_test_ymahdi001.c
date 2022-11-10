@@ -154,6 +154,8 @@ bool test_game_set_square(){
   return true;
 }
 
+////////////////: TEST_GAME_GET ////////
+
 bool test_game_get_square(){
   game game = game_default();
   ASSERT(game);
@@ -174,10 +176,19 @@ bool test_game_get_square(){
   if(!game_get_square(game,3,0)==S_ZERO){
     return false;
   }
+  game_set_square(game,2,5,S_IMMUTABLE_ZERO);
+  if(!game_get_square(game,2,5)==S_IMMUTABLE_ZERO){
+    return false;
+  }
+
+  game_set_square(game,4,1,S_IMMUTABLE_ONE);
+  if(!game_get_square(game,4,1)==S_IMMUTABLE_ONE){
+    return false;
+  }
+
   game_delete(game);
   return true;
 
-  
 }
 
 void usage(int argc, char *argv[])
