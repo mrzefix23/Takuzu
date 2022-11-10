@@ -24,6 +24,8 @@ bool test_dummy(){
 
 ////nouveaux tests:
 
+///////////// TEST GAME_NEW ///////////////
+
 bool test_game_new(){
   square gamegrid[6][6];
   for(int i =0;i<6;i++){
@@ -52,6 +54,7 @@ bool test_game_new_empty(){
   game_delete(game1);
   return true;
 }
+///////////// TEST GAME_EQUAL ///////////////
 
 bool test_game_copy(){
   game game2 = game_default();
@@ -72,6 +75,7 @@ bool test_game_copy(){
   game_delete(game2);
   return true;
 }
+///////////// TEST GAME_EQUAL ///////////////
 
 bool test_game_equal(){
   game game1 = game_new_empty();
@@ -117,6 +121,8 @@ bool test_game_equal(){
   game_delete(game2);
   return true;
 }
+
+///////////// TEST GAME_DELETE ///////////////
 
 bool test_game_delete(){
   game game3 = game_default();
@@ -167,7 +173,7 @@ bool test_game_get_square(){
 
   bool test1 = game_get_square(game,0,0) == S_EMPTY;
   bool test2 = game_get_square(game,3,2) == S_ONE;
-  bool test3 = !game_get_square(game,0,0) == S_ONE;
+  bool test3 = game_get_square(game,0,0) != S_ONE;
 
   if (test1 && test2 && test3){
     game_delete(game);
