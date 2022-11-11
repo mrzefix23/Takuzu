@@ -32,11 +32,6 @@ bool test_game_play_move(){
 bool test_game_is_over(){
   game g = game_default_solution();
   bool test1 = game_is_over(g)==true;
-  game_play_move(g, 0, 2, S_ZERO);
-  game_play_move(g, 0, 4, S_ONE);
-  bool test2 = game_is_over(g)!=true;
-  game_play_move(g, 0, 2, S_ONE);
-  bool test3 = game_is_over(g)!=true;
   game_delete(g);
   if(test1 ){
     return true;
