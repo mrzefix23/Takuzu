@@ -99,10 +99,11 @@ bool test_game_check_move(){
   bool test1 = game_check_move(g,DEFAULT_SIZE,0, S_ZERO)==false;
   bool test2 = game_check_move(g,0,DEFAULT_SIZE, S_ZERO)==false;
   bool test3 = game_check_move(g,0,0, S_IMMUTABLE_ZERO)==false;
-  bool test4 = game_check_move(g,5,5, S_ZERO)==false;
+  bool test4 = game_check_move(g,0,0, S_IMMUTABLE_ONE)==false;
+  bool test5 = game_check_move(g,5,5, S_ZERO)==false;
   game_delete(g);
   return true;
-  if (test1 && test2 && test3 && test4){
+  if (test1 && test2 && test3 && test4 && test5){
     return true;
   }
 }
