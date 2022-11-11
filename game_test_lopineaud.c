@@ -81,18 +81,21 @@ bool test_game_is_immutable(){
 }
 
 /* ********** TEST game_has_error ********** */
+
+
 bool test_game_has_error(){
   game g = game_default_solution();
-  game_play_move(g, 0 , 0 , S_ONE);
-  bool test1 = game_has_error(g,0,0)!=0;
-  game_play_move(g, 0 , 5 , S_ZERO);
-  bool test2 = game_has_error(g,0,5)!=0;
+  game_play_move(g, 1 , 1 , S_ZERO);
+  game_play_move(g, 1 , 4 , S_ONE);
+  game_play_move(g, 1 , 5 , S_ONE);
+  bool test1 = game_has_error(g,1,1)!=0;
+  game_play_move(g, 1 , 1 , S_ONE);
+  bool test2 = game_has_error(g,1,1)!=0;
   game_delete(g);
   if (test1 && test2){
     return true;
   }
 }
-
 /* ********** TEST game_check_move ********** */
 bool test_game_check_move(){
   game g = game_default();

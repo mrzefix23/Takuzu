@@ -22,24 +22,25 @@ bool test_game_play_move(){
   game_play_move(g, 0 , 0 , S_ZERO);
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
   game_delete(g);
-  if(test1 == 1){
+  if(test1){
     return true;
   }
-  return false;
 }
 
 /* ********** TEST game_is_over ********** */
 
 bool test_game_is_over(){
   game g = game_default_solution();
-  bool test1 = game_is_over(g)==1;
-  game_play_move(g, 0, 0, S_EMPTY);
-  bool test2 = game_is_over(g)==1;
+  bool test1 = game_is_over(g)==true;
+  game_play_move(g, 0, 2, S_ZERO);
+  game_play_move(g, 0, 4, S_ONE);
+  bool test2 = game_is_over(g)!=true;
+  game_play_move(g, 0, 2, S_ONE);
+  bool test3 = game_is_over(g)!=true;
   game_delete(g);
-  if(test1 == 1 || test2 == 0){
+  if(test1 ){
     return true;
   }
-  return false;
 }
 
 /* ********** TEST game_restart ********** */
@@ -51,7 +52,6 @@ bool test_game_restart(){
   if(test1 == 0){
     return true;
   }
-  return false;
 }
 
 /* ********** TEST game_print ********** */
@@ -70,7 +70,6 @@ bool test_game_default(){
   if(test1 == 1){
     return true;
   }
-  return false;
 }
 
 /* ********** TEST game_default_solution ********** */
@@ -81,7 +80,6 @@ bool test_game_default_solution(){
   if(test1 == 1){
     return true;
   }
-  return false;
 }
 
 
