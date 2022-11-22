@@ -4,14 +4,14 @@
 #include "game.h"
 
 void game_print(cgame g){
-
+    return;
 }
 
 game game_default(void){
-
+    return;
 }
 
 game game_default_solution(void){
-    
+    return;
 }
 
