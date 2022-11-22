@@ -10,6 +10,7 @@ set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 link_directories(${CMAKE_SOURCE_DIR})
 
 add_executable(game_text game_text.c game.h game_aux.h)
+add_library(m game.c game_aux.c)
 target_link_libraries(game_text game m)
 
 #test Loris Pineaud
