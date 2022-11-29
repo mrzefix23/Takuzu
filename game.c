@@ -11,6 +11,8 @@ struct game_s{
     square* tab;
 }
 
+
+////////////////////// YANIS //////////////////
 game game_new(square* squares){
     return;
 }
@@ -32,12 +34,24 @@ void game_delete(game g){
 }
 
 void game_set_square(game g, uint i, uint j, square s){
-    return;
+    if(g == NULL || i > g->nb_columns || j > g->nb_lines){
+       fprintf(stderr,"Invalid parameters");
+       exit(EXIT_FAILURE);
+    }
+    g->squares[ i * nb_columns + j] = s;
+
 }
 
 square game_get_square(cgame g, uint i, uint j){
-    return;
+    if(g == NULL || i > g->nb_columns || j > g->nb_lines){
+       fprintf(stderr,"Invalid parameters");
+       exit(EXIT_FAILURE);
+        }
+    return(g->squares[ i * nb_columns + j]);
+
 }
+
+/////////////////////// LORIS ////////////////////////////
 
 int game_get_number(cgame g, uint i, uint j){
     return;
@@ -60,11 +74,6 @@ bool game_check_move(cgame g, uint i, uint j, square s){
     return;
 }
 
-
-
-
-
-
 void game_play_move(game g, uint i, uint j, square s){
     return; 
 }
@@ -73,7 +82,7 @@ bool game_is_over(cgame g){
     return;
 }
 
-
+/////////////////// NOLAN //////////////////////
 bool game_is_empty(cgame g, uint i, uint j){
     if( game_get_square(g, i, j) == S_EMPTY){
     return true;
