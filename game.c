@@ -14,40 +14,67 @@ struct game_s{
 };
 
 
+
 ////////////////////// YANIS ////////////////////
-game Allocategame(uint size){
-    game g = malloc(size * size*sizeof(struct game_s));// gros bug -> 2 malloc 1 pour la struct puis un pour le tab
+
+
+game game_new(square* squares){
+    game g=malloc(sizeof(struct game_s));
     if(g == NULL){
         fprintf(stderr,"Error on allocating memory");
         exit(EXIT_FAILURE);
     }
-}
-
-game game_new(square* squares){
-    game g;
-    g->tab = Allocategame(DEFAULT_SIZE);
+    square* tab= malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(square));
+    if(tab == NULL){
+        fprintf(stderr,"Error on allocating memory");
+        exit(EXIT_FAILURE);
+    }
+    for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE ; i++) {
+        tab[i] = squares[i];
+    }
+    g->tab = tab;
     g->columns= DEFAULT_SIZE;
     g->lines= DEFAULT_SIZE;
-    for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE ; i++) {
-        g->tab[i] = squares[i];
-    }
     return g;
 }
 
 game game_new_empty(void){
-    return;
+    game g=malloc(sizeof(struct game_s));
+    if(g == NULL){
+        fprintf(stderr,"Error on allocating memory");
+        exit(EXIT_FAILURE);
+    }
+    square* tab= malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(square));
+    if(tab == NULL){
+        fprintf(stderr,"Error on allocating memory");
+        exit(EXIT_FAILURE);
+    }
+    for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE ; i++) {
+        tab[i] = S_EMPTY;
+    }
+    g->tab = tab;
+    g->columns= DEFAULT_SIZE;
+    g->lines= DEFAULT_SIZE;
+    return g;
 }
 
 game game_copy(cgame g){
-    return;
+    game g2 = game_new(g->tab);
+    return g2;
 }
 
 bool game_equal(cgame g1, cgame g2){
-    return;
+    for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE ; i++) {
+        if(g1->tab[i] != g2->tab[i]){
+            return false;
+        }
+    return true;
+    }
 }
 
 void game_delete(game g){
-    return;
+    free(g->tab);
+    free(g);
 }
 
 void game_set_square(game g, uint i, uint j, square s){
