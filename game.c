@@ -12,7 +12,6 @@ struct game_s{
 }
 
 game game_new(square* squares){
-    
     return;
 }
 
@@ -52,19 +51,6 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
     return;
 }
 
-bool game_is_empty(cgame g, uint i, uint j){
-    if( game_get_square(g, i, j) == S_EMPTY){
-    return true;
-    }
-    return false;
-}
-
-bool game_is_immutable(cgame g, uint i, uint j){
-    if( game_get_square(g, i, j)== S_IMMUTABLE_ZERO || game_get_square(g, i, j)== S_IMMUTABLE_ONE){
-        return true;
-    }
-    return false;
-}
 
 int game_has_error(cgame g, uint i, uint j){
     return;
@@ -87,6 +73,24 @@ bool game_is_over(cgame g){
     return;
 }
 
+
+bool game_is_empty(cgame g, uint i, uint j){
+    if( game_get_square(g, i, j) == S_EMPTY){
+    return true;
+    }
+    return false;
+}
+
+bool game_is_immutable(cgame g, uint i, uint j){
+    if( game_get_square(g, i, j)== S_IMMUTABLE_ZERO || game_get_square(g, i, j)== S_IMMUTABLE_ONE){
+        return true;
+    }
+    return false;
+}
+
+
 void game_restart(game g){
-    return;
+    square == DEFAULT_SIZE * DEFAULT_SIZE;
+    game_delete(g);
+    game_new(square);
 }
