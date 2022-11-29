@@ -11,12 +11,27 @@ struct game_s{
     square* tab;
     uint columns;
     uint lines;
-}
+};
 
 
 ////////////////////// YANIS ////////////////////
+game Allocategame(uint size){
+    game g = malloc(size * size*sizeof(struct game_s));// gros bug -> 2 malloc 1 pour la struct puis un pour le tab
+    if(g == NULL){
+        fprintf(stderr,"Error on allocating memory");
+        exit(EXIT_FAILURE);
+    }
+}
+
 game game_new(square* squares){
-    return;
+    game g;
+    g->tab = Allocategame(DEFAULT_SIZE);
+    g->columns= DEFAULT_SIZE;
+    g->lines= DEFAULT_SIZE;
+    for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE ; i++) {
+        g->tab[i] = squares[i];
+    }
+    return g;
 }
 
 game game_new_empty(void){
@@ -40,7 +55,7 @@ void game_set_square(game g, uint i, uint j, square s){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    g->tab[ i * columns + j] = s;
+    g->tab[ i * g->columns + j] = s;
 
 }
 
@@ -49,7 +64,7 @@ square game_get_square(cgame g, uint i, uint j){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
-    return(g->tab[ i * columns + j]);
+    return(g->tab[ i * g->columns + j]);
 
 }
 
@@ -101,7 +116,7 @@ bool game_is_immutable(cgame g, uint i, uint j){
 
 
 void game_restart(game g){
-    square == DEFAULT_SIZE * DEFAULT_SIZE;
+    //square == DEFAULT_SIZE * DEFAULT_SIZE;
     game_delete(g);
-    game_new(square);
+    //game_new(square);
 }
