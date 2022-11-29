@@ -12,6 +12,7 @@ struct game_s{
 }
 
 game game_new(square* squares){
+    
     return;
 }
 
@@ -52,11 +53,17 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
 }
 
 bool game_is_empty(cgame g, uint i, uint j){
-    return;
+    if( game_get_square(g, i, j) == S_EMPTY){
+    return true;
+    }
+    return false;
 }
 
 bool game_is_immutable(cgame g, uint i, uint j){
-    return;
+    if( game_get_square(g, i, j)== S_IMMUTABLE_ZERO || game_get_square(g, i, j)== S_IMMUTABLE_ONE){
+        return true;
+    }
+    return false;
 }
 
 int game_has_error(cgame g, uint i, uint j){
@@ -66,6 +73,11 @@ int game_has_error(cgame g, uint i, uint j){
 bool game_check_move(cgame g, uint i, uint j, square s){
     return;
 }
+
+
+
+
+
 
 void game_play_move(game g, uint i, uint j, square s){
     return; 
