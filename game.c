@@ -9,6 +9,8 @@
 
 struct game_s{
     square* tab;
+    uint columns;
+    uint lines;
 }
 
 game game_new(square* squares);
@@ -23,11 +25,25 @@ bool game_equal(cgame g1, cgame g2){
 
 void game_delete(game g);
 
-void game_set_square(game g, uint i, uint j, square s);
+void game_set_square(game g, uint i, uint j, square s){
+    if(g == NULL || i > g->columns || j > g->lines){
+       fprintf(stderr,"Invalid parameters");
+       exit(EXIT_FAILURE);
+    }
+    g->tab[ i * columns + j] = s;
+
+}
 
 square game_get_square(cgame g, uint i, uint j){
-    return 1;
+    if(g == NULL || i > g->columns || j > g->lines){
+       fprintf(stderr,"Invalid parameters");
+       exit(EXIT_FAILURE);
+        }
+    return(g->tab[ i * columns + j]);
+
 }
+
+/////////////////////// LORIS ////////////////////////////
 
 int game_get_number(cgame g, uint i, uint j){
     return 1;
@@ -59,7 +75,7 @@ bool game_is_over(cgame g){
     return 1;
 }
 
-
+/////////////////// NOLAN //////////////////////
 bool game_is_empty(cgame g, uint i, uint j){
     if( game_get_square(g, i, j) == S_EMPTY){
     return true;
