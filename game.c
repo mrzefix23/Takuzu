@@ -9,10 +9,12 @@
 
 struct game_s{
     square* tab;
+    uint columns;
+    uint lines;
 }
 
 
-////////////////////// YANIS //////////////////
+////////////////////// YANIS ////////////////////
 game game_new(square* squares){
     return;
 }
@@ -34,20 +36,20 @@ void game_delete(game g){
 }
 
 void game_set_square(game g, uint i, uint j, square s){
-    if(g == NULL || i > g->nb_columns || j > g->nb_lines){
+    if(g == NULL || i > g->columns || j > g->lines){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    g->squares[ i * nb_columns + j] = s;
+    g->tab[ i * columns + j] = s;
 
 }
 
 square game_get_square(cgame g, uint i, uint j){
-    if(g == NULL || i > g->nb_columns || j > g->nb_lines){
+    if(g == NULL || i > g->columns || j > g->lines){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
-    return(g->squares[ i * nb_columns + j]);
+    return(g->tab[ i * columns + j]);
 
 }
 
