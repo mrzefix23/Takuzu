@@ -69,8 +69,8 @@ bool game_equal(cgame g1, cgame g2){
         if(g1->tab[i] != g2->tab[i]){
             return false;
         }
-    return true;
     }
+    return true;
 }
 
 void game_delete(game g){
@@ -103,20 +103,17 @@ int game_get_number(cgame g, uint i, uint j){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
-    if(g->tab[ i * g->columns + j] == S_IMMUTABLE_ZERO || S_ZERO){
-        return(0);
+    if(g->tab[ i * g->columns + j] == S_IMMUTABLE_ZERO || g->tab[ i * g->columns + j]== S_ZERO){
+        return 0;
     }
-    if(g->tab[ i * g->columns + j]== S_IMMUTABLE_ONE || S_ONE){
-        return(1);
+    if(g->tab[ i * g->columns + j]== S_IMMUTABLE_ONE || g->tab[ i * g->columns + j]== S_ONE){
+        return 1;
     }
-    if(g->tab[ i * g->columns + j] == S_EMPTY){
-        return(-1);
-    }
-
+    return -1;
 }
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
-    if(g == NULL || i > g->columns || j > g->lines){
+    if(g == NULL || i > g->columns || j > g->lines || dist<=2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
@@ -142,7 +139,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
-    if(g == NULL || i > g->columns || j > g->lines){
+    if(g == NULL || i > g->columns || j > g->lines || dist<=2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
@@ -164,15 +161,13 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    if(g->tab[ i2 * g->columns + j2] == S_IMMUTABLE_ZERO || S_ZERO){
-        return(0);
+    if(g->tab[ i2 * g->columns + j2] == S_IMMUTABLE_ZERO || g->tab[ i2 * g->columns + j2] == S_ZERO){
+        return 0;
     }
-    if(g->tab[ i2 * g->columns + j2]== S_IMMUTABLE_ONE || S_ONE){
-        return(1);
+    if(g->tab[ i2 * g->columns + j2]== S_IMMUTABLE_ONE || g->tab[ i2 * g->columns + j2] == S_ONE){
+        return 1;
     }
-    if(g->tab[ i2 * g->columns + j2] == S_EMPTY){
-        return(-1);
-    }
+    return -1;
 }
 
 
@@ -190,7 +185,7 @@ int game_has_error(cgame g, uint i, uint j){
         if(game_get_next_number( g,  i,  0,  RIGHT,  x) == 0){
             ZERO++;
         }
-        if(( g,  i,  0,  RIGHT,  x) == 1){
+        if(game_get_next_number( g,  i,  0,  RIGHT,  x) == 1){
             ONE++;
         }
         if(s != game_get_next_number(g, i, 0, RIGHT, x)){
@@ -230,13 +225,14 @@ int game_has_error(cgame g, uint i, uint j){
     if(ZERO != ONE){
         return -1;
     }
+    return 0;
 }
 
 bool game_check_move(cgame g, uint i, uint j, square s){
     if(g == NULL || i > g->columns || j > g->lines ){
        return false;
     }
-    if(s != S_IMMUTABLE_ONE || s != S_IMMUTABLE_ZERO){
+    if(s != S_IMMUTABLE_ONE && s != S_IMMUTABLE_ZERO){
         return false;
     }
     if(g->tab[ i * g->columns + j] == S_IMMUTABLE_ONE || g->tab[ i * g->columns + j] == S_IMMUTABLE_ZERO){

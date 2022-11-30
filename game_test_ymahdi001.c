@@ -180,7 +180,7 @@ bool test_game_get_square(){
   bool test5 = game_get_number(game,3,3) == S_IMMUTABLE_ONE;
   bool test6 = game_get_number(game,0,1) != S_IMMUTABLE_ONE;
 
-  if (test1 && test2 && test3){
+  if (test1 && test2 && test3 && test4 && test5 && test6){
     game_delete(game);
     return true;
   }
