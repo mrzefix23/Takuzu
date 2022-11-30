@@ -1,10 +1,51 @@
 #include <stdbool.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include "game.h"
+#include "game_aux.h"
 
 void game_print(cgame g){
-    return;
+    //partie encadrement
+    printf("   ");
+    for(int i=0; i< g->size; i++){
+        printf("%d",i);
+    }
+    printf("   ");
+    for(int i=0; i< g->size; i++){
+        printf("-");
+    }
+
+    //partie tableau
+    for(int j=0; j< g->size; j++){
+        printf("%d |",j);
+        for(int i=0; i< g->size; i++){
+
+            if(game_get_square(g, i, j) == S_ZERO){
+                printf("w");
+            }
+            else if(game_get_square(g, i, j) == S_ONE){
+                printf("b");
+            }
+            else if(game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
+                printf("W");
+            }
+            else if(game_get_square(g, i, j) == S_IMMUTABLE_ONE){
+                printf("B");
+            }else{
+                printf(" ");
+            }
+            printf("|");
+        }
+    }
+
+    //partie fin
+    printf("   ");
+    for(int i=0; i< g->size; i++){
+        printf("-");
+    }
 }
+
+
 
 game game_default(void){
     game g = game_new_empty(void);
@@ -23,4 +64,3 @@ game game_default(void){
 game game_default_solution(void){
     return NULL;
 }
-
