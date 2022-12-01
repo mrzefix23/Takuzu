@@ -77,7 +77,7 @@ void game_set_square(game g, uint i, uint j, square s){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    g->tab[ i+ j * g->size] = s;
+    g->tab[ i * g->size + j] = s;
 
 }
 
@@ -86,7 +86,7 @@ square game_get_square(cgame g, uint i, uint j){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
-    return(g->tab[ i + j * g->size ]);
+    return(g->tab[ i * g->size + j ]);
 
 }
 

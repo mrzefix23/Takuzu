@@ -7,18 +7,18 @@
 void game_print(cgame g){
     //partie encadrement
     printf("   ");
-    for(int i=0; i< g->size; i++){
+    for(int i=0; i< DEFAULT_SIZE; i++){
         printf("%d",i);
     }
     printf("   ");
-    for(int i=0; i< g->size; i++){
+    for(int i=0; i< DEFAULT_SIZE; i++){
         printf("-");
     }
 
     //partie tableau
-    for(int j=0; j< g->size; j++){
+    for(int j=0; j< DEFAULT_SIZE; j++){
         printf("%d |",j);
-        for(int i=0; i< g->size; i++){
+        for(int i=0; i< DEFAULT_SIZE; i++){
 
             if(game_get_square(g, i, j) == S_ZERO){
                 printf("w");
@@ -40,7 +40,7 @@ void game_print(cgame g){
 
     //partie fin
     printf("   ");
-    for(int i=0; i< g->size; i++){
+    for(int i=0; i< DEFAULT_SIZE; i++){
         printf("-");
     }
 }
@@ -48,7 +48,7 @@ void game_print(cgame g){
 
 
 game game_default(void){
-    game g = game_new_empty(void);
+    game g = game_new_empty();
     game_set_square(g, 1, 0, S_IMMUTABLE_ONE);
     game_set_square(g, 2, 0, S_IMMUTABLE_ZERO);
     game_set_square(g, 1, 2, S_IMMUTABLE_ZERO);

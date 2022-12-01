@@ -27,13 +27,13 @@ bool test_dummy(){
 ///////////// TEST GAME_NEW ///////////////
 
 bool test_game_new(){
-  square gamegrid[6][6];
+  square gamegrid[DEFAULT_SIZE][DEFAULT_SIZE];
   for(int i =0;i<6;i++){
     for(int j = 0;j<6;j++){
       gamegrid[i][j]= S_EMPTY;
     }
   }
-  game g = game_new(gamegrid);
+  game g = game_new(*gamegrid);
   ASSERT(g);
   if(g == 0){
     return false;
@@ -133,30 +133,14 @@ bool test_game_delete(){
 
 ///////////// TEST GAME_SET_SQUARE ///////////////
 bool test_game_set_square(){
-  game game = game_default();
-  ASSERT(game);
-  game_set_square(game,0,0,S_ZERO);
-  if(!game_get_square(game,0,0)==S_ZERO){
-    return false;
-  }
-  game_set_square(game,3,1,S_ONE);
-  if(!game_get_square(game,3,1)==S_ONE){
-    return false;
-  }
-  game_set_square(game,3,1,S_EMPTY);
-  if(!game_get_square(game,3,1)==S_EMPTY){
-    return false;
-  }
-  game_set_square(game,2,5,S_IMMUTABLE_ZERO);
-  if(!game_get_square(game,2,5)==S_IMMUTABLE_ZERO){
-    return false;
-  }
-  game_set_square(game,4,1,S_IMMUTABLE_ONE);
-  if(!game_get_square(game,4,1)==S_IMMUTABLE_ONE){
-    return false;
-  }
- 
-  game_delete(game);
+    game g = game_default();
+  game_set_square(g, 0, 0, S_ZERO);
+  ASSERT(game_get_square(g, 0, 0) == S_ZERO);
+  game_set_square(g, 5, 0, S_IMMUTABLE_ONE);
+  game_set_square(g, 3, 3, S_IMMUTABLE_ZERO);
+  ASSERT(game_get_square(g, 0, 5) != S_IMMUTABLE_ONE);
+  game_set_square(g, 0, 5, S_EMPTY);
+  ASSERT(game_get_square(g, 0, 5) == S_EMPTY);
   return true;
 }
 
