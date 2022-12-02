@@ -79,7 +79,7 @@ bool test_game_default_solution(){
   bool test1 = game_is_over(g)==1;
   game_delete(g);
   if(test1 == 1){
-    return true;
+    return true; 
   }
 }
 

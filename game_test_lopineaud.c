@@ -10,7 +10,7 @@
 /* ********** TEST DUMMY ********** */
 
 bool test_dummy(){
-    return true;
+    return true; 
 }
 
 /* ********** TEST game_get_number ********** */

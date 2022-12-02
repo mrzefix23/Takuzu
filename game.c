@@ -211,7 +211,7 @@ int game_has_error(cgame g, uint i, uint j){
             cpt=1;
         }else{
             cpt++;
-            if(cpt == 3){
+            if(cpt == 3){ 
                 return -1;
             }
         }

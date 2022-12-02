@@ -9,7 +9,7 @@
 #define __GAME_AUX_H__
 
 #include <stdbool.h>
-#include "game.h"
+#include "game.h" 
 
 /**
  * @brief Prints a game as text on the standard output stream.
