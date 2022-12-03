@@ -25,6 +25,7 @@ bool test_game_play_move(){
   if(test1){
     return true;
   }
+  return false; 
 }
 
 /* ********** TEST game_is_over ********** */
@@ -42,6 +43,7 @@ bool test_game_is_over(){
   if (test1 && test2 && test3){
     return true;
   }
+  return false; 
 }
 
 /* ********** TEST game_restart ********** */
@@ -53,6 +55,7 @@ bool test_game_restart(){
   if(test1 == 0){
     return true;
   }
+  return false; 
 }
 
 /* ********** TEST game_print ********** */
@@ -65,12 +68,13 @@ bool test_game_print(){
 
 /* ********** TEST game_default ********** */
 bool test_game_default(){
-  game g1 = game_default;
-  game g2 = game_default;
+  game g1 = game_default();
+  game g2 = game_default();
   bool test1 = g1 == g2;
   if(test1 == 1){
     return true;
   }
+  return false; 
 }
 
 /* ********** TEST game_default_solution ********** */
@@ -81,6 +85,7 @@ bool test_game_default_solution(){
   if(test1 == 1){
     return true; 
   }
+  return false; 
 }
 
 

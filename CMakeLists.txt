@@ -5,7 +5,7 @@ enable_testing()
 include(CTest)
 enable_testing()
 
-set(CMAKE_VERBOSE_MAKEFILE ON)
+set(CMAKE_VERBOSE_MAKEFILE OFF)
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall") 
 
 add_executable(game_text game_text.c game.h game_aux.h game)

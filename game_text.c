@@ -32,7 +32,7 @@ int main(void)
       printf("shame\n");
       return EXIT_SUCCESS;
     }
-    if (c == 'w' | 'b' | 'e') {
+    if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
       if (x <= DEFAULT_SIZE && y <= DEFAULT_SIZE) {

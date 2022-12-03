@@ -132,15 +132,38 @@ bool test_game_delete(){
 }
 
 ///////////// TEST GAME_SET_SQUARE ///////////////
-bool test_game_set_square(){
-    game g = game_default();
-  game_set_square(g, 0, 0, S_ZERO);
-  ASSERT(game_get_square(g, 0, 0) == S_ZERO);
-  game_set_square(g, 5, 0, S_IMMUTABLE_ONE);
-  game_set_square(g, 3, 3, S_IMMUTABLE_ZERO);
-  ASSERT(game_get_square(g, 0, 5) != S_IMMUTABLE_ONE);
-  game_set_square(g, 0, 5, S_EMPTY);
-  ASSERT(game_get_square(g, 0, 5) == S_EMPTY);
+bool test_game_set_square(void)
+{
+  game g = game_new_empty();
+  ASSERT(g);
+
+  game_set_square(g, 1, 3, S_ZERO);
+  if (game_get_square(g, 1, 3) != S_ZERO) {
+    game_delete(g);
+    return false;
+  }
+  game_set_square(g, 1, 3, S_EMPTY);
+  if (game_get_square(g, 1, 3) != S_EMPTY) {
+    game_delete(g);
+    return false;
+  }
+  game_set_square(g, 5, 3, S_ONE);
+  if (game_get_square(g, 5, 3) != S_ONE) {
+    game_delete(g);
+    return false;
+  }
+  game_set_square(g, 2, 5, S_IMMUTABLE_ZERO);
+  if (game_get_square(g, 2, 5) != S_IMMUTABLE_ZERO) {
+    game_delete(g);
+    return false;
+  }
+  game_set_square(g, 4, 1, S_IMMUTABLE_ONE);
+  if (game_get_square(g, 4, 1) != S_IMMUTABLE_ONE) {
+    game_delete(g);
+    return false;
+  }
+
+  game_delete(g);
   return true;
 }
 
@@ -148,28 +171,23 @@ bool test_game_set_square(){
 
 ////////////////: TEST_GAME_GET_SQUARE ////////
 
-bool test_game_get_square(){
-  game game= game_default();
-  ASSERT(game);
+bool test_game_get_square()
+{
+  bool ok;
 
-  game_set_square(game,0,0,S_EMPTY);
-  game_set_square(game,3,2,S_ONE);
-  game_set_square(game,0,1,S_IMMUTABLE_ZERO);
-  game_set_square(game,3,3,S_IMMUTABLE_ONE); 
+  game g = game_new_empty();
 
-  bool test1 = game_get_square(game,0,0) == S_EMPTY;
-  bool test2 = game_get_square(game,3,2) == S_ONE;
-  bool test3 = game_get_square(game,0,0) != S_ONE;
-  bool test4 = game_get_number(game,0,1) == S_IMMUTABLE_ZERO;
-  bool test5 = game_get_number(game,3,3) == S_IMMUTABLE_ONE;
-  bool test6 = game_get_number(game,0,1) != S_IMMUTABLE_ONE;
+  game_set_square(g, 0, 0, S_ONE);
+  game_set_square(g, 1, 3, S_ZERO);
 
-  if (test1 && test2 && test3 && test4 && test5 && test6){
-    game_delete(game);
-    return true;
-  }
-  game_delete(game);
-  return false;
+  bool test1 = game_get_square(g, 0, 0) == S_ONE;
+  bool test2 = game_get_square(g, 1, 3) == S_ZERO;
+  bool test3 = game_get_square(g, 1, 3) != S_ONE;
+
+  ok = test1 && test2 && test3;
+
+  game_delete(g);
+  return ok;
 }
 
 

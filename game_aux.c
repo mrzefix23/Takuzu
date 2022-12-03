@@ -100,6 +100,5 @@ game game_default_solution(void){
     game_set_square(g, 2, 5, S_ZERO);
     game_set_square(g, 3, 5, S_ONE);
     game_set_square(g, 4, 5, S_ONE);
-   
     return g;
 }

@@ -26,6 +26,7 @@ bool test_game_get_number(){
   if(test1 && test2 && test3 && test4){
     return true;
   }
+  return false;
 }
 
 /* ********** TEST game_get_next_square ********** */
@@ -42,6 +43,7 @@ bool test_game_get_next_square(){
   if(test1 && test2 && test3 && test4 && test5){
     return true;
   }
+  return false;
 }
 
  // bool test3 = game_get_next_square(g, 0, 0,RIGHT,3)==0;
@@ -57,6 +59,7 @@ bool test_game_get_next_number(){
   if(test1 && test2 && test3 &&test4){
     return true;
   }
+  return false;
 }
 
 /* ********** TEST game_is_empty ********** */
@@ -68,6 +71,7 @@ bool test_game_is_empty(){
   if (test1 && test2){
     return true;
   }
+  return false;
 }
 /* ********** TEST game_is_immutable ********** */
 bool test_game_is_immutable(){
@@ -78,6 +82,7 @@ bool test_game_is_immutable(){
   if (test1 && test2){
     return true;
   }
+  return false;
 }
 
 /* ********** TEST game_has_error ********** */
@@ -95,6 +100,7 @@ bool test_game_has_error(){
   if (test1 && test2){
     return true;
   }
+    return false;
 }
 /* ********** TEST game_check_move ********** */
 bool test_game_check_move(){
@@ -105,10 +111,10 @@ bool test_game_check_move(){
   bool test4 = game_check_move(g,0,0, S_IMMUTABLE_ONE)==false;
   bool test5 = game_check_move(g,5,5, S_ZERO)==false;
   game_delete(g);
-  return true;
   if (test1 && test2 && test3 && test4 && test5){
     return true;
   }
+  return false;
 }
 
 /* ********** USAGE ********** */
