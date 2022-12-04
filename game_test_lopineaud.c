@@ -32,8 +32,9 @@ bool test_game_get_number(){
 /* ********** TEST game_get_next_square ********** */
 bool test_game_get_next_square(){
   game g = game_default();
-  game_play_move(g, 1 , 2 , S_ONE);
-  game_play_move(g, 2 , 3 , S_ZERO);
+  game_set_square(g, 1 , 2 , S_ONE);
+  game_set_square(g, 2 , 3 , S_ZERO);
+  
   bool test1 = game_get_next_square(g, 2, 2,RIGHT,1)==S_ZERO;
   bool test2 = game_get_next_square(g, 2, 2,LEFT,1)==S_IMMUTABLE_ZERO;
   bool test3 = game_get_next_square(g, 2, 2,DOWN,2)==S_IMMUTABLE_ONE;
@@ -90,11 +91,11 @@ bool test_game_is_immutable(){
 
 bool test_game_has_error(){
   game g = game_default_solution();
-  game_play_move(g, 1 , 1 , S_ZERO);
-  game_play_move(g, 1 , 4 , S_ONE);
-  game_play_move(g, 1 , 5 , S_ONE);
+  game_set_square(g, 1 , 1 , S_ZERO);
+  game_set_square(g, 1 , 4 , S_ONE);
+  game_set_square(g, 1 , 5 , S_ONE);
   bool test1 = game_has_error(g,1,1)!=0;
-  game_play_move(g, 1 , 1 , S_ONE);
+  game_set_square(g, 1 , 1 , S_ONE);
   bool test2 = game_has_error(g,1,1)!=0;
   game_delete(g);
   if (test1 && test2){
