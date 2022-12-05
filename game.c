@@ -58,11 +58,8 @@ game game_copy(cgame g){
         fprintf(stderr,"Invalid arguments");
         exit(EXIT_FAILURE);
     }
-    game g2 = game_new_empty();
-    for(int i =0;i<g->size * g->size;i++){
-        g2->tab[i] = g->tab[i]; 
-    }
-    return g;
+    game g2 = game_new(g->tab);
+    return g2;
 }
 
 bool game_equal(cgame g1, cgame g2){
