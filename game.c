@@ -59,8 +59,11 @@ game game_copy(cgame g){
         exit(EXIT_FAILURE);
     }
     game g2 = game_new_empty();
-    for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
-        g2->tab[i] = g->tab[i];
+    for(int i=0;i<DEFAULT_SIZE;i++){
+        for(int j =0;j< DEFAULT_SIZE;j++){
+            square s2 = game_get_square(g,i,j);
+            game_set_square(g2,i,j,s2);
+        }
     }
     return g2;
 }
@@ -144,7 +147,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    return(g->tab[ i2 * DEFAULT_SIZE + j2]);
+    return(g->tab[ i2 * g->size + j2]);
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
