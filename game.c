@@ -128,6 +128,12 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     }
     uint i2;
     uint j2;
+
+    if(i2 > g->size || j2 > g->size){
+       fprintf(stderr,"Invalid parameters");
+       exit(EXIT_FAILURE);
+    }
+
     if(dir == UP){
         i2= i-dist;
     }
@@ -140,11 +146,8 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     if(dir== RIGHT){
         j2= j+dist;
     }
-    if(i2 > g->size || j2 > g->size){
-       fprintf(stderr,"Invalid parameters");
-       exit(EXIT_FAILURE);
-    }
-    return(g->tab[ i2  + j2 * g->size]);
+    
+    return(g->tab[ i2 * g->size +j2]);
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
