@@ -72,29 +72,24 @@ game game_default_solution(void){
     game_set_square(g, 3, 0, S_ONE);
     game_set_square(g, 4, 0, S_ZERO);
     game_set_square(g, 5, 0, S_ONE);
-
     game_set_square(g, 0, 1, S_ZERO);
     game_set_square(g, 1, 1, S_ONE);
     game_set_square(g, 2, 1, S_ONE);
     game_set_square(g, 3, 1, S_ZERO);
     game_set_square(g, 4, 1, S_ONE);
-    game_set_square(g, 5, 1, S_ZERO);
-    
+    game_set_square(g, 5, 1, S_ZERO);   
     game_set_square(g, 0, 2, S_ONE);
     game_set_square(g, 2, 2, S_ZERO);
     game_set_square(g, 3, 2, S_ONE);
     game_set_square(g, 5, 2, S_ONE);
-    
     game_set_square(g, 0, 3, S_ONE);
     game_set_square(g, 3, 3, S_ZERO);
     game_set_square(g, 4, 3, S_ZERO);
     game_set_square(g, 5, 3, S_ONE);
-
     game_set_square(g, 0, 4, S_ZERO);
     game_set_square(g, 1, 4, S_ONE);
     game_set_square(g, 3, 4, S_ZERO);
     game_set_square(g, 4, 4, S_ONE);
-    
     game_set_square(g, 0, 5, S_ONE);
     game_set_square(g, 1, 5, S_ZERO);
     game_set_square(g, 2, 5, S_ZERO);
