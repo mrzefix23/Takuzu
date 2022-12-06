@@ -20,7 +20,7 @@ bool test_game_get_number(){
   game_play_move(g, 0 , 0 , S_ZERO);
   bool test1 = game_get_number(g, 0, 1)==1;
   bool test2 = game_get_number(g, 0, 2)==0;
-  bool test3 = game_get_number(g, 0, 0)==0;
+  bool test3 = game_get_number(g, 0, 0)==-1;
   bool test4 = game_get_number(g, 1, 0)==-1;
   game_delete(g);
   if(test1 && test2 && test3 && test4){
