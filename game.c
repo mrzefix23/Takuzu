@@ -58,7 +58,10 @@ game game_copy(cgame g){
         fprintf(stderr,"Invalid arguments");
         exit(EXIT_FAILURE);
     }
-    game g2 = game_new(g->tab);
+    game g2 = game_new_empty();
+    for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
+        g2->tab[i] = g->tab[i];
+    }
     return g2;
 }
 
