@@ -292,6 +292,10 @@ bool game_is_immutable(cgame g, uint i, uint j){
 
 
 void game_restart(game g){
+    if (g == NULL){
+        fprintf(stderr,"Invalid parameters");
+        exit(EXIT_FAILURE);
+    }
     for(uint i=0; i<g->size; i++){
         for(uint j=0; i<g->size; j++){
             square s = game_get_square(g,i,j);
