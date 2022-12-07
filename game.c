@@ -132,7 +132,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     uint i2=i;
     uint j2=j;
     if(dir == UP){
-        return game_get_square(g,i-dist,j);
+        i2=i-dist;
     }
     else if(dir == DOWN){
         i2= i+dist;
