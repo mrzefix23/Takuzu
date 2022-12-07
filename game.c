@@ -133,21 +133,23 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     uint j2;
     if(dir == UP){
         i2= i-dist;
+        return game_get_square(g,i-dist,j);
     }
-    if(dir == DOWN){
-        i2= i+dist;
+    else if(dir == DOWN){
+
+        return game_get_square(g,i+dist,j);
     }
-    if(dir == LEFT){
-        j2= j-dist;
+    else if(dir == LEFT){
+        return game_get_square(g,i,j-dist);
     }
-    if(dir== RIGHT){
-        j2= j+dist;
+    else if(dir== RIGHT){
+        return game_get_square(g,i,j+dist);
     }
-    if(i2 > g->size || j2 > g->size){
+    else if(i > DEFAULT_SIZE || j > DEFAULT_SIZE){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    return(g->tab[ i2 * g->size + j2]);
+    return(-1);
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
@@ -155,28 +157,26 @@ int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    uint i2;
-    uint j2;
     if(dir == UP){
-        i2= i-dist;
+        return game_get_number(g,i-dist,j);
     }
-    if(dir == DOWN){
-        i2= i+dist;
+    else if(dir == DOWN){
+        return game_get_number(g,i+dist,j);
     }
-    if(dir == LEFT){
-        j2= j-dist;
+    else if(dir == LEFT){
+        return game_get_number(g,i,j-dist);
     }
-    if(dir== RIGHT){
-        j2= j+dist;
+    else if(dir== RIGHT){
+        return game_get_number(g,i,j+dist);
     }
-    if(i2 > g->size || j2 > g->size){
+    else if(i > DEFAULT_SIZE || j > DEFAULT_SIZE){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    if(g->tab[ i2+ j2 * g->size ] == S_IMMUTABLE_ZERO || g->tab[ i2 * g->size + j2] == S_ZERO){
+    else if(g->tab[ i+ j * g->size ] == S_IMMUTABLE_ZERO || g->tab[ i * g->size + j] == S_ZERO){
         return 0;
     }
-    if(g->tab[ i2+ j2 * g->size ]== S_IMMUTABLE_ONE || g->tab[ i2 + j2 * g->size ] == S_ONE){
+    else if(g->tab[ i+ j * g->size ]== S_IMMUTABLE_ONE || g->tab[ i + j * g->size ] == S_ONE){
         return 1;
     }
     return -1;
@@ -295,9 +295,11 @@ bool game_is_immutable(cgame g, uint i, uint j){
 
 
 void game_restart(game g){
-    for (int i=0; i<g->size*g->size; i++){
-        if(g->tab[i] != S_IMMUTABLE_ONE || g->tab[i] != S_IMMUTABLE_ZERO){
-            g->tab[i]=S_EMPTY;
+    for(uint i=0; i<g->size; i++){
+        for(uint j=0; i<g->size; j++){
+                if(g->tab[i] != S_IMMUTABLE_ONE || g->tab[i] != S_IMMUTABLE_ZERO){
+                    game_set_square(g,i,j,S_EMPTY);
+                }
         }
     }
 }
