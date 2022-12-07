@@ -109,7 +109,7 @@ square game_get_square(cgame g, uint i, uint j){
 /////////////////////// LORIS ////////////////////////////
 
 int game_get_number(cgame g, uint i, uint j){
-    if(g == NULL || i > g->size || j > g->size){
+    if(g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
@@ -294,7 +294,8 @@ bool game_is_immutable(cgame g, uint i, uint j){
 void game_restart(game g){
     for(uint i=0; i<g->size; i++){
         for(uint j=0; i<g->size; j++){
-                if(g->tab[i] != S_IMMUTABLE_ONE || g->tab[i] != S_IMMUTABLE_ZERO){
+            square s = game_get_square(g,i,j);
+                if(s== S_ONE || s == S_ZERO){
                     game_set_square(g,i,j,S_EMPTY);
                 }
         }
