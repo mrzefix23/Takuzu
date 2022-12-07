@@ -101,7 +101,7 @@ square game_get_square(cgame g, uint i, uint j){
        exit(EXIT_FAILURE);
         }
     square s;
-    s =g->tab[ i * DEFAULT_SIZE + j];
+    s =g->tab[ i * g->size + j];
     return s;
 
 }
@@ -125,61 +125,47 @@ int game_get_number(cgame g, uint i, uint j){
 }
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
-    if(g == NULL || i > g->size || j > g->size || dist<=2){
+    if(g == NULL || i > g->size || j > g->size || dist>2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    uint i2;
-    uint j2;
+    uint i2=i;
+    uint j2=j;
     if(dir == UP){
         i2= i-dist;
     }
-    if(dir == DOWN){
+    else if(dir == DOWN){
         i2= i+dist;
     }
-    if(dir == LEFT){
+    else if(dir == LEFT){
         j2= j-dist;
     }
-    if(dir== RIGHT){
+    else if(dir== RIGHT){
         j2= j+dist;
     }
     if(i2 > g->size || j2 > g->size){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    return(g->tab[ i2 * g->size + j2]);
+    square s= game_get_square(g, i2, j2);
+    return(s);
 }
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
-    if(g == NULL || i > g->size || j > g->size || dist<=2){
+    if(g == NULL || i > g->size || j > g->size || dist>2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    uint i2;
-    uint j2;
-    if(dir == UP){
-        i2= i-dist;
-    }
-    if(dir == DOWN){
-        i2= i+dist;
-    }
-    if(dir == LEFT){
-        j2= j-dist;
-    }
-    if(dir== RIGHT){
-        j2= j+dist;
-    }
-    if(i2 > g->size || j2 > g->size){
-       fprintf(stderr,"Invalid parameters");
-       exit(EXIT_FAILURE);
-    }
-    if(g->tab[ i2+ j2 * g->size ] == S_IMMUTABLE_ZERO || g->tab[ i2 * g->size + j2] == S_ZERO){
+    square s= game_get_next_square(g, i, j, dir, dist);
+    if(s == S_IMMUTABLE_ZERO || s== S_ZERO){
         return 0;
     }
-    if(g->tab[ i2+ j2 * g->size ]== S_IMMUTABLE_ONE || g->tab[ i2 + j2 * g->size ] == S_ONE){
+    else if(s== S_IMMUTABLE_ONE || s== S_ONE){
         return 1;
     }
-    return -1;
+    else{
+        return -1;
+    }
 }
 
 
