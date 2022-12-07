@@ -125,7 +125,7 @@ int game_get_number(cgame g, uint i, uint j){
 }
 
 int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
-    if(g == NULL || i > g->size || j > g->size || dist<=2){
+    if(g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE || dist<=2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
