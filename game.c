@@ -133,22 +133,22 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
         if(i -  dist >= 0)
         return game_get_square(g,i - dist , j);
         
-        else if(i - dist >= DEFAULT_SIZE )
+        else if(i - dist >= g->size )
         return -1;
     } else if(dir == DOWN) {
-        if(i + dist <= DEFAULT_SIZE - 1)
+        if(i + dist <= g->size - 1)
         return game_get_square(g, i + dist, j);
     else if(i + dist < 0)
     return -1;
     } else if(dir == LEFT) {
         if (j - dist >= 0)
         return game_get_square(g,i, j - dist);
-        else if(j - dist >= DEFAULT_SIZE)
+        else if(j - dist >= g->size)
         return -1;
     } else if(dir == RIGHT){
-        if( j + dist <= DEFAULT_SIZE -1)
+        if( j + dist <= g->size -1)
         return game_get_square(g,i, j + dist);
-    else if(j - dist <= DEFAULT_SIZE)
+    else if(j - dist <= g->size)
     return -1;
     }
     return -1;
@@ -180,35 +180,27 @@ int game_has_error(cgame g, uint i, uint j){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    int cpt=1;
     int ZERO=0;
     int ONE=0;
-    int s=2;
 
-    for(uint x=0; x<g->size; x++){
+    for(int x=0; x<g->size; x++){
         if(game_get_number( g,  i,  x) == 0){
             ZERO++;
         }
         if(game_get_number( g,  i,  x) == 1){
             ONE++;
         }
-        if(s != game_get_number(g, i, x)){
-            s= game_get_number(g, i, x);
-            cpt=1;
-        }else{
-            cpt++;
-            if(cpt == 3){
+        if(game_get_next_number(g, i, x, DOWN, 2 != -1)){
+            if(game_get_number( g,  i,  x) == game_get_next_number(g, i, x, DOWN, 1) ||  game_get_number( g,  i,  x)== game_get_next_number(g, i, x, DOWN, 2)){
                 return -1;
             }
-        }
+        } 
     }
     if(ZERO != ONE){
         return -1;
     }
     ZERO=0;
     ONE=0;
-    cpt=1;
-    s=2;
     for(uint y=0; y<g->size; y++){
         if(game_get_number( g,  y,  j) == 0){
             ZERO++;
@@ -216,15 +208,11 @@ int game_has_error(cgame g, uint i, uint j){
         if(game_get_number( g,  y,  j) == 1){
             ONE++;
         }
-        if(s != game_get_number(g, y, j)){
-            s= game_get_number(g, y, j);
-            cpt=1;
-        }else{
-            cpt++;
-            if(cpt == 3){ 
+        if(game_get_next_number(g, y, j, RIGHT, 2 != -1)){
+            if(game_get_number( g,  y,  j) == game_get_next_number(g, y, j, DOWN, 1 != -1)||  game_get_number( g,  y,  j) == game_get_next_number(g, y, j, DOWN, 2 != -1)){
                 return -1;
             }
-        }
+        } 
     }
     if(ZERO != ONE){
         return -1;
@@ -263,8 +251,8 @@ bool game_is_over(cgame g){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    for(uint i=0; i<g->size; i++){
-        for(uint j=0; i<g->size; j++){
+    for(int i=0; i<g->size; i++){
+        for(int j=0; i<g->size; j++){
             if(game_has_error( g,  i,  j) != 0 || game_get_number( g,  i,  j) == -1){
                 return false;
             }
