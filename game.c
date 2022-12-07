@@ -109,7 +109,7 @@ square game_get_square(cgame g, uint i, uint j){
 /////////////////////// LORIS ////////////////////////////
 
 int game_get_number(cgame g, uint i, uint j){
-    if(g == NULL || i > g->size || j > g->size){
+    if(g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
         }
@@ -132,7 +132,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     uint i2=i;
     uint j2=j;
     if(dir == UP){
-        i2= i-dist;
+        return game_get_square(g,i-dist,j);
     }
     else if(dir == DOWN){
         i2= i+dist;
@@ -143,7 +143,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     else if(dir== RIGHT){
         j2= j+dist;
     }
-    if(i2 > g->size || j2 > g->size){
+    else if(i > DEFAULT_SIZE || j > DEFAULT_SIZE){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
@@ -281,9 +281,16 @@ bool game_is_immutable(cgame g, uint i, uint j){
 
 
 void game_restart(game g){
-    for (int i=0; i<g->size*g->size; i++){
-        if(g->tab[i] != S_IMMUTABLE_ONE || g->tab[i] != S_IMMUTABLE_ZERO){
-            g->tab[i]=S_EMPTY;
+    if (g == NULL){
+        fprintf(stderr,"Invalid parameters");
+        exit(EXIT_FAILURE);
+    }
+    for(uint i=0; i <DEFAULT_SIZE; i++){
+        for(uint j=0; j <DEFAULT_SIZE; j++){
+            square s = game_get_square(g,i,j);
+            if((s== S_ONE) || (s == S_ZERO)){
+                game_set_square(g,i,j,S_EMPTY);
+            }
         }
     }
 }
