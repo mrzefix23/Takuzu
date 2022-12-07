@@ -129,8 +129,8 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    uint i2=i;
-    uint j2=j;
+    int i2=i;
+    int j2=j;
     if(dir == UP){
         i2=i-dist;
     }
@@ -143,7 +143,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     else if(dir== RIGHT){
         j2= j+dist;
     }
-    if(i2 > g->size || j2 > g->size){
+    if(i2 > g->size || j2 > g->size|| i2<0|| j2<0  ){
        return -1;
     }
     return(game_get_square(g, i2, j2));
