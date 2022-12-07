@@ -129,25 +129,32 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    int i2=i;
-    int j2=j;
     if(dir == UP){
-        i2=i-dist;
+        if(i -  dist >= 0)
+        return game_get_square(g,i - dist , j);
+        
+        else if(i - dist >= DEFAULT_SIZE )
+        return -1;
+    } else if(dir == DOWN) {
+        if(i + dist <= DEFAULT_SIZE - 1)
+        return game_get_square(g, i + dist, j);
+    else if(i + dist < 0)
+    return -1;
+    } else if(dir == LEFT) {
+        if (j - dist >= 0)
+        return game_get_square(g,i, j - dist);
+        else if(j - dist >= DEFAULT_SIZE)
+        return -1;
+    } else if(dir == RIGHT){
+        if( j + dist <= DEFAULT_SIZE -1)
+        return game_get_square(g,i, j + dist);
+    else if(j - dist <= DEFAULT_SIZE)
+    return -1;
     }
-    else if(dir == DOWN){
-        i2= i+dist;
-    }
-    else if(dir == LEFT){
-        j2= j-dist;
-    }
-    else if(dir== RIGHT){
-        j2= j+dist;
-    }
-    if(i2 > g->size || j2 > g->size|| i2<0|| j2<0  ){
-       return -1;
-    }
-    return(game_get_square(g, i2, j2));
+    return -1;
 }
+
+
 
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
