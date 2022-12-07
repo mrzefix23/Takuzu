@@ -297,11 +297,11 @@ void game_restart(game g){
         exit(EXIT_FAILURE);
     }
     for(uint i=0; i<DEFAULT_SIZE; i++){
-        for(uint j=0; i<DEFAULT_SIZE; j++){
+        for(uint j=0; j<DEFAULT_SIZE; j++){
             square s = game_get_square(g,i,j);
-                if((s== S_ONE) || (s == S_ZERO)){
-                    game_set_square(g,i,j,S_EMPTY);
-                }
+            if((s== S_ONE) || (s == S_ZERO)){
+                game_set_square(g,i,j,S_EMPTY);
+            }
         }
     }
 }
