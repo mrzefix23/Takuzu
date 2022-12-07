@@ -143,20 +143,19 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist){
     else if(dir== RIGHT){
         j2= j+dist;
     }
-    else if(i > DEFAULT_SIZE || j > DEFAULT_SIZE){
-       fprintf(stderr,"Invalid parameters");
-       exit(EXIT_FAILURE);
+    if(i2 > g->size || j2 > g->size){
+       return -1;
     }
-    square s= game_get_square(g, i2, j2);
-    return(s);
+    return(game_get_square(g, i2, j2));
 }
+
 
 int game_get_next_number(cgame g, uint i, uint j, direction dir, uint dist){
     if(g == NULL || i > g->size || j > g->size || dist>2){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    square s= game_get_next_square(g, i, j, dir, dist);
+    int s= game_get_next_square(g, i, j, dir, dist);
     if(s == S_IMMUTABLE_ZERO || s== S_ZERO){
         return 0;
     }
