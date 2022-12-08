@@ -180,48 +180,45 @@ int game_has_error(cgame g, uint i, uint j){
        fprintf(stderr,"Invalid parameters");
        exit(EXIT_FAILURE);
     }
-    int ZERO=0;
-    int ONE=0;
+    int L_ZERO=0;
+    int L_ONE=0;
+    int C_ZERO=0;
+    int C_ONE=0;
 
     for(int x=0; x<g->size; x++){
         if(game_get_number( g,  i,  x) == -1){
             return -1;
         }
         if(game_get_number( g,  i,  x) == 0){
-            ZERO++;
+            L_ZERO++;
         }
         else if(game_get_number( g,  i,  x) == 1){
-            ONE++;
+            L_ONE++;
         }
         
         if(game_get_next_number(g, i, x, DOWN, 2) != -1){
             if(game_get_number( g,  i,  x) == game_get_next_number(g, i, x, DOWN, 1) ||  game_get_number( g,  i,  x)== game_get_next_number(g, i, x, DOWN, 2)){
                 return -1;
             }
-        } 
-    }
-    if(ZERO != ONE){
-        return -1;
-    }
-    ZERO=0;
-    ONE=0;
-    for(uint y=0; y<g->size; y++){
-        if(game_get_number( g,  y,  j) == -1){
+        }
+
+
+        if(game_get_number( g,  x,  j) == -1){
             return -1;
         }
-        if(game_get_number( g,  y,  j) == 0){
-            ZERO++;
+        if(game_get_number( g,  x,  j) == 0){
+            C_ZERO++;
         }
-        if(game_get_number( g,  y,  j) == 1){
-            ONE++;
+        if(game_get_number( g,  x,  j) == 1){
+            C_ONE++;
         }
-        if(game_get_next_number(g, y, j, RIGHT, 2) != -1){
-            if(game_get_number( g,  y,  j) == game_get_next_number(g, y, j, DOWN, 1 != -1)||  game_get_number( g,  y,  j) == game_get_next_number(g, y, j, DOWN, 2 != -1)){
+        if(game_get_next_number(g, x, j, RIGHT, 2) != -1){
+            if(game_get_number( g,  x,  j) == game_get_next_number(g, x, j, DOWN, 1 != -1)||  game_get_number( g,  x,  j) == game_get_next_number(g, x, j, DOWN, 2 != -1)){
                 return -1;
             }
         } 
     }
-    if(ZERO != ONE){
+    if(L_ZERO != L_ONE || C_ZERO != C_ONE){
         return -1;
     }
     return 0;
