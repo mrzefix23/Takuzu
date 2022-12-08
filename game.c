@@ -186,9 +186,6 @@ int game_has_error(cgame g, uint i, uint j){
     int C_ONE=0;
 
     for(int x=0; x<g->size; x++){
-        if(game_get_number( g,  i,  x) == -1){
-            return -1;
-        }
         if(game_get_number( g,  i,  x) == 0){
             L_ZERO++;
         }
@@ -196,30 +193,27 @@ int game_has_error(cgame g, uint i, uint j){
             L_ONE++;
         }
         
-        if(game_get_next_number(g, i, x, DOWN, 2) != -1){
+        if(game_get_next_number(g, i, x, DOWN, 2) != -1 && game_get_number(g, i, x) != -1){
             if(game_get_number( g,  i,  x) == game_get_next_number(g, i, x, DOWN, 1) &&  game_get_number( g,  i,  x)== game_get_next_number(g, i, x, DOWN, 2)){
-                return -1;
+                return EXIT_FAILURE;
             }
         }
 
 
-        if(game_get_number( g,  x,  j) == -1){
-            return -1;
-        }
         if(game_get_number( g,  x,  j) == 0){
             C_ZERO++;
         }
         if(game_get_number( g,  x,  j) == 1){
             C_ONE++;
         }
-        if(game_get_next_number(g, x, j, RIGHT, 2) != -1){
+        if(game_get_next_number(g, x, j, RIGHT, 2) != -1 && game_get_number(g, x, j) != -1 ){
             if(game_get_number( g,  x,  j) == game_get_next_number(g, x, j, DOWN, 1 != -1) &&  game_get_number( g,  x,  j) == game_get_next_number(g, x, j, DOWN, 2 != -1)){
-                return -1;
+                return EXIT_FAILURE;
             }
         } 
     }
-    if(L_ZERO != L_ONE || C_ZERO != C_ONE){
-        return -1;
+    if(L_ZERO > g->size/2 || L_ONE > g->size/2 || C_ZERO > g->size/2 || C_ONE > g->size/2){
+        return EXIT_FAILURE;
     }
     return 0;
 }
