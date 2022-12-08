@@ -12,7 +12,7 @@ int main(void)
     for (int i = 0; i < DEFAULT_SIZE; i++) {
       for (int j = 0; j < DEFAULT_SIZE; j++) { 
         int error = game_has_error(g, i, j);
-        if (error == 1) {
+        if (error != 0) {
           printf("error at square (%d,%d)", i, j);
         }
       }
