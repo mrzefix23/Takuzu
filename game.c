@@ -182,11 +182,10 @@ int game_has_error(cgame g, uint i, uint j){
     }
     int ZERO=0;
     int ONE=0;
-    int EMPTY=0;
 
     for(int x=0; x<g->size; x++){
         if(game_get_number( g,  i,  x) == -1){
-            EMPTY++;
+            return -1;
         }
         if(game_get_number( g,  i,  x) == 0){
             ZERO++;
@@ -201,15 +200,14 @@ int game_has_error(cgame g, uint i, uint j){
             }
         } 
     }
-    if(ZERO != ONE && EMPTY == 0){
+    if(ZERO != ONE){
         return -1;
     }
     ZERO=0;
     ONE=0;
-    EMPTY=0;
     for(uint y=0; y<g->size; y++){
         if(game_get_number( g,  y,  j) == -1){
-            EMPTY++;
+            return -1;
         }
         if(game_get_number( g,  y,  j) == 0){
             ZERO++;
@@ -223,7 +221,7 @@ int game_has_error(cgame g, uint i, uint j){
             }
         } 
     }
-    if(ZERO != ONE && EMPTY == 0){
+    if(ZERO != ONE){
         return -1;
     }
     return 0;
