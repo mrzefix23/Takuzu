@@ -200,6 +200,7 @@ int game_has_error(cgame g, uint i, uint j){
         }
 
 
+
         if(game_get_number( g,  x,  j) == 0){
             C_ZERO++;
         }
