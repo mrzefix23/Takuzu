@@ -208,12 +208,12 @@ int game_has_error(cgame g, uint i, uint j){
     }
     for(int k=0; k<g->size-2;k++){
         if(game_get_number(g, i, k) != -1){
-            if(game_get_number( g,  i,  k) == game_get_next_number(g, i, k, RIGHT, 1) &&  game_get_number( g,  i,  k)== game_get_next_number(g, i, k, RIGHT, 2)){
+            if(game_get_number( g,  i,  k) == game_get_next_number(g, i, k, DOWN, 1) &&  game_get_number( g,  i,  k)== game_get_next_number(g, i, k, DOWN, 2)){
                 return EXIT_FAILURE;
             }
         }
         if(game_get_number(g, k, j) != -1 ){
-            if(game_get_number( g,  k,  j) == game_get_next_number(g, k, j, DOWN, 1 != -1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, DOWN, 2 != -1)){
+            if(game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 2)){
                 return EXIT_FAILURE;
             }
         } 
