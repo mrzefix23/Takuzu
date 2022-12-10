@@ -193,14 +193,12 @@ int game_has_error(cgame g, uint i, uint j){
             L_ONE++;
         }
         
-       
-
 
 
         if(game_get_number( g,  x,  j) == 0){
             C_ZERO++;
         }
-        if(game_get_number( g,  x,  j) == 1){
+        else if(game_get_number( g,  x,  j) == 1){
             C_ONE++;
         }
         
@@ -215,7 +213,7 @@ int game_has_error(cgame g, uint i, uint j){
             }
         }
         if(game_get_number(g, k, j) != -1 ){
-            if(game_get_number( g,  k,  j) == game_get_next_number(g, k, j, DOWN, 1 != -1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, DOWN, 2 != -1)){
+            if(game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 1 != -1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 2 != -1)){
                 return EXIT_FAILURE;
             }
         } 
