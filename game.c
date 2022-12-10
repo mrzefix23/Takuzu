@@ -260,7 +260,7 @@ bool game_is_over(cgame g){
        exit(EXIT_FAILURE);
     }
     for(int i=0; i<g->size; i++){
-        for(int j=0; i<g->size; j++){
+        for(int j=0; j<g->size; j++){
             if(game_has_error( g,  i,  j) != 0 || game_get_number( g,  i,  j) == -1){
                 return false;
             }
