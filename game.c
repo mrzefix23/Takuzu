@@ -8,9 +8,9 @@
 
 #include "game_aux.h"
 
-struct game_s {
-  square* tab;
-  uint size;
+struct game_s {  // structure du jeu
+  square* tab;   // tableau contenant le jeu
+  uint size;     // taille du jeu
 };
 
 ////////////////////// YANIS ////////////////////
