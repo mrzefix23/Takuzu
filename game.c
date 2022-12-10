@@ -184,22 +184,27 @@ int game_has_error(cgame g, uint i, uint j){
     int L_ONE=0;
     int C_ZERO=0;
     int C_ONE=0;
-
+    int C_tab[]={-1,-1,-1,-1,-1,-1};
+    int L_tab[]={-1,-1,-1,-1,-1,-1};
     for(int x=0; x<g->size; x++){
         if(game_get_number( g,  i,  x) == 0){
             L_ZERO++;
+            L_tab[x]=0;
         }
         else if(game_get_number( g,  i,  x) == 1){
             L_ONE++;
+            L_tab[x]=1;
         }
         
 
 
         if(game_get_number( g,  x,  j) == 0){
             C_ZERO++;
+            C_tab[x]=0;
         }
         else if(game_get_number( g,  x,  j) == 1){
             C_ONE++;
+            C_tab[x]=1;
         }
         
     }
@@ -207,19 +212,21 @@ int game_has_error(cgame g, uint i, uint j){
         return EXIT_FAILURE;
     }
     for(int k=0; k<g->size-2;k++){
-        if(game_get_number(g, i, k) != -1){
-            if(game_get_number( g,  i,  k) == game_get_next_number(g, i, k, DOWN, 1) &&  game_get_number( g,  i,  k)== game_get_next_number(g, i, k, DOWN, 2)){
+        if(L_tab[k] != -1){
+            if(L_tab[k]==L_tab[k+1] && L_tab[k]==L_tab[k+2]){
                 return EXIT_FAILURE;
             }
         }
-        if(game_get_number(g, k, j) != -1 ){
-            if(game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 2)){
+        if(C_tab[k] != -1 ){
+            if(C_tab[k]==C_tab[k+1] && C_tab[k]==C_tab[k+2]){
                 return EXIT_FAILURE;
             }
         } 
     } 
     return 0;
 }
+//game_get_number( g,  i,  k) == game_get_next_number(g, i, k, DOWN, 1) &&  game_get_number( g,  i,  k)== game_get_next_number(g, i, k, DOWN, 2)
+//game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 1) &&  game_get_number( g,  k,  j) == game_get_next_number(g, k, j, RIGHT, 2)
 
 bool game_check_move(cgame g, uint i, uint j, square s){
     if(g == NULL){
