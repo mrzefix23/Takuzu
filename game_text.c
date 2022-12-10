@@ -10,7 +10,7 @@ int main(void)
   while (game_is_over(g) != true) {
     game_print(g);
     for (int i = 0; i < DEFAULT_SIZE; i++) {
-      for (int j = 0; j < DEFAULT_SIZE; j++) { 
+      for (int j = 0; j < DEFAULT_SIZE; j++) {
         int error = game_has_error(g, i, j);
         if (error != 0) {
           printf("error at square (%d,%d)", i, j);

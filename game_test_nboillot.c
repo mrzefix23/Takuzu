@@ -3,63 +3,63 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "game.h"
 #include "game_aux.h"
 
-
-
-
 /* ********** TEST DUMMY ********** */
 
-bool test_dummy(){
-    return true;
-}
+bool test_dummy() { return true; }
 
 /* ********** TEST game_play_move ********** */
 
-bool test_game_play_move(){
+bool test_game_play_move()
+{
   game g = game_default();
-  game_play_move(g, 0 , 0 , S_ZERO);
+  game_play_move(g, 0, 0, S_ZERO);
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
   game_delete(g);
-  if(test1){
+  if (test1) {
     return true;
   }
-  return false; 
+  return false;
 }
 
 /* ********** TEST game_is_over ********** */
 
-bool test_game_is_over(){
+bool test_game_is_over()
+{
   game g = game_default_solution();
-  bool test1 = game_is_over(g)==true;
-  game_play_move(g, 1 , 1 , S_ZERO);
-  game_play_move(g, 1 , 4 , S_ONE);
-  game_play_move(g, 1 , 5 , S_ONE);
-  bool test2 = game_is_over(g)!=true;
-  game_play_move(g, 1 , 1 , S_ONE);
-  bool test3= game_is_over(g)!=true;
+  bool test1 = game_is_over(g) == true;
+  game_play_move(g, 1, 1, S_ZERO);
+  game_play_move(g, 1, 4, S_ONE);
+  game_play_move(g, 1, 5, S_ONE);
+  bool test2 = game_is_over(g) != true;
+  game_play_move(g, 1, 1, S_ONE);
+  bool test3 = game_is_over(g) != true;
   game_delete(g);
-  if (test1 && test2 && test3){
+  if (test1 && test2 && test3) {
     return true;
   }
-  return false; 
+  return false;
 }
 
 /* ********** TEST game_restart ********** */
-bool test_game_restart(){
+bool test_game_restart()
+{
   game g = game_default_solution();
   game_restart(g);
-  bool test1 = game_is_over(g)==1;
+  bool test1 = game_is_over(g) == 1;
   game_delete(g);
-  if(test1 == 0){
+  if (test1 == 0) {
     return true;
   }
-  return false; 
+  return false;
 }
 
 /* ********** TEST game_print ********** */
-bool test_game_print(){
+bool test_game_print()
+{
   game g = game_default_solution();
   game_print(g);
   game_delete(g);
@@ -67,46 +67,45 @@ bool test_game_print(){
 }
 
 /* ********** TEST game_default ********** */
-bool test_game_default(){
+bool test_game_default()
+{
   game g1 = game_default();
-  bool test1 = game_get_square(g1,1,0) == S_IMMUTABLE_ONE;
-  bool test2 = game_get_square(g1,2,0) == S_IMMUTABLE_ZERO;
-  bool test3 = game_get_square(g1,1,2) == S_IMMUTABLE_ZERO;
-  bool test4 = game_get_square(g1,4,2) == S_IMMUTABLE_ZERO;
-  bool test5 = game_get_square(g1,1,3) == S_IMMUTABLE_ZERO;
-  bool test6 = game_get_square(g1,2,3) == S_IMMUTABLE_ONE;
-  bool test7 = game_get_square(g1,2,4) == S_IMMUTABLE_ONE;
-  bool test8 = game_get_square(g1,5,4) == S_IMMUTABLE_ZERO;
-  bool test9 = game_get_square(g1,5,5) == S_IMMUTABLE_ZERO;
-  if(test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9){
+  bool test1 = game_get_square(g1, 1, 0) == S_IMMUTABLE_ONE;
+  bool test2 = game_get_square(g1, 2, 0) == S_IMMUTABLE_ZERO;
+  bool test3 = game_get_square(g1, 1, 2) == S_IMMUTABLE_ZERO;
+  bool test4 = game_get_square(g1, 4, 2) == S_IMMUTABLE_ZERO;
+  bool test5 = game_get_square(g1, 1, 3) == S_IMMUTABLE_ZERO;
+  bool test6 = game_get_square(g1, 2, 3) == S_IMMUTABLE_ONE;
+  bool test7 = game_get_square(g1, 2, 4) == S_IMMUTABLE_ONE;
+  bool test8 = game_get_square(g1, 5, 4) == S_IMMUTABLE_ZERO;
+  bool test9 = game_get_square(g1, 5, 5) == S_IMMUTABLE_ZERO;
+  if (test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9) {
     return true;
   }
-  return false; 
+  return false;
 }
 
 /* ********** TEST game_default_solution ********** */
-bool test_game_default_solution(){
+bool test_game_default_solution()
+{
   game g = game_default_solution();
-  bool test1 = game_get_square(g,0,0) == S_ZERO;
-  bool test2 = game_get_square(g,3,0) == S_ONE;
-  bool test3 = game_get_square(g,4,0) == S_ZERO;
-  bool test4 = game_get_square(g,5,0) == S_ONE;
+  bool test1 = game_get_square(g, 0, 0) == S_ZERO;
+  bool test2 = game_get_square(g, 3, 0) == S_ONE;
+  bool test3 = game_get_square(g, 4, 0) == S_ZERO;
+  bool test4 = game_get_square(g, 5, 0) == S_ONE;
 
-  bool test5 = game_get_square(g,0,1) == S_ZERO;
-  bool test6 = game_get_square(g,1,1) == S_ONE;
- 
-  
-  if(test1 && test2 && test3 && test4 && test5 && test6){
-    return true; 
+  bool test5 = game_get_square(g, 0, 1) == S_ZERO;
+  bool test6 = game_get_square(g, 1, 1) == S_ONE;
+
+  if (test1 && test2 && test3 && test4 && test5 && test6) {
+    return true;
   }
-  return false; 
+  return false;
 }
-
-
 
 /* ********** USAGE ********** */
 
-void usage(int argc, char *argv[])
+void usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
   exit(EXIT_FAILURE);
@@ -114,47 +113,37 @@ void usage(int argc, char *argv[])
 
 /* ********** MAIN ROUTINE ********** */
 
-int main(int argc, char *argv[]){
-  if (argc == 1)
-    usage(argc, argv);
+int main(int argc, char* argv[])
+{
+  if (argc == 1) usage(argc, argv);
 
   // start test
   fprintf(stderr, "=> Start test \"%s\"\n", argv[1]);
   bool ok = false;
   if (strcmp("dummy", argv[1]) == 0)
     ok = test_dummy();
-  else if(strcmp("game_play_move", argv[1]) == 0){
+  else if (strcmp("game_play_move", argv[1]) == 0) {
     ok = test_game_play_move();
-  }
-  else if(strcmp("game_is_over", argv[1]) == 0){
+  } else if (strcmp("game_is_over", argv[1]) == 0) {
     ok = test_game_is_over();
-  }
-  else if(strcmp("game_restart", argv[1]) == 0){
+  } else if (strcmp("game_restart", argv[1]) == 0) {
     ok = test_game_restart();
-  }
-  else if(strcmp("game_print", argv[1]) == 0){
+  } else if (strcmp("game_print", argv[1]) == 0) {
     ok = test_game_print();
-  }
-  else if(strcmp("game_default", argv[1]) == 0){
+  } else if (strcmp("game_default", argv[1]) == 0) {
     ok = test_game_default();
-  }
-  else if(strcmp("game_default_solution", argv[1]) == 0){
+  } else if (strcmp("game_default_solution", argv[1]) == 0) {
     ok = test_game_default_solution();
-  }
-  else
-  {
+  } else {
     fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
     exit(EXIT_FAILURE);
   }
 
   // print test result
-  if (ok)
-  {
+  if (ok) {
     fprintf(stderr, "Test \"%s\" finished: SUCCESS\n", argv[1]);
     return EXIT_SUCCESS;
-  }
-  else
-  {
+  } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }
