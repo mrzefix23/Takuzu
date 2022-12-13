@@ -9,7 +9,7 @@ set(CMAKE_VERBOSE_MAKEFILE OFF)
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall") 
 
 add_executable(game_text game_text.c game.h game_aux.h game)
-add_library(game game.c game_aux.c)
+add_library(game game.c game_aux.c game_ext.c)
 target_link_libraries(game_text game m)
 
 #test Loris Pineaud
