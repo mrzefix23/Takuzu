@@ -335,8 +335,8 @@ void game_restart(game g)
     fprintf(stderr, "Invalid parameters");
     exit(EXIT_FAILURE);
   }
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  for (uint i = 0; i < g->height; i++) {
+    for (uint j = 0; j < g->width; j++) {
       square s = game_get_square(g, i, j);
       if ((s == S_ONE) || (s == S_ZERO)) {
         game_set_square(g, i, j, S_EMPTY);
