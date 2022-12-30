@@ -92,6 +92,11 @@ void game_undo(game g) {
         fprintf(stderr, "Invalid arguments");
         exit(EXIT_FAILURE);
     }
+    if (*file_joue == NULL){
+        fprintf(stderr, "Invalid arguments");
+        exit(EXIT_FAILURE);
+    } 
+
     queue *file_supp = queue_new();
 
     int j = queue_peek_tail(*file_joue);
@@ -114,4 +119,20 @@ void game_redo(game g) {
         fprintf(stderr, "Invalid arguments");
         exit(EXIT_FAILURE);
     }
+    if (*file_supp == NULL){
+        fprintf(stderr, "Invalid arguments");
+        exit(EXIT_FAILURE);
+    } 
+
+    square s = queue_peek_tail(*file_supp);
+    queue_pop_tail(*file_supp);
+
+    int i = queue_peek_tail(*file_supp);
+    queue_pop_tail(*file_supp);
+
+    int i = queue_peek_tail(*file_supp);
+    queue_pop_tail(*file_supp);
+
+    game_play_move(g, i, j, s);
+
 }
