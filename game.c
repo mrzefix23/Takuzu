@@ -28,6 +28,7 @@ game game_new(square* squares)
   }
   g->tab = tab;
   g->width = DEFAULT_SIZE;
+  g->height = DEFAULT_SIZE;
   return g;
 }
 
@@ -58,8 +59,8 @@ game game_copy(cgame g)
     exit(EXIT_FAILURE);
   }
   game g2 = game_new_empty();
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int i = 0; i < g2->height; i++) {
+    for (int j = 0; j < g2->height ; j++) {
       square s2 = game_get_square(g, i, j);
       game_set_square(g2, i, j, s2);
     }

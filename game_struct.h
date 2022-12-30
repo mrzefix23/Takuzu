@@ -13,10 +13,10 @@
 
 struct game_s {  // structure du jeu
   square* tab;   // tableau contenant le jeu
-  uint width;     // taille du jeu
-  uint height;     // taille du jeu
-  bool wrapping;
-  bool unique;
+  uint width;     // largeur du jeu
+  uint height;     // hauteur du jeu
+  bool wrapping;   // pas la meme lettre 3fois de suite
+  bool unique;     // pas de doublons de lignes, ni de doublons de colonnes.
 };
 
 
