@@ -1,6 +1,7 @@
 #include "game_ext.h"
-
 #include "game_struct.h"
+#include "queue.c"
+#include "queue.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
     game g = malloc(sizeof(struct game_s));
@@ -88,12 +89,12 @@ void game_undo(game g) {
     if (g == NULL) {
         fprintf(stderr, "Invalid arguments");
         exit(EXIT_FAILURE);
-  }
+    }
 }
 
 void game_redo(game g) {
     if (g == NULL) {
         fprintf(stderr, "Invalid arguments");
         exit(EXIT_FAILURE);
-  }
+    }
 }
