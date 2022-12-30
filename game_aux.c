@@ -3,27 +3,27 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-
+#include "game_struct.h"
 #include "game.h"
 
 void game_print(cgame g)
 {
   // partie encadrement
   printf("   ");
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < g->height; i++) {
     printf("%d", i);
   }
   printf("\n");
   printf("   ");
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < g->height; i++) {
     printf("-");
   }
   printf("\n");
 
   // partie tableau
-  for (int j = 0; j < DEFAULT_SIZE; j++) {
+  for (int j = 0; j < g->width; j++) {
     printf("%d |", j);
-    for (int i = 0; i < DEFAULT_SIZE; i++) {
+    for (int i = 0; i < g->height; i++) {
       if (game_get_square(g, i, j) == S_ZERO) {
         printf("w");
       } else if (game_get_square(g, i, j) == S_ONE) {
@@ -41,7 +41,7 @@ void game_print(cgame g)
 
   // partie fin
   printf("   ");
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < g->height; i++) {
     printf("-");
   }
   printf("\n");
