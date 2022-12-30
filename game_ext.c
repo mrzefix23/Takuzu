@@ -1,7 +1,9 @@
 #include "game_ext.h"
 #include "game_struct.h"
-#include "queue.c"
 #include "queue.h"
+#include "game.h"
+#include "game.c"
+
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique) {
     game g = malloc(sizeof(struct game_s));
@@ -90,6 +92,21 @@ void game_undo(game g) {
         fprintf(stderr, "Invalid arguments");
         exit(EXIT_FAILURE);
     }
+    queue *file_supp = queue_new();
+
+    int j = queue_peek_tail(*file_joue);
+    queue_push_head(*file_supp, j);
+    queue_pop_tail(*file_joue);
+
+    int i = queue_peek_tail(*file_joue);
+    queue_push_head(*file_supp, i);
+    queue_pop_tail(*file_joue);
+
+    square s = queue_peek_tail(*file_joue);
+    queue_push_head(*file_supp, s);
+    queue_pop_tail(*file_joue);
+
+    game_set_square(g, i, j, S_EMPTY);
 }
 
 void game_redo(game g) {
