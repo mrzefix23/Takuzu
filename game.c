@@ -277,12 +277,17 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   return true;
 }
 
-void game_play_move(game g, uint i, uint j, square s)
-{
+void game_play_move(game g, uint i, uint j, square s){
+
+queue *pile_joue = queue_new();
+
   if (game_check_move(g, i, j, s)) {
     game_set_square(g, i, j, s);
+    s = game_get_square(g,i,j);
+    queue_push_tail(pile_joue,s);
   }
 }
+
 
 bool game_is_over(cgame g)
 {
