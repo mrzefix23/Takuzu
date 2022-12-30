@@ -25,6 +25,10 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->height = nb_rows;
   g->unique = unique;
   g->wrapping = wrapping;
+
+  queue *file_joue = queue_new();
+  queue *file_supp = queue_new();
+
   return g;
 }
     
@@ -97,7 +101,6 @@ void game_undo(game g) {
         exit(EXIT_FAILURE);
     } 
 
-    queue *file_supp = queue_new();
 
     int j = queue_peek_tail(*file_joue);
     queue_push_head(*file_supp, j);

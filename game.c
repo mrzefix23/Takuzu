@@ -339,4 +339,6 @@ void game_restart(game g)
       }
     }
   }
+  queue_clear(*file_joue);
+  queue_clear(*file_supp);
 }
