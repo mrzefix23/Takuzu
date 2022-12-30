@@ -285,8 +285,11 @@ queue *file_joue = queue_new();
     game_set_square(g, i, j, s);
     s = game_get_square(g,i,j);
     queue_push_tail(file_joue,s);
+    queue_push_tail(file_joue,i);
+    queue_push_tail(file_joue,j);
+
   }
-}
+} 
 
 
 bool game_is_over(cgame g)

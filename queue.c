@@ -36,7 +36,7 @@ queue *queue_new()
   q->tail = q->head = NULL;
   return q;
 }
-
+ 
 /* *********************************************************** */
 
 void queue_push_head(queue *q, void *data)
