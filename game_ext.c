@@ -84,6 +84,16 @@ bool game_is_unique(cgame g)
   return g->unique;
 }
 
-void game_undo(game g) {}
+void game_undo(game g) {
+    if (g == NULL) {
+        fprintf(stderr, "Invalid arguments");
+        exit(EXIT_FAILURE);
+  }
+}
 
-void game_redo(game g) {}
+void game_redo(game g) {
+    if (g == NULL) {
+        fprintf(stderr, "Invalid arguments");
+        exit(EXIT_FAILURE);
+  }
+}
