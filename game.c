@@ -1,9 +1,6 @@
 
 #include "game.h"
 
-#include "queue.c"
-#include "queue.h"
-
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +9,8 @@
 #include "game_aux.h"
 #include "game_ext.c"
 #include "game_struct.h"
+#include "queue.c"
+#include "queue.h"
 
 ////////////////////// YANIS ////////////////////
 
@@ -95,7 +94,6 @@ void game_delete(game g)
   queue_clear(*file_supp);
   queue_free(*file_joue);
   queue_free(*file_supp);
-
 }
 
 void game_set_square(game g, uint i, uint j, square s)
@@ -282,19 +280,16 @@ bool game_check_move(cgame g, uint i, uint j, square s)
   return true;
 }
 
-void game_play_move(game g, uint i, uint j, square s){
-
-
+void game_play_move(game g, uint i, uint j, square s)
+{
   if (game_check_move(g, i, j, s)) {
     game_set_square(g, i, j, s);
-    s = game_get_square(g,i,j);
-    queue_push_tail(file_joue,s);
-    queue_push_tail(file_joue,i);
-    queue_push_tail(file_joue,j);
-
+    s = game_get_square(g, i, j);
+    queue_push_tail(file_joue, s);
+    queue_push_tail(file_joue, i);
+    queue_push_tail(file_joue, j);
   }
-} 
-
+}
 
 bool game_is_over(cgame g)
 {
@@ -335,8 +330,8 @@ void game_restart(game g)
     fprintf(stderr, "Invalid parameters");
     exit(EXIT_FAILURE);
   }
-  for (uint i = 0; i < DEFAULT_SIZE; i++) {
-    for (uint j = 0; j < DEFAULT_SIZE; j++) {
+  for (uint i = 0; i < g->height; i++) {
+    for (uint j = 0; j < g->width; j++) {
       square s = game_get_square(g, i, j);
       if ((s == S_ONE) || (s == S_ZERO)) {
         game_set_square(g, i, j, S_EMPTY);

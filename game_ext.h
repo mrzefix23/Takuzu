@@ -20,7 +20,7 @@
 /**
  * @brief Creates a new game with extended options and initializes it.
  * @details See description of game extensions on @ref index.
- * @param nb_rows number of rows in game
+ * @param nb_rows number of rows in game 
  * @param nb_cols number of columns in game
  * @param squares an array describing the initial state of each square using row-major storage
  * @param wrapping wrapping option

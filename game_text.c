@@ -5,7 +5,6 @@
 #include "game_aux.h"
 #include "game_ext.c"
 
-
 int main(void)
 {
   game g = game_default();
