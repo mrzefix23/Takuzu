@@ -28,7 +28,7 @@ typedef struct element_s element_t;
 
 /* *********************************************************** */
 
-queue *queue_new()
+queue *queue_new() 
 {
   queue *q = malloc(sizeof(queue));
   assert(q);
