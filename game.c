@@ -91,6 +91,11 @@ void game_delete(game g)
   }
   free(g->tab);
   free(g);
+  queue_clear(*file_joue);
+  queue_clear(*file_supp);
+  queue_free(*file_joue);
+  queue_free(*file_supp);
+
 }
 
 void game_set_square(game g, uint i, uint j, square s)
@@ -279,7 +284,6 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s){
 
-queue *file_joue = queue_new();
 
   if (game_check_move(g, i, j, s)) {
     game_set_square(g, i, j, s);
