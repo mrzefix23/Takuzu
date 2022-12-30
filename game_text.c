@@ -3,6 +3,8 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.c"
+
 
 int main(void)
 {
@@ -27,6 +29,12 @@ int main(void)
     }
     if (c == 'r') {
       game_restart(g);
+    }
+    if (c == 'z') {
+      game_undo(g);
+    }
+    if (c == 'y') {
+      game_redo(g);
     }
     if (c == 'q') {
       printf("shame\n");
