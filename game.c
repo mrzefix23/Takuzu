@@ -61,13 +61,8 @@ game game_copy(cgame g)
     exit(EXIT_FAILURE);
   }
   game g2 = game_new_empty();
-<<<<<<< HEAD
-  for (int i = 0; i < g2->height; i++) {
-    for (int j = 0; j < g2->height ; j++) {
-=======
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
->>>>>>> b2c44017f3ea239b7b157d4dbd25bbc7321ed2ac
       square s2 = game_get_square(g, i, j);
       game_set_square(g2, i, j, s2);
     }
