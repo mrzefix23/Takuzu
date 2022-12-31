@@ -9,11 +9,11 @@
 #include "game.h"
 #include "game_aux.h"
 
-struct game_s {   // structure du jeu
-  square* tab;    // tableau contenant le jeu
-  uint width;     // largeur du jeu
-  uint height;    // hauteur du jeu
-  bool wrapping;  // pas la meme lettre 3fois de suite
+struct game_s {   // structure du jeu.
+  square* tab;    // tableau contenant le jeu.
+  uint width;     // largeur du jeu.
+  uint height;    // hauteur du jeu.
+  bool wrapping;  // pas la meme lettre 3fois de suite.
   bool unique;    // pas de doublons de lignes, ni de doublons de colonnes.
 };
 
