@@ -1,9 +1,9 @@
 #include "game_ext.h"
 
-#include "game.c"
 #include "game.h"
 #include "game_struct.h"
 #include "queue.h"
+#include "queue.c"
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
@@ -27,8 +27,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->unique = unique;
   g->wrapping = wrapping;
 
-  queue* file_joue = queue_new();
-  queue* file_supp = queue_new();
+   g->file_joue = queue_new();
+   g->file_supp = queue_new();
 
   return g;
 }
@@ -96,25 +96,25 @@ bool game_is_unique(cgame g)
 void game_undo(game g)
 {
   if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
+    fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
-  if (*file_joue == NULL) {
-    fprintf(stderr, "Invalid arguments");
+  if (g->file_joue == NULL) {
+    fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
 
-  int j = queue_peek_tail(*file_joue);
-  queue_push_head(*file_supp, j);
-  queue_pop_tail(*file_joue);
+  int j = queue_peek_tail(g->file_joue);
+  queue_push_head(g->file_supp, j);
+  queue_pop_tail(g->file_joue);
 
-  int i = queue_peek_tail(*file_joue);
-  queue_push_head(*file_supp, i);
-  queue_pop_tail(*file_joue);
+  int i = queue_peek_tail(g->file_joue);
+  queue_push_head(g->file_supp, i);
+  queue_pop_tail(g->file_joue);
 
-  square s = queue_peek_tail(*file_joue);
-  queue_push_head(*file_supp, s);
-  queue_pop_tail(*file_joue);
+  square s = queue_peek_tail(g->file_joue);
+  queue_push_head(g->file_supp, s);
+  queue_pop_tail(g->file_joue);
 
   game_set_square(g, i, j, S_EMPTY);
 }
@@ -122,22 +122,22 @@ void game_undo(game g)
 void game_redo(game g)
 {
   if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
+    fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
-  if (*file_supp == NULL) {
-    fprintf(stderr, "Invalid arguments");
+  if (g->file_supp == NULL) {
+    fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
 
-  square s = queue_peek_tail(*file_supp);
-  queue_pop_tail(*file_supp);
+  square s = queue_peek_tail(g->file_supp);
+  queue_pop_tail(g->file_supp);
 
-  int i = queue_peek_tail(*file_supp);
-  queue_pop_tail(*file_supp);
+  int i = queue_peek_tail(g->file_supp);
+  queue_pop_tail(g->file_supp);
 
-  int i = queue_peek_tail(*file_supp);
-  queue_pop_tail(*file_supp);
+  int j = queue_peek_tail(g->file_supp);
+  queue_pop_tail(g->file_supp);
 
   game_play_move(g, i, j, s);
 }

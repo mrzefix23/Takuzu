@@ -7,9 +7,9 @@
 #include <string.h>
 
 #include "game_aux.h"
-#include "game_ext.c"
+#include "game_ext.h"
 #include "game_struct.h"
-#include "queue.c"
+
 #include "queue.h"
 
 ////////////////////// YANIS ////////////////////
@@ -32,6 +32,11 @@ game game_new(square* squares)
   g->tab = tab;
   g->width = DEFAULT_SIZE;
   g->height = DEFAULT_SIZE;
+  g->unique = false;
+  g->wrapping = false;
+
+  g->file_joue = queue_new();
+  g->file_supp = queue_new();
   return g;
 }
 
@@ -53,6 +58,11 @@ game game_new_empty(void)
   g->tab = tab;
   g->width = DEFAULT_SIZE;
   g->height = DEFAULT_SIZE;
+  g->unique = false;
+  g->wrapping = false;
+
+  g->file_joue = queue_new();
+  g->file_supp = queue_new();
   return g;
 }
 
@@ -90,10 +100,10 @@ void game_delete(game g)
   }
   free(g->tab);
   free(g);
-  queue_clear(*file_joue);
-  queue_clear(*file_supp);
-  queue_free(*file_joue);
-  queue_free(*file_supp);
+  queue_clear(g->file_joue);
+  queue_clear(g->file_supp);
+  queue_free(g->file_joue);
+  queue_free(g->file_supp);
 }
 
 void game_set_square(game g, uint i, uint j, square s)
@@ -284,10 +294,9 @@ void game_play_move(game g, uint i, uint j, square s)
 {
   if (game_check_move(g, i, j, s)) {
     game_set_square(g, i, j, s);
-    s = game_get_square(g, i, j);
-    queue_push_tail(file_joue, s);
-    queue_push_tail(file_joue, i);
-    queue_push_tail(file_joue, j);
+    queue_push_tail(g->file_joue, s);
+    queue_push_tail(g->file_joue, i);
+    queue_push_tail(g->file_joue, j);
   }
 }
 
@@ -338,6 +347,6 @@ void game_restart(game g)
       }
     }
   }
-  queue_clear(*file_joue);
-  queue_clear(*file_supp);
+  queue_clear(g->file_joue);
+  queue_clear(g->file_supp);
 }

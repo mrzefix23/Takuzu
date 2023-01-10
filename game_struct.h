@@ -8,6 +8,8 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "queue.h"
+
 
 struct game_s {   // structure du jeu.
   square* tab;    // tableau contenant le jeu.
@@ -15,6 +17,8 @@ struct game_s {   // structure du jeu.
   uint height;    // hauteur du jeu.
   bool wrapping;  // pas la meme lettre 3fois de suite.
   bool unique;    // pas de doublons de lignes, ni de doublons de colonnes.
+  queue* file_joue;
+  queue* file_supp;
 };
 
 #endif  // __GAME_STRUCT_H__
