@@ -112,7 +112,7 @@ void game_undo(game g)
   queue_push_head(g->file_supp, i);
   queue_pop_tail(g->file_joue);
 
-  square s = queue_peek_tail(g->file_joue);
+  int s = queue_peek_tail(g->file_joue);
   queue_push_head(g->file_supp, s);
   queue_pop_tail(g->file_joue);
 
@@ -130,7 +130,7 @@ void game_redo(game g)
     exit(EXIT_FAILURE);
   }
 
-  square s = queue_peek_tail(g->file_supp);
+  int s = queue_peek_tail(g->file_supp);
   queue_pop_tail(g->file_supp);
 
   int i = queue_peek_tail(g->file_supp);
@@ -139,5 +139,6 @@ void game_redo(game g)
   int j = queue_peek_tail(g->file_supp);
   queue_pop_tail(g->file_supp);
 
-  game_play_move(g, i, j, s);
+  if(s==0){game_play_move(g, i, j, S_ZERO);} 
+  else if(s==1){game_play_move(g, i, j, S_ONE);} 
 }

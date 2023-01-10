@@ -8,8 +8,8 @@ enable_testing()
 set(CMAKE_VERBOSE_MAKEFILE OFF)
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall") 
 
-add_executable(game_text game_text.c game.h game_aux.h game)
-add_library(game game.c game_aux.c game_ext.c queue.c)
+add_executable(game_text game_text.c game.h game_aux.h game_ext.h queue.h game)
+add_library(game game.c game_aux.c game_ext.c queue.c game_struct.h)
 target_link_libraries(game_text game m)
 
 #test Loris Pineaud

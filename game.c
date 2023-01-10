@@ -294,7 +294,7 @@ void game_play_move(game g, uint i, uint j, square s)
 {
   if (game_check_move(g, i, j, s)) {
     game_set_square(g, i, j, s);
-    queue_push_tail(g->file_joue, s);
+    queue_push_tail(g->file_joue, game_get_number(g,i,j));
     queue_push_tail(g->file_joue, i);
     queue_push_tail(g->file_joue, j);
   }
