@@ -10,6 +10,7 @@ int main(void)
   game g = game_default();
   while (game_is_over(g) != true) {
     game_print(g);
+    printf("1");
     for (int i = 0; i < DEFAULT_SIZE; i++) {
       for (int j = 0; j < DEFAULT_SIZE; j++) {
         int error = game_has_error(g, i, j);
@@ -18,6 +19,7 @@ int main(void)
         }
       }
     }
+    printf("2");
     char c;
     scanf("%c", &c);
     if (c == 'h') {
@@ -26,19 +28,24 @@ int main(void)
           "to put an x and an y(betwin 0 and %d) after",
           DEFAULT_SIZE);
     }
+    printf("3");
     if (c == 'r') {
       game_restart(g);
     }
+    printf("4");
     if (c == 'z') {
       game_undo(g);
     }
+    printf("5");
     if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
       game_redo(g);
     }
+    printf("6");
     if (c == 'q') {
       printf("shame\n");
       return EXIT_SUCCESS;
     }
+    printf("7");
     if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
@@ -52,7 +59,9 @@ int main(void)
         }
       }
     }
+    printf("8");
   }
+
   game_print(g);
   game_delete(g);
   printf("congratulations\n");
