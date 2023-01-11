@@ -97,12 +97,11 @@ void game_delete(game g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
+  queue_free_full(g->file_joue, free );
+  queue_free_full(g->file_supp, free );
   free(g->tab);
   free(g);
-  queue_clear(g->file_joue);
-  queue_clear(g->file_supp);
-  queue_free(g->file_joue);
-  queue_free(g->file_supp);
+  
 }
 
 void game_set_square(game g, uint i, uint j, square s)
@@ -234,22 +233,27 @@ int game_has_error(cgame g, uint i, uint j)
   bool unique = game_is_unique(g);
 
   for (int k = 0; k < g->width - 1; k++) {
-    if (L_tab[k] != -1)
-      if (k < g->width - 2)
-        if (L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[k + 2])
-          return EXIT_FAILURE;
-        else if (wrap)
-          if ((L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[0]) || (L_tab[k] == L_tab[0] && L_tab[k] == L_tab[1]))
+    if (L_tab[k] != -1) {
+      if (k < g->width - 2) {
+        if (L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[k + 2]) return EXIT_FAILURE;
+        else if (wrap) {
+          if ((L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[0]) || (L_tab[k] == L_tab[0] && L_tab[k] == L_tab[1])) {
             return EXIT_FAILURE;
+          }
+        }
+      }
   }
   for (int k = 0; k < g->height - 1; k++) {
-    if (C_tab[k] != -1)
-      if (k < g->width - 2)
-        if (C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[k + 2])
-          return EXIT_FAILURE;
-        else if (wrap)
+    if (C_tab[k] != -1){
+      if (k < g->width - 2){
+        if (C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[k + 2])  return EXIT_FAILURE;
+        else if (wrap){
           if ((C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[0]) || (C_tab[k] == C_tab[0] && C_tab[k] == C_tab[1]))
             return EXIT_FAILURE;
+      }
+      }
+    }
+  }
   }
 
   if (unique) {
