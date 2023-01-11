@@ -15,6 +15,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
+    free(g);
     exit(EXIT_FAILURE);
   }
   g->width = nb_cols;
@@ -43,6 +44,7 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
   square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
+    free(g);
     exit(EXIT_FAILURE);
   }
   g->width = nb_cols;
