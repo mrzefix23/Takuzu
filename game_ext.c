@@ -83,7 +83,10 @@ bool game_is_wrapping(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  return g->wrapping;
+  if (g->wrapping){
+    return true;
+  }
+  return false;
 }
 
 bool game_is_unique(cgame g)
@@ -92,8 +95,11 @@ bool game_is_unique(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  return g->unique;
-}
+  if (g->unique){
+    return true;
+  }
+  return false;
+}    
 
 void game_undo(game g)
 {
@@ -118,7 +124,7 @@ void game_undo(game g)
   queue_push_head(g->file_supp, s);
   
 
-  game_set_square(g, *i, *j, *s);
+  game_set_square(g, *i, *j, S_EMPTY);
 }
 
 void game_redo(game g)
