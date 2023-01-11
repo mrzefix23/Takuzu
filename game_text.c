@@ -32,7 +32,7 @@ int main(void)
     if (c == 'z') {
       game_undo(g);
     }
-    if (c == 'y') {     /*|| !queue_is_empty(g->file_supp)*/
+    if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
       game_redo(g);
     }
     if (c == 'q') {

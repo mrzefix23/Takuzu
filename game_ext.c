@@ -17,13 +17,13 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-
+  g->width = nb_cols;
+  g->height = nb_rows;
   for (int i = 0; i < g->height * g->width; i++) {
     tab[i] = squares[i];
   }
   g->tab = tab;
-  g->width = nb_cols;
-  g->height = nb_rows;
+
   g->unique = unique;
   g->wrapping = wrapping;
 
@@ -45,13 +45,13 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-
+  g->width = nb_cols;
+  g->height = nb_rows;
   for (int i = 0; i < g->height * g->width; i++) {
     tab[i] = S_EMPTY;
   }
   g->tab = tab;
-  g->width = nb_cols;
-  g->height = nb_rows;
+
   g->unique = unique;
   g->wrapping = wrapping;
   return g;

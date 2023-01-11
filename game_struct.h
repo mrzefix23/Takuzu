@@ -8,9 +8,7 @@
 
 #include "game.h"
 #include "game_aux.h"
-
 #include "queue.h"
-
 
 struct game_s {   // structure du jeu.
   square* tab;    // tableau contenant le jeu.
