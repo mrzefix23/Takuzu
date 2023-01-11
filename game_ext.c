@@ -2,8 +2,8 @@
 
 #include "game.h"
 #include "game_struct.h"
-#include "queue.h"
 #include "queue.c"
+#include "queue.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
@@ -12,7 +12,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-  square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
+  square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
@@ -27,8 +27,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->unique = unique;
   g->wrapping = wrapping;
 
-   g->file_joue = queue_new();
-   g->file_supp = queue_new();
+  g->file_joue = queue_new();
+  g->file_supp = queue_new();
 
   return g;
 }
@@ -40,7 +40,7 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-  square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
+  square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
@@ -139,6 +139,9 @@ void game_redo(game g)
   int j = queue_peek_tail(g->file_supp);
   queue_pop_tail(g->file_supp);
 
-  if(s==0){game_play_move(g, i, j, S_ZERO);} 
-  else if(s==1){game_play_move(g, i, j, S_ONE);} 
+  if (s == 0) {
+    game_play_move(g, i, j, S_ZERO);
+  } else if (s == 1) {
+    game_play_move(g, i, j, S_ONE);
+  }
 }
