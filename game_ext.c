@@ -73,7 +73,10 @@ bool game_is_wrapping(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  return g->wrapping;
+  if (g->wrapping){
+    return true;
+  }
+  return false;
 }
 
 bool game_is_unique(cgame g)
@@ -82,8 +85,11 @@ bool game_is_unique(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  return g->unique;
-}
+  if (g->unique){
+    return true;
+  }
+  return false;
+}    
 
 void game_undo(game g)
 {
@@ -122,21 +128,11 @@ void game_redo(game g)
     exit(EXIT_FAILURE);
   }
 
-  int *s = queue_peek_tail(g->file_supp);
-  queue_pop_tail(g->file_supp);
+  int *s = queue_pop_tail(g->file_supp);
+  
+  int *i = queue_pop_tail(g->file_supp);
+  
+  int *j = queue_pop_tail(g->file_supp);
 
-  int *i = queue_peek_tail(g->file_supp);
-  queue_pop_tail(g->file_supp);
-
-  int *j = queue_peek_tail(g->file_supp);
-  queue_pop_tail(g->file_supp);
-
-  if (*s == 0) {
-    game_play_move(g, *i, *j, S_ZERO);
-  } else if (*s == 1) {
-    game_play_move(g, *i, *j, S_ONE);
-  }
-  else{
-    game_play_move(g, *i, *j, S_EMPTY);
-  }
+  game_play_move(g, *i, *j, *s);  
 }
