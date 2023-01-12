@@ -22,7 +22,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   }
   g->width = nb_cols;
   g->height = nb_rows;
-  for (int i = 0; i < g->height * g->width; i++) {
+  for (int i = 0; i < nb_rows * nb_cols; i++) {
     tab[i] = squares[i];
   }
   g->tab = tab;

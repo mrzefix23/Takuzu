@@ -78,6 +78,8 @@ game game_copy(cgame g)
       game_set_square(g2, i, j, s2);
     }
   }
+  g2->wrapping = g->wrapping;
+  g2->unique = g->unique;
   return g2;
 }
 
