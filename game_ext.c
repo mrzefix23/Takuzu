@@ -12,10 +12,12 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
+  if(nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL){
+    exit(EXIT_FAILURE);
+  }
   square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
-    free(g);
     exit(EXIT_FAILURE);
   }
   g->width = nb_cols;
@@ -36,26 +38,14 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 {
-  game g = malloc(sizeof(struct game_s));
-  if (g == NULL) {
-    fprintf(stderr, "Error on allocating memory");
+  if(nb_rows % 2 != 0 || nb_cols % 2 != 0){
     exit(EXIT_FAILURE);
   }
-  square* tab = malloc(nb_rows * nb_cols * sizeof(square));
-  if (tab == NULL) {
-    fprintf(stderr, "Error on allocating memory");
-    free(g);
-    exit(EXIT_FAILURE);
+  square s[nb_cols * nb_rows];
+  for(int i=0;i<nb_cols*nb_rows;i++){
+    s[i] = S_EMPTY;
   }
-  g->width = nb_cols;
-  g->height = nb_rows;
-  for (int i = 0; i < g->height * g->width; i++) {
-    tab[i] = S_EMPTY;
-  }
-  g->tab = tab;
-
-  g->unique = unique;
-  g->wrapping = wrapping;
+  game g = game_new_ext(nb_rows,nb_cols,s,wrapping,unique);
   return g;
 }
 
@@ -107,18 +97,18 @@ void game_undo(game g)
   }
 
   int *j = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, j);
+  queue_push_head(g->file_supp, *j);
   
 
   int *i = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, i);
+  queue_push_head(g->file_supp, *i);
   
 
   int *s = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, s);
+  queue_push_head(g->file_supp, *s);
   
 
-  game_set_square(g, *i, *j, *s);
+  game_set_square(g, i, j, s);
 }
 
 void game_redo(game g)

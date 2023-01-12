@@ -5,6 +5,7 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
 
 ///////////////       !         ///////////
 
@@ -189,6 +190,22 @@ bool test_game_get_square()
   return ok;
 }
 
+
+bool test_game_undo(){
+    uint nb_rows = 8;
+    uint nb_cols = 6;
+    bool wrapping = false;
+    bool unique = false;
+    game g = game_new_empty_ext( nb_rows,  nb_cols, wrapping, unique);
+
+    game_play_move(g,5,3,S_ONE);
+    game_undo(g);
+    if(game_get_square(g,5,3) == S_ONE){
+      return false;
+    }
+    return true;
+}
+
 void usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
@@ -219,6 +236,8 @@ int main(int argc, char* argv[])
     ok = test_game_set_square();
   } else if (strcmp("game_get_square", argv[1]) == 0) {
     ok = test_game_get_square();
+    } else if (strcmp("game_undo", argv[1]) == 0) {
+    ok = test_game_undo();
   } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
