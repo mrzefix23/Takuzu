@@ -206,6 +206,22 @@ bool test_game_undo(){
     return true;
 }
 
+bool test_game_redo(){
+    uint nb_rows = 6;
+    uint nb_cols = 4;
+    bool wrapping = false;
+    bool unique = false;
+    game g = game_new_empty_ext( nb_rows,  nb_cols, wrapping, unique);
+
+    game_play_move(g,0,4,S_ONE);
+    game_undo(g);
+    game_redo(g);
+    if(game_get_square(g,0,4) != S_ONE){
+      return false;
+    }
+    return true;
+} 
+
 void usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
@@ -236,9 +252,11 @@ int main(int argc, char* argv[])
     ok = test_game_set_square();
   } else if (strcmp("game_get_square", argv[1]) == 0) {
     ok = test_game_get_square();
-    } else if (strcmp("game_undo", argv[1]) == 0) {
+  } else if (strcmp("game_undo", argv[1]) == 0) {
     ok = test_game_undo();
-  } else {
+  } else if (strcmp("game_redo", argv[1]) == 0) {
+    ok = test_game_redo();
+  }else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }
