@@ -31,9 +31,13 @@ game game_new(square* squares)
   g->tab = tab;
   g->width = DEFAULT_SIZE;
   g->height = DEFAULT_SIZE;
+  g->unique = false;
+  g->wrapping = false;
+
+  g->file_joue = queue_new();
+  g->file_supp = queue_new();
   return g;
 }
-
 
 game game_new_empty(void)
 {
