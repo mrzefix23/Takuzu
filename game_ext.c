@@ -7,6 +7,9 @@
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
+  if(nb_rows < 2 || nb_rows > 10 || nb_cols < 2 || nb_cols > 10 ){
+    exit(EXIT_FAILURE);
+  } 
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL) {
     exit(EXIT_FAILURE);
   }
