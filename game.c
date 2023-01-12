@@ -71,17 +71,11 @@ game game_copy(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  game g2 = game_new_empty();
-  for (int i = 0; i < g->height; i++) {
-    for (int j = 0; j < g->width; j++) {
-      square s2 = game_get_square(g, i, j);
-      game_set_square(g2, i, j, s2);
-    }
-  }
-  g2->wrapping = g->wrapping;
-  g2->unique = g->unique;
+  game g2 = game_new_ext(game_nb_rows(g), game_nb_cols(g), g->tab, game_is_wrapping(g), game_is_unique(g));
+
   return g2;
 }
+
 
 bool game_equal(cgame g1, cgame g2)
 {
