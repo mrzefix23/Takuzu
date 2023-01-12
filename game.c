@@ -148,43 +148,29 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     if (i - dist >= 0)
       return game_get_square(g, i - dist, j);
 
-    else if (i - dist >= g->width || wrap)
+    else if (wrap)
       return game_get_square(g, g->height + (i - dist), j);
     else
       return -1;
   } else if (dir == DOWN) {
-<<<<<<< HEAD
-    if (i + dist <= g->width - 1)
-=======
     if (i + dist <= g->height-1)
->>>>>>> 88e2996d1580a00ad480ef8ab9e9a660a5973e04
       return game_get_square(g, i + dist, j);
-    else if (i + dist < 0 || wrap)
-      return game_get_square(g, g->height - (i + dist), j);
+    else if (wrap)
+      return game_get_square(g, (i + dist) % g->height, j);
     else
       return -1;
   } else if (dir == LEFT) {
     if (j - dist >= 0)
       return game_get_square(g, i, j - dist);
-<<<<<<< HEAD
-    else if (j - dist >= g->width || wrap)
-      return game_get_square(g, i, g->width + (j - dist));
-=======
     else if (wrap)
       return game_get_square(g, i, (g->width) + (j - dist));
->>>>>>> 88e2996d1580a00ad480ef8ab9e9a660a5973e04
     else
       return -1;
   } else if (dir == RIGHT) {
     if (j + dist <= g->width-1)
       return game_get_square(g, i, j + dist);
-<<<<<<< HEAD
-    else if (j - dist <= g->width || wrap)
-      return game_get_square(g, i, g->width - (j + dist));
-=======
     else if (wrap)
       return game_get_square(g, i, (j + dist) % g->width);
->>>>>>> 88e2996d1580a00ad480ef8ab9e9a660a5973e04
     else
       return -1;
   }
