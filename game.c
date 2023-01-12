@@ -295,13 +295,20 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s)
 {
-  if (game_check_move(g, i, j, s)) {
-    game_set_square(g, i, j, s);
-    queue_push_tail(g->file_joue, game_get_number(g, i, j));
-    queue_push_tail(g->file_joue, i);
-    queue_push_tail(g->file_joue, j);
+  if (game_check_move(g, i, j, s)== false) {
+    exit(EXIT_FAILURE);
   }
-}
+  move* data = malloc(sizeof(struct move));
+  if(data == NULL){
+    exit(EXIT_FAILURE);
+  }
+  data->s_before = game_get_square(g,i,j);
+  data->s_after = s;
+  data->indicei = i;
+  data->indicej = j;
+  queue_push_tail(g->file_joue, data);
+  game_set_square(g, i, j, s);
+ }
 
 bool game_is_over(cgame g)
 {

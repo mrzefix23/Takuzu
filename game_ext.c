@@ -97,24 +97,13 @@ void game_undo(game g)
     fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
-  if (g->file_joue == NULL) {
-    fprintf(stderr, "Invalid arguments\n");
-    exit(EXIT_FAILURE);
+  if (queue_is_empty(g->file_joue) == true){
+    return;
   }
-
-  int *j = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, *j);
-  
-
-  int *i = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, *i);
-  
-
-  int *s = queue_pop_tail(g->file_joue);
-  queue_push_head(g->file_supp, *s);
-  
-
-  game_set_square(g, i, j, s);
+  move *data = queue_pop_tail(g->file_joue);
+  queue_push_tail(g->file_supp,data);
+  g->tab[data->indicei * g->height + data->indicej] = data->s_before;
+ 
 }
 
 void game_redo(game g)
@@ -123,16 +112,10 @@ void game_redo(game g)
     fprintf(stderr, "Invalid arguments\n");
     exit(EXIT_FAILURE);
   }
-  if (g->file_supp == NULL) {
-    fprintf(stderr, "Invalid arguments\n");
-    exit(EXIT_FAILURE);
+  if (queue_is_empty(g->file_supp) == true){
+    return;
   }
-
-  int *s = queue_pop_tail(g->file_supp);
-  
-  int *i = queue_pop_tail(g->file_supp);
-  
-  int *j = queue_pop_tail(g->file_supp);
-
-  game_play_move(g, *i, *j, *s);  
+  move *data = queue_pop_tail(g->file_supp);
+  queue_push_tail(g->file_joue,data);
+  g->tab[data->indicei * g->height + data->indicej] = data->s_after;
 }
