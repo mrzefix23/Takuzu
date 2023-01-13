@@ -21,10 +21,12 @@ bool test_game_get_number()
   bool test2 = game_get_number(g, 0, 2) == 0;
   bool test3 = game_get_number(g, 0, 0) == -1;
   bool test4 = game_get_number(g, 1, 0) == -1;
-  game_delete(g);
+  
   if (test1 && test2 && test3 && test4) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 
@@ -40,10 +42,11 @@ bool test_game_get_next_square()
   bool test3 = game_get_next_square(g, 2, 2, DOWN, 2) == S_IMMUTABLE_ONE;
   bool test4 = game_get_next_square(g, 2, 2, UP, 1) == S_ONE;
   bool test5 = game_get_next_square(g, 2, 2, LEFT, 2) == S_EMPTY;
-  game_delete(g);
   if (test1 && test2 && test3 && test4 && test5) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 
@@ -57,10 +60,11 @@ bool test_game_get_next_number()
   bool test2 = game_get_next_number(g, 2, 2, LEFT, 1) == 0;
   bool test3 = game_get_next_number(g, 2, 2, DOWN, 2) == 1;
   bool test4 = game_get_next_number(g, 2, 2, UP, 1) == 1;
-  game_delete(g);
   if (test1 && test2 && test3 && test4) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 
@@ -70,10 +74,11 @@ bool test_game_is_empty()
   game g = game_default();
   bool test1 = game_is_empty(g, 0, 0);   // S_EMPTY
   bool test2 = !game_is_empty(g, 5, 5);  // S_IMMUTABLE_ZERO
-  game_delete(g);
   if (test1 && test2) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 /* ********** TEST game_is_immutable ********** */
@@ -115,10 +120,11 @@ bool test_game_check_move()
   bool test3 = game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false;
   bool test4 = game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false;
   bool test5 = game_check_move(g, 5, 5, S_ZERO) == false;
-  game_delete(g);
   if (test1 && test2 && test3 && test4 && test5) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 

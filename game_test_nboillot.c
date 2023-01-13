@@ -80,8 +80,10 @@ bool test_game_default()
   bool test8 = game_get_square(g1, 5, 4) == S_IMMUTABLE_ZERO;
   bool test9 = game_get_square(g1, 5, 5) == S_IMMUTABLE_ZERO;
   if (test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9) {
+    game_delete(g1);
     return true;
   }
+  game_delete(g1);
   return false;
 }
 
@@ -98,8 +100,10 @@ bool test_game_default_solution()
   bool test6 = game_get_square(g, 1, 1) == S_ONE;
 
   if (test1 && test2 && test3 && test4 && test5 && test6) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 
