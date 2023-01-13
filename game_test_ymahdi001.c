@@ -107,7 +107,8 @@ bool test_game_copy()
             game_delete(game3);
             return false;
   }
-
+            game_delete(gamecopyext);
+            game_delete(game3);
   return true;
 }
 ///////////// TEST GAME_EQUAL ///////////////
