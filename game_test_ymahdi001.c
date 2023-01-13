@@ -190,6 +190,7 @@ bool test_game_get_square()
   return ok;
 }
 
+///////////// TEST GAME_UNDO ///////////
 
 bool test_game_undo(){
     uint nb_rows = 8;
@@ -205,6 +206,8 @@ bool test_game_undo(){
     }
     return true;
 }
+
+////////////// TEST GAME_REDO //////////////
 
 bool test_game_redo(){
     uint nb_rows = 6;
@@ -222,19 +225,31 @@ bool test_game_redo(){
     return true;
 } 
 
+//////////////// TEST GAME NEW EXT /////////////////
+
 bool test_game_new_ext(){
-    uint nb_rows = 10;
-    uint nb_cols = 8;
+    uint nb_rows = 2;
+    uint nb_cols = 4;
     bool wrapping = false;
     bool unique = false;
-    square* tab[2] ={S_ONE,S_EMPTY,S_ONE}; 
+    square tab[8] ={S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY}; 
 
     game g = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
 
     if(g == 0){
+      game_delete(g);
+      return false;
+    }
+    if(g->wrapping == true || g->unique == true || g->nb_rows != 2 || g->nb_cols != 4){
+      game_delete(g);
+      return false;
+    }
+    if(game_get_square(g,0,0) != S_ONE){
+      game_delete(g);
       return false;
     }
 
+    game_delete(g);
     return true;
 }
 

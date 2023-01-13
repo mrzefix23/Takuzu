@@ -26,7 +26,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-  for(int i =9; i < nb_rows * nb_cols;i++){
+  for(int i =0; i < nb_rows * nb_cols;i++){
     tab[i] = squares[i];
   }
   g->tab=tab;
@@ -38,6 +38,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->file_joue = queue_new();
   g->file_supp = queue_new();
 
+  free(tab);
   return g;
 }
 
