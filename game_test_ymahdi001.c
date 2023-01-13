@@ -203,8 +203,10 @@ bool test_game_undo(){
     game_play_move(g,5,3,S_ONE);
     game_undo(g);
     if(game_get_square(g,5,3) == S_ONE){
+      game_delete(g);
       return false;
     }
+    game_delete(g);
     return true;
 }
 
@@ -221,8 +223,10 @@ bool test_game_redo(){
     game_undo(g);
     game_redo(g);
     if(game_get_square(g,0,4) != S_ONE){
+      game_delete(g);
       return false;
     }
+    game_delete(g);
     return true;
 } 
 
@@ -288,7 +292,10 @@ int main(int argc, char* argv[])
     ok = test_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = test_game_redo();
-  }else {
+  } else if (strcmp("game_new_ext", argv[1]) == 0) {
+    ok = test_game_new_ext();
+  }
+  else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }

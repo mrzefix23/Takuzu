@@ -95,7 +95,9 @@ void game_delete(game g)
   }
   queue_free_full(g->file_joue, free );
   queue_free_full(g->file_supp, free );
-  free(g->tab);
+  if(g->tab != NULL){
+    free(g->tab);
+  }
   free(g);
   
 }
