@@ -6,6 +6,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 ///////////////       !         ///////////
 
@@ -240,7 +241,7 @@ bool test_game_new_ext(){
       game_delete(g);
       return false;
     }
-    if(g->wrapping == true || g->unique == true || g->nb_rows != 2 || g->nb_cols != 4){
+    if(game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4){
       game_delete(g);
       return false;
     }
