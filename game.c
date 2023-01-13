@@ -23,6 +23,7 @@ game game_new(square* squares)
   square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
+    free(g);
     exit(EXIT_FAILURE);
   }
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
@@ -49,6 +50,7 @@ game game_new_empty(void)
   square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
+    free(g);
     exit(EXIT_FAILURE);
   }
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
