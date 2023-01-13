@@ -54,7 +54,7 @@ bool test_game_new_empty()
   game_delete(game1);
   return true;
 }
-///////////// TEST GAME_EQUAL ///////////////
+///////////// TEST GAME_COPY ///////////////
 
 bool test_game_copy()
 {
@@ -63,6 +63,7 @@ bool test_game_copy()
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_square(game2, i, j) != game_get_square(gamecopy, i, j)) {
+        game_delete(gamecopy);
         game_delete(game2);
         return false;
       }
@@ -70,9 +71,11 @@ bool test_game_copy()
   }
   game_set_square(game2, 0, 0, S_ONE);
   if (game_get_square(gamecopy, 0, 0) == S_ONE) {
+    game_delete(gamecopy);
     game_delete(game2);
     return false;
   }
+  game_delete(gamecopy);
   game_delete(game2);
   return true;
 }
