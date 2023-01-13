@@ -84,6 +84,9 @@ bool game_equal(cgame g1, cgame g2)
       return false;
     }
   }
+  if(g1->wrapping != g2->wrapping || g1->unique != g2->unique){
+    return false;
+  }
   return true;
 }
 

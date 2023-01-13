@@ -87,8 +87,8 @@ bool test_game_copy()
 
     game game3 = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
     game gamecopyext = game_copy(game3);
-    for (int i = 0; i < DEFAULT_SIZE; i++) {
-        for (int j = 0; j < DEFAULT_SIZE; j++) {
+    for (int i = 0; i < game3->width; i++) {
+        for (int j = 0; j < game3->height; j++) {
             if (game_get_square(game2, i, j) != game_get_square(gamecopy, i, j)) {
               game_delete(gamecopyext);
               game_delete(game3);
@@ -119,6 +119,8 @@ bool test_game_equal()
   game game2 = game_new_empty();
 
   if (!game_equal(game1, game2)) {
+    game_delete(game1);
+    game_delete(game2);
     return false;
   }
 
@@ -128,6 +130,8 @@ bool test_game_equal()
   game_set_square(game1, 4, 1, S_IMMUTABLE_ONE);
 
   if (game_equal(game1, game2)) {
+    game_delete(game1);
+    game_delete(game2);
     return false;
   }
 
@@ -137,6 +141,8 @@ bool test_game_equal()
   game_set_square(game2, 4, 1, S_IMMUTABLE_ONE);
 
   if (!game_equal(game1, game2)) {
+    game_delete(game1);
+    game_delete(game2);
     return false;
   }
 
@@ -144,6 +150,8 @@ bool test_game_equal()
   game_set_square(game2, 3, 2, S_ONE);
 
   if (game_equal(game1, game2)) {
+    game_delete(game1);
+    game_delete(game2);
     return false;
   }
 
@@ -151,11 +159,80 @@ bool test_game_equal()
   game_set_square(game2, 4, 2, S_ZERO);
 
   if (game_equal(game1, game2)) {
+    game_delete(game1);
+  game_delete(game2);
     return false;
   }
 
   game_delete(game1);
   game_delete(game2);
+  return true;
+
+  // nouveaux tests sur game equal ext //
+  uint nb_rows = 6;
+  uint nb_cols = 4;
+  bool unique = false;
+  bool wrapping = false;
+  game game1ext = game_new_empty_ext(nb_rows,nb_cols,  wrapping,  unique);
+  game game2ext = game_new_empty_ext( nb_rows,  nb_cols,  wrapping,  unique);
+
+  if (!game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game_set_square(game1, 0, 4, S_ONE);
+  game_set_square(game1, 0, 0, S_ZERO);
+  game_set_square(game1, 2, 1, S_IMMUTABLE_ZERO);
+  game_set_square(game1, 4, 1, S_IMMUTABLE_ONE);
+
+  if (game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game_set_square(game2ext, 0, 4, S_ONE);
+  game_set_square(game2ext, 0, 0, S_ZERO);
+  game_set_square(game2ext, 2, 1, S_IMMUTABLE_ZERO);
+  game_set_square(game2ext, 4, 1, S_IMMUTABLE_ONE);
+
+  if (!game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game_set_square(game1ext, 3, 2, S_IMMUTABLE_ONE);
+  game_set_square(game2ext, 3, 2, S_ONE);
+
+  if (game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game_set_square(game1ext, 4, 2, S_IMMUTABLE_ZERO);
+  game_set_square(game2ext, 4, 2, S_ZERO);
+
+  if (game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game1ext->wrapping = true;
+
+  if (game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+
+  game_delete(game1ext);
+  game_delete(game2ext);
   return true;
 }
 
