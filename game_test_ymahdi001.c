@@ -77,6 +77,37 @@ bool test_game_copy()
   }
   game_delete(gamecopy);
   game_delete(game2);
+
+//// test sur les nouvelles régles game_copy_ext ///
+    uint nb_rows = 2;
+    uint nb_cols = 4;
+    bool wrapping = false;
+    bool unique = false;
+    square tab[8] ={S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY}; 
+
+    game game3 = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
+    game gamecopyext = game_copy(game3);
+    for (int i = 0; i < DEFAULT_SIZE; i++) {
+        for (int j = 0; j < DEFAULT_SIZE; j++) {
+            if (game_get_square(game2, i, j) != game_get_square(gamecopy, i, j)) {
+              game_delete(gamecopyext);
+              game_delete(game3);
+            return false;
+      }
+    }
+  }
+  if(game_is_wrapping(game3) != game_is_wrapping(gamecopyext) || game_is_unique(game3) != game_is_unique(gamecopyext)){
+            game_delete(gamecopyext);
+            game_delete(game3);
+            return false;
+  }
+
+  if(game_nb_rows(game3) != game_nb_rows(gamecopyext) || game_nb_cols(game3) != game_nb_cols(gamecopyext)){
+            game_delete(gamecopyext);
+            game_delete(game3);
+            return false;
+  }
+
   return true;
 }
 ///////////// TEST GAME_EQUAL ///////////////
@@ -297,8 +328,7 @@ int main(int argc, char* argv[])
     ok = test_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
     ok = test_game_new_ext();
-  }
-  else {
+  }else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }
