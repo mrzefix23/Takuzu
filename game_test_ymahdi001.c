@@ -222,6 +222,22 @@ bool test_game_redo(){
     return true;
 } 
 
+bool test_game_new_ext(){
+    uint nb_rows = 10;
+    uint nb_cols = 8;
+    bool wrapping = false;
+    bool unique = false;
+    square* tab[2] ={S_ONE,S_EMPTY,S_ONE}; 
+
+    game g = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
+
+    if(g == 0){
+      return false;
+    }
+
+    return true;
+}
+
 void usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);

@@ -26,8 +26,10 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-  memcpy(g->tab, squares, nb_rows * nb_cols * sizeof(square));
-
+  for(int i =9; i < nb_rows * nb_cols;i++){
+    tab[i] = squares[i];
+  }
+  g->tab=tab;
   g->width = nb_cols;
   g->height = nb_rows;
   g->unique = unique;
