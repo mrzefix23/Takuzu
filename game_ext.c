@@ -38,7 +38,6 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->file_joue = queue_new();
   g->file_supp = queue_new();
 
-  free(tab);
   return g;
 }
 
