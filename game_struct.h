@@ -20,12 +20,11 @@ struct game_s {   // structure du jeu.
   queue* file_supp;
 };
 
-struct move{
+struct move {
   uint indicei;
   uint indicej;
   square s_before;
   square s_after;
-
 };
 
 typedef struct move move;

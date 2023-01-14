@@ -13,7 +13,7 @@
 /**
  * @brief Standard unsigned integer type.
  **/
-typedef unsigned int uint; 
+typedef unsigned int uint;
 
 /**
  * @brief Size of the default game grid.

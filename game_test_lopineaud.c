@@ -21,7 +21,7 @@ bool test_game_get_number()
   bool test2 = game_get_number(g, 0, 2) == 0;
   bool test3 = game_get_number(g, 0, 0) == -1;
   bool test4 = game_get_number(g, 1, 0) == -1;
-  
+
   if (test1 && test2 && test3 && test4) {
     game_delete(g);
     return true;

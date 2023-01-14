@@ -54,6 +54,7 @@ bool test_game_restart()
     game_delete(g);
     return true;
   }
+
   game_delete(g);
   return false;
 }

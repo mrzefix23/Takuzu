@@ -7,13 +7,12 @@
 
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
-  if(nb_rows < 2 || nb_rows > 10 || nb_cols < 2 || nb_cols > 10 ){
+  if (nb_rows < 2 || nb_rows > 10 || nb_cols < 2 || nb_cols > 10) {
     exit(EXIT_FAILURE);
-  } 
+  }
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0 || squares == NULL) {
     exit(EXIT_FAILURE);
   }
-
 
   game g = malloc(sizeof(struct game_s));
   if (g == NULL) {
@@ -26,10 +25,10 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     fprintf(stderr, "Error on allocating memory");
     exit(EXIT_FAILURE);
   }
-  for(int i =0; i < nb_rows * nb_cols;i++){
+  for (int i = 0; i < nb_rows * nb_cols; i++) {
     tab[i] = squares[i];
   }
-  g->tab=tab;
+  g->tab = tab;
   g->width = nb_cols;
   g->height = nb_rows;
   g->unique = unique;

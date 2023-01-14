@@ -80,38 +80,39 @@ bool test_game_copy()
   game_delete(gamecopy);
   game_delete(game2);
 
-//// test sur les nouvelles régles game_copy_ext ///
-    uint nb_rows = 2;
-    uint nb_cols = 4;
-    bool wrapping = false;
-    bool unique = false;
-    square tab[8] ={S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE}; 
+  //// test sur les nouvelles régles game_copy_ext ///
+  uint nb_rows = 2;
+  uint nb_cols = 4;
+  bool wrapping = false;
+  bool unique = false;
+  square tab[8] = {S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE};
 
-    game game3 = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
-    game gamecopyext = game_new_ext(nb_rows,nb_cols, game3->tab, game3->wrapping, game3->unique);
-    /*for (int i = 0; i < game3->width; i++) {
-        for (int j = 0; j < game3->height; j++) {
-            if (game_get_square(game3, i, j) != game_get_square(gamecopyext, i, j)) {
-              game_delete(gamecopyext);
-              game_delete(game3);
-            return false;
-      }
+  game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
+  game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
+  /*for (int i = 0; i < game3->width; i++) {
+      for (int j = 0; j < game3->height; j++) {
+          if (game_get_square(game3, i, j) != game_get_square(gamecopyext, i, j)) {
+            game_delete(gamecopyext);
+            game_delete(game3);
+          return false;
     }
-  } */
+  }
+} */
 
-  if(game_is_wrapping(game3) != game_is_wrapping(gamecopyext) || game_is_unique(game3) != game_is_unique(gamecopyext)){
-            game_delete(gamecopyext);
-            game_delete(game3);
-            return false;
+  if (game_is_wrapping(game3) != game_is_wrapping(gamecopyext) ||
+      game_is_unique(game3) != game_is_unique(gamecopyext)) {
+    game_delete(gamecopyext);
+    game_delete(game3);
+    return false;
   }
 
-  if(game_nb_rows(game3) != game_nb_rows(gamecopyext) || game_nb_cols(game3) != game_nb_cols(gamecopyext)){
-            game_delete(gamecopyext);
-            game_delete(game3);
-            return false;
+  if (game_nb_rows(game3) != game_nb_rows(gamecopyext) || game_nb_cols(game3) != game_nb_cols(gamecopyext)) {
+    game_delete(gamecopyext);
+    game_delete(game3);
+    return false;
   }
-            game_delete(gamecopyext);
-            game_delete(game3);
+  game_delete(gamecopyext);
+  game_delete(game3);
   return true;
 }
 ///////////// TEST GAME_EQUAL ///////////////
@@ -163,16 +164,14 @@ bool test_game_equal()
 
   if (game_equal(game1, game2)) {
     game_delete(game1);
-  game_delete(game2);
+    game_delete(game2);
     return false;
   }
 
   game_delete(game1);
   game_delete(game2);
   return true;
-  }
-
-
+}
 
 ///////////// TEST GAME_SET_SQUARE ///////////////
 bool test_game_set_square(void)
@@ -233,131 +232,136 @@ bool test_game_get_square()
 
 ///////////// TEST GAME_UNDO ///////////
 
-bool test_game_undo(){
-    uint nb_rows = 8;
-    uint nb_cols = 6;
-    bool wrapping = false;
-    bool unique = false;
-    game g = game_new_empty_ext( nb_rows,  nb_cols, wrapping, unique);
+bool test_game_undo()
+{
+  uint nb_rows = 8;
+  uint nb_cols = 6;
+  bool wrapping = false;
+  bool unique = false;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
 
-    game_play_move(g,5,3,S_ONE);
-    game_undo(g);
-    if(game_get_square(g,5,3) == S_ONE){
-      game_delete(g);
-      return false;
-    }
-
-move* last_move = (move*)queue_peek_tail(g->file_joue);
-int indicei = last_move->indicei;
-int indicej = last_move->indicej;
-square s_before = last_move->s_before;
-
-game_undo(g);
-move* current_move = (move*)queue_peek_tail(g->file_joue);
-
-    if(current_move == last_move) {
+  game_play_move(g, 5, 3, S_ONE);
+  game_undo(g);
+  if (game_get_square(g, 5, 3) == S_ONE) {
+    game_delete(g);
     return false;
-    }
-    else if(indicei != current_move->indicei || indicej != current_move->indicej || s_before != current_move->s_before) {
-      return false;
-    } 
-    
-  else{
+  }
+
+  move* last_move = (move*)queue_peek_tail(g->file_joue);
+  int indicei = last_move->indicei;
+  int indicej = last_move->indicej;
+  square s_before = last_move->s_before;
+
+  game_undo(g);
+  move* current_move = (move*)queue_peek_tail(g->file_joue);
+
+  if (current_move == last_move) {
+    return false;
+  } else if (indicei != current_move->indicei || indicej != current_move->indicej ||
+             s_before != current_move->s_before) {
+    return false;
+  }
+
+  else {
     game_delete(g);
     return true;
-  }  
+  }
 }
 
 ////////////// TEST GAME_REDO //////////////
 
-bool test_game_redo(){
-    uint nb_rows = 6;
-    uint nb_cols = 4;
-    bool wrapping = false;
-    bool unique = false;
-    game g = game_new_empty_ext( nb_rows,  nb_cols, wrapping, unique);
+bool test_game_redo()
+{
+  uint nb_rows = 6;
+  uint nb_cols = 4;
+  bool wrapping = false;
+  bool unique = false;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
 
-    game_play_move(g,0,4,S_ONE);
-    game_undo(g);
-    game_redo(g);
-    if(game_get_square(g,0,4) != S_ONE){
-      game_delete(g);
-      return false;
-    }
+  game_play_move(g, 0, 4, S_ONE);
+  game_undo(g);
+  game_redo(g);
+  if (game_get_square(g, 0, 4) != S_ONE) {
     game_delete(g);
-    return true;
-} 
+    return false;
+  }
+  game_delete(g);
+  return true;
+}
 
 ///// TEST ACCESSEURS /////
 
-bool test_swipe(){
+bool test_swipe()
+{
   bool ok;
-    uint nb_rows = 6;
-    uint nb_cols = 4;
-    bool unique = false;
-    bool wrapping = false;
-    game g = game_new_empty_ext(nb_rows,nb_cols,  wrapping,  unique);
-     wrapping = game_is_wrapping(g);
-     unique = game_is_unique(g);
-    // On inverse les valeurs
-    g->wrapping = true;
-    g->unique = true;
-    bool new_wrapping = game_is_wrapping(g);
-    bool new_unique = game_is_unique(g);
-    // On vérifie si les valeurs ont été inversées
-    bool test1 = new_wrapping == wrapping;
-    bool test2 = new_unique == unique;
-    // On remet les valeurs d'origine
-    g->wrapping = false;
-    g->unique = false;
+  uint nb_rows = 6;
+  uint nb_cols = 4;
+  bool unique = false;
+  bool wrapping = false;
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  wrapping = game_is_wrapping(g);
+  unique = game_is_unique(g);
+  // On inverse les valeurs
+  g->wrapping = true;
+  g->unique = true;
+  bool new_wrapping = game_is_wrapping(g);
+  bool new_unique = game_is_unique(g);
+  // On vérifie si les valeurs ont été inversées
+  bool test1 = new_wrapping == wrapping;
+  bool test2 = new_unique == unique;
+  // On remet les valeurs d'origine
+  g->wrapping = false;
+  g->unique = false;
 
-    ok = test1 && test2;
-    game_delete(g);
+  ok = test1 && test2;
+  game_delete(g);
 
-    return ok;
-} 
+  return ok;
+}
 
 //////////////// TEST GAME NEW EXT /////////////////
 
-bool test_game_new_ext(){
-    uint nb_rows = 2;
-    uint nb_cols = 4;
-    bool wrapping = false;
-    bool unique = false;
-    square tab[8] ={S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY}; 
+bool test_game_new_ext()
+{
+  uint nb_rows = 2;
+  uint nb_cols = 4;
+  bool wrapping = false;
+  bool unique = false;
+  square tab[8] = {S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY};
 
-    game g = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
+  game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
 
-    if(test_swipe()==true){
-      game_delete(g);
-      return true;
-    } 
-
-    if(g == 0){
-      game_delete(g);
-      return false;
-    }
-    if(game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4){
-      game_delete(g);
-      return false;
-    }
-    if(game_get_square(g,0,0) != S_ONE){
-      game_delete(g);
-      return false;
-    }
-
+  if (test_swipe() == true) {
     game_delete(g);
     return true;
+  }
+
+  if (g == 0) {
+    game_delete(g);
+    return false;
+  }
+  if (game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4) {
+    game_delete(g);
+    return false;
+  }
+  if (game_get_square(g, 0, 0) != S_ONE) {
+    game_delete(g);
+    return false;
+  }
+
+  game_delete(g);
+  return true;
 }
 
-bool test_game_equal_ext(){
+bool test_game_equal_ext()
+{
   // nouveaux tests sur game equal ext //
   uint nb_rows = 6;
   uint nb_cols = 4;
   bool unique = false;
   bool wrapping = false;
-  game game1ext = game_new_empty_ext(nb_rows,nb_cols,  wrapping,  unique);
-  game game2ext = game_new_empty_ext( nb_rows,  nb_cols,  wrapping,  unique);
+  game game1ext = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  game game2ext = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
 
   if (!game_equal(game1ext, game2ext)) {
     game_delete(game1ext);
@@ -417,22 +421,22 @@ bool test_game_equal_ext(){
   game2ext->wrapping = true;
   game2ext->unique = true;
 
-   if (!game_equal(game1ext, game2ext)) {
+  if (!game_equal(game1ext, game2ext)) {
     game_delete(game1ext);
     game_delete(game2ext);
     return false;
   }
 
-if (queue_length(game1ext->file_joue) != queue_length(game2ext->file_joue)) {
-  game_delete(game1ext);
+  if (queue_length(game1ext->file_joue) != queue_length(game2ext->file_joue)) {
+    game_delete(game1ext);
     game_delete(game2ext);
-        return false;
-    }
-    if (queue_length(game1ext->file_supp) != queue_length(game2ext->file_supp)) {
-      game_delete(game1ext);
-      game_delete(game2ext);
-        return false;
-    }
+    return false;
+  }
+  if (queue_length(game1ext->file_supp) != queue_length(game2ext->file_supp)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
 
   game_delete(game1ext);
   game_delete(game2ext);
@@ -448,8 +452,6 @@ bool test_game_delete()
   game_delete(game3);
   return true;
 }
-
-
 
 void usage(int argc, char* argv[])
 {
@@ -487,9 +489,9 @@ int main(int argc, char* argv[])
     ok = test_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
     ok = test_game_new_ext();
-  }else if (strcmp("game_equal_ext", argv[1]) == 0) {
+  } else if (strcmp("game_equal_ext", argv[1]) == 0) {
     ok = test_game_equal_ext();
-  }else {
+  } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
   }

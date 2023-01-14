@@ -1,9 +1,11 @@
 
 #include "game.h"
+
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
@@ -76,7 +78,6 @@ game game_copy(cgame g)
   return g2;
 }
 
-
 bool game_equal(cgame g1, cgame g2)
 {
   for (int i = 0; i < g1->width * g1->height; i++) {
@@ -84,7 +85,7 @@ bool game_equal(cgame g1, cgame g2)
       return false;
     }
   }
-  if(g1->wrapping != g2->wrapping || g1->unique != g2->unique){
+  if (g1->wrapping != g2->wrapping || g1->unique != g2->unique) {
     return false;
   }
   return true;
@@ -96,13 +97,12 @@ void game_delete(game g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  queue_free_full(g->file_joue, free );
-  queue_free_full(g->file_supp, free );
-  if(g->tab != NULL){
+  queue_free_full(g->file_joue, free);
+  queue_free_full(g->file_supp, free);
+  if (g->tab != NULL) {
     free(g->tab);
   }
   free(g);
-  
 }
 
 void game_set_square(game g, uint i, uint j, square s)
@@ -158,7 +158,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     else
       return -1;
   } else if (dir == DOWN) {
-    if (i + dist <= g->height-1)
+    if (i + dist <= g->height - 1)
       return game_get_square(g, i + dist, j);
     else if (wrap)
       return game_get_square(g, (i + dist) % g->height, j);
@@ -172,7 +172,7 @@ int game_get_next_square(cgame g, uint i, uint j, direction dir, uint dist)
     else
       return -1;
   } else if (dir == RIGHT) {
-    if (j + dist <= g->width-1)
+    if (j + dist <= g->width - 1)
       return game_get_square(g, i, j + dist);
     else if (wrap)
       return game_get_square(g, i, (j + dist) % g->width);
@@ -236,25 +236,27 @@ int game_has_error(cgame g, uint i, uint j)
   for (int k = 0; k < g->width - 1; k++) {
     if (L_tab[k] != -1) {
       if (k < g->width - 2) {
-        if (L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[k + 2]) return EXIT_FAILURE;
+        if (L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[k + 2])
+          return EXIT_FAILURE;
         else if (wrap) {
           if ((L_tab[k] == L_tab[k + 1] && L_tab[k] == L_tab[0]) || (L_tab[k] == L_tab[0] && L_tab[k] == L_tab[1])) {
             return EXIT_FAILURE;
           }
         }
       }
-  }
-  for (int k = 0; k < g->height - 1; k++) {
-    if (C_tab[k] != -1){
-      if (k < g->width - 2){
-        if (C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[k + 2])  return EXIT_FAILURE;
-        else if (wrap){
-          if ((C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[0]) || (C_tab[k] == C_tab[0] && C_tab[k] == C_tab[1]))
+    }
+    for (int k = 0; k < g->height - 1; k++) {
+      if (C_tab[k] != -1) {
+        if (k < g->width - 2) {
+          if (C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[k + 2])
             return EXIT_FAILURE;
-      }
+          else if (wrap) {
+            if ((C_tab[k] == C_tab[k + 1] && C_tab[k] == C_tab[0]) || (C_tab[k] == C_tab[0] && C_tab[k] == C_tab[1]))
+              return EXIT_FAILURE;
+          }
+        }
       }
     }
-  }
   }
 
   if (unique) {
@@ -296,20 +298,20 @@ bool game_check_move(cgame g, uint i, uint j, square s)
 
 void game_play_move(game g, uint i, uint j, square s)
 {
-  if (game_check_move(g, i, j, s)== false) {
+  if (game_check_move(g, i, j, s) == false) {
     exit(EXIT_FAILURE);
   }
   move* data = malloc(sizeof(struct move));
-  if(data == NULL){
+  if (data == NULL) {
     exit(EXIT_FAILURE);
   }
-  data->s_before = game_get_square(g,i,j);
+  data->s_before = game_get_square(g, i, j);
   data->s_after = s;
   data->indicei = i;
   data->indicej = j;
   queue_push_tail(g->file_joue, data);
   game_set_square(g, i, j, s);
- }
+}
 
 bool game_is_over(cgame g)
 {
