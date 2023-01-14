@@ -8,7 +8,7 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-//clang-format-11 -i *.c *.h
+// clang-format-11 -i *.c *.h
 ///////////////       !         ///////////
 
 #define ASSERT(expr)                                                                  \
@@ -233,25 +233,26 @@ bool test_game_get_square()
 
 ///////////// TEST GAME_UNDO ///////////
 
-bool test_game_undo()
+bool test2_game_undo()
 {
-  uint nb_rows = 8;
-  uint nb_cols = 6;
-  bool wrapping = false;
-  bool unique = false;
-  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  game g = game_default();
 
   game_play_move(g, 5, 3, S_ONE);
+  game_play_move(g, 5, 3, S_ONE);
+  game_undo(g);
+  if (game_get_square(g, 5, 3) != S_ONE) {
+    game_delete(g);
+    return false;
+  }
   game_undo(g);
   if (game_get_square(g, 5, 3) != S_EMPTY) {
     game_delete(g);
     return false;
   }
 
-    game_delete(g);
-    return true;
-  }
-
+  game_delete(g);
+  return true;
+}
 
 ////////////// TEST GAME_REDO //////////////
 
@@ -469,7 +470,7 @@ int main(int argc, char* argv[])
   } else if (strcmp("game_get_square", argv[1]) == 0) {
     ok = test_game_get_square();
   } else if (strcmp("game_undo", argv[1]) == 0) {
-    ok = test_game_undo();
+    ok = test2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = test_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
