@@ -271,37 +271,25 @@ bool testv2_game_redo()
 
 ///// TEST ACCESSEURS /////
 
-bool test_swipe()
+bool testv2_swipe()
 {
-  bool ok;
-  uint nb_rows = 6;
-  uint nb_cols = 4;
-  bool unique = false;
-  bool wrapping = false;
-  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
-  wrapping = game_is_wrapping(g);
-  unique = game_is_unique(g);
-  // On inverse les valeurs
-  g->wrapping = true;
-  g->unique = true;
-  bool new_wrapping = game_is_wrapping(g);
-  bool new_unique = game_is_unique(g);
-  // On vérifie si les valeurs ont été inversées
-  bool test1 = new_wrapping == wrapping;
-  bool test2 = new_unique == unique;
-  // On remet les valeurs d'origine
-  g->wrapping = false;
-  g->unique = false;
+  game g = game_new_empty_ext(4, 4, false, true);
+  if (game_is_wrapping(g) != false) {
+    game_delete(g);
+    return false;
+  }
 
-  ok = test1 && test2;
+  if (game_is_unique(g) == true) {
+    game_delete(g);
+    return false;
+  }
   game_delete(g);
-
-  return ok;
+  return true;
 }
 
 //////////////// TEST GAME NEW EXT /////////////////
 
-bool testv2_game_new_ext()
+bool testv2_new_ext()
 {
   uint nb_rows = 2;
   uint nb_cols = 4;
@@ -310,11 +298,6 @@ bool testv2_game_new_ext()
   square tab[8] = {S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY};
 
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
-
-  if (test_swipe() == true) {
-    game_delete(g);
-    return true;
-  }
 
   if (g == 0) {
     game_delete(g);
@@ -333,7 +316,7 @@ bool testv2_game_new_ext()
   return true;
 }
 
-bool testv2_game_equal_ext()
+bool testv2_equal_ext()
 {
   // nouveaux tests sur game equal ext //
   uint nb_rows = 6;
@@ -468,9 +451,11 @@ int main(int argc, char* argv[])
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = testv2_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
-    ok = testv2_game_new_ext();
+    ok = testv2_new_ext();
   } else if (strcmp("game_equal_ext", argv[1]) == 0) {
-    ok = testv2_game_equal_ext();
+    ok = testv2_equal_ext();
+  } else if (strcmp("game_new_empty_ext", argv[1]) == 0) {
+    ok = testv2_swipe();
   } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
