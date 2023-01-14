@@ -371,6 +371,16 @@ bool test_game_equal_ext(){
     return false;
   }
 
+if (queue_length(game1ext->file_joue) != queue_length(game2ext->file_joue)) {
+  game_delete(game1ext);
+    game_delete(game2ext);
+        return false;
+    }
+    if (queue_length(game1ext->file_supp) != queue_length(game2ext->file_supp)) {
+      game_delete(game1ext);
+      game_delete(game2ext);
+        return false;
+    }
 
   game_delete(game1ext);
   game_delete(game2ext);
