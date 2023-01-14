@@ -71,15 +71,15 @@ bool test_game_print()
 bool test_game_default()
 {
   game g1 = game_default();
-  bool test1 = game_get_square(g1, 0,1) == S_IMMUTABLE_ONE;
-  bool test2 = game_get_square(g1, 0,2) == S_IMMUTABLE_ZERO;
-  bool test3 = game_get_square(g1, 2,1) == S_IMMUTABLE_ZERO;
-  bool test4 = game_get_square(g1, 2,4) == S_IMMUTABLE_ZERO;
-  bool test5 = game_get_square(g1, 3,1) == S_IMMUTABLE_ZERO;
-  bool test6 = game_get_square(g1, 3,2) == S_IMMUTABLE_ONE;
-  bool test7 = game_get_square(g1, 4,2) == S_IMMUTABLE_ONE;
-  bool test8 = game_get_square(g1, 4,5) == S_IMMUTABLE_ZERO;
-  bool test9 = game_get_square(g1, 5,5) == S_IMMUTABLE_ZERO;
+  bool test1 = game_get_square(g1, 0, 1) == S_IMMUTABLE_ONE;
+  bool test2 = game_get_square(g1, 0, 2) == S_IMMUTABLE_ZERO;
+  bool test3 = game_get_square(g1, 2, 1) == S_IMMUTABLE_ZERO;
+  bool test4 = game_get_square(g1, 2, 4) == S_IMMUTABLE_ZERO;
+  bool test5 = game_get_square(g1, 3, 1) == S_IMMUTABLE_ZERO;
+  bool test6 = game_get_square(g1, 3, 2) == S_IMMUTABLE_ONE;
+  bool test7 = game_get_square(g1, 4, 2) == S_IMMUTABLE_ONE;
+  bool test8 = game_get_square(g1, 4, 5) == S_IMMUTABLE_ZERO;
+  bool test9 = game_get_square(g1, 5, 5) == S_IMMUTABLE_ZERO;
   if (test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9) {
     game_delete(g1);
     return true;
@@ -93,11 +93,11 @@ bool test_game_default_solution()
 {
   game g = game_default_solution();
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
-  bool test2 = game_get_square(g, 3, 0) == S_ONE;
-  bool test3 = game_get_square(g, 4, 0) == S_ZERO;
-  bool test4 = game_get_square(g, 5, 0) == S_ONE;
+  bool test2 = game_get_square(g, 0, 3) == S_ONE;
+  bool test3 = game_get_square(g, 0, 4) == S_ZERO;
+  bool test4 = game_get_square(g, 0, 5) == S_ONE;
 
-  bool test5 = game_get_square(g, 0, 1) == S_ZERO;
+  bool test5 = game_get_square(g, 1, 0) == S_ZERO;
   bool test6 = game_get_square(g, 1, 1) == S_ONE;
 
   if (test1 && test2 && test3 && test4 && test5 && test6) {
