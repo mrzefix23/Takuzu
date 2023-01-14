@@ -233,7 +233,8 @@ bool test_game_get_square()
 
 ///////////// TEST GAME_UNDO ///////////
 
-bool testv2_game_undo() {
+bool testv2_game_undo()
+{
   game g = game_default();
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
@@ -467,7 +468,7 @@ int main(int argc, char* argv[])
   } else if (strcmp("game_get_square", argv[1]) == 0) {
     ok = test_game_get_square();
   } else if (strcmp("game_undo", argv[1]) == 0) {
-    ok = test2_game_undo();
+    ok = testv2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
     ok = test_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
