@@ -246,8 +246,26 @@ bool test_game_undo(){
       game_delete(g);
       return false;
     }
+
+move* last_move = (move*)queue_peek_tail(g->file_joue);
+int indicei = last_move->indicei;
+int indicej = last_move->indicej;
+square s_before = last_move->s_before;
+
+game_undo(g);
+move* current_move = (move*)queue_peek_tail(g->file_joue);
+
+    if(current_move == last_move) {
+    return false;
+    }
+    else if(indicei != current_move->indicei || indicej != current_move->indicej || s_before != current_move->s_before) {
+      return false;
+    } 
+    
+  else{
     game_delete(g);
     return true;
+  }  
 }
 
 ////////////// TEST GAME_REDO //////////////
