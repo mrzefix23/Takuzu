@@ -254,13 +254,9 @@ bool testv2_game_undo()
 
 ////////////// TEST GAME_REDO //////////////
 
-bool test_game_redo()
+bool testv2_game_redo()
 {
-  uint nb_rows = 6;
-  uint nb_cols = 4;
-  bool wrapping = false;
-  bool unique = false;
-  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  game g = game_default();
 
   game_play_move(g, 0, 4, S_ONE);
   game_undo(g);
@@ -305,7 +301,7 @@ bool test_swipe()
 
 //////////////// TEST GAME NEW EXT /////////////////
 
-bool test_game_new_ext()
+bool testv2_game_new_ext()
 {
   uint nb_rows = 2;
   uint nb_cols = 4;
@@ -337,7 +333,7 @@ bool test_game_new_ext()
   return true;
 }
 
-bool test_game_equal_ext()
+bool testv2_game_equal_ext()
 {
   // nouveaux tests sur game equal ext //
   uint nb_rows = 6;
@@ -470,11 +466,11 @@ int main(int argc, char* argv[])
   } else if (strcmp("game_undo", argv[1]) == 0) {
     ok = testv2_game_undo();
   } else if (strcmp("game_redo", argv[1]) == 0) {
-    ok = test_game_redo();
+    ok = testv2_game_redo();
   } else if (strcmp("game_new_ext", argv[1]) == 0) {
-    ok = test_game_new_ext();
+    ok = testv2_game_new_ext();
   } else if (strcmp("game_equal_ext", argv[1]) == 0) {
-    ok = test_game_equal_ext();
+    ok = testv2_game_equal_ext();
   } else {
     fprintf(stderr, "Test \"%s\" finished: FAILURE\n", argv[1]);
     return EXIT_FAILURE;
