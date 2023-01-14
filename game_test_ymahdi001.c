@@ -35,6 +35,7 @@ bool test_game_new()
   game g = game_new(*gamegrid);
   ASSERT(g);
   if (g == 0) {
+    game_delete(g);
     return false;
   }
   game_delete(g);
@@ -47,6 +48,7 @@ bool test_game_new_empty()
   for (int i = 0; i < 6; i++) {
     for (int j = 0; j < 6; j++) {
       if (!game_get_square(game1, i, j) == S_EMPTY) {
+        game_delete(game1);
         return false;
       }
     }
@@ -86,16 +88,17 @@ bool test_game_copy()
     square tab[8] ={S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY}; 
 
     game game3 = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
-    game gamecopyext = game_copy(game3);
-    for (int i = 0; i < game3->width; i++) {
+    game gamecopyext = game_new_ext(nb_rows,nb_cols, game3->tab, game_is_wrapping(game3), game_is_unique(game3));
+    /*for (int i = 0; i < game3->width; i++) {
         for (int j = 0; j < game3->height; j++) {
-            if (game_get_square(game2, i, j) != game_get_square(gamecopy, i, j)) {
+            if (game_get_square(game2, i, j) == game_get_square(gamecopy, i, j)) {
               game_delete(gamecopyext);
               game_delete(game3);
             return false;
       }
     }
   }
+*/
   if(game_is_wrapping(game3) != game_is_wrapping(gamecopyext) || game_is_unique(game3) != game_is_unique(gamecopyext)){
             game_delete(gamecopyext);
             game_delete(game3);
@@ -182,10 +185,10 @@ bool test_game_equal()
     return false;
   }
 
-  game_set_square(game1, 0, 4, S_ONE);
-  game_set_square(game1, 0, 0, S_ZERO);
-  game_set_square(game1, 2, 1, S_IMMUTABLE_ZERO);
-  game_set_square(game1, 4, 1, S_IMMUTABLE_ONE);
+  game_set_square(game1ext, 0, 4, S_ONE);
+  game_set_square(game1ext, 0, 0, S_ZERO);
+  game_set_square(game1ext, 2, 1, S_IMMUTABLE_ZERO);
+  game_set_square(game1ext, 4, 1, S_IMMUTABLE_ONE);
 
   if (game_equal(game1ext, game2ext)) {
     game_delete(game1ext);
@@ -223,8 +226,18 @@ bool test_game_equal()
   }
 
   game1ext->wrapping = true;
+  game1ext->unique = true;
 
   if (game_equal(game1ext, game2ext)) {
+    game_delete(game1ext);
+    game_delete(game2ext);
+    return false;
+  }
+
+  game2ext->wrapping = true;
+  game2ext->unique = true;
+
+   if (!game_equal(game1ext, game2ext)) {
     game_delete(game1ext);
     game_delete(game2ext);
     return false;

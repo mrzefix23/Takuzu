@@ -50,10 +50,11 @@ bool test_game_restart()
   game g = game_default_solution();
   game_restart(g);
   bool test1 = game_is_over(g) == 1;
-  game_delete(g);
   if (test1 == 0) {
+    game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 
