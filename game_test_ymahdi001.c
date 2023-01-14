@@ -85,20 +85,20 @@ bool test_game_copy()
     uint nb_cols = 4;
     bool wrapping = false;
     bool unique = false;
-    square tab[8] ={S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY,S_ONE,S_EMPTY}; 
+    square tab[8] ={S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE,S_ONE}; 
 
     game game3 = game_new_ext(nb_rows,nb_cols, tab, wrapping, unique);
-    game gamecopyext = game_new_ext(nb_rows,nb_cols, game3->tab, game_is_wrapping(game3), game_is_unique(game3));
+    game gamecopyext = game_new_ext(nb_rows,nb_cols, game3->tab, game3->wrapping, game3->unique);
     /*for (int i = 0; i < game3->width; i++) {
         for (int j = 0; j < game3->height; j++) {
-            if (game_get_square(game2, i, j) == game_get_square(gamecopy, i, j)) {
+            if (game_get_square(game3, i, j) != game_get_square(gamecopyext, i, j)) {
               game_delete(gamecopyext);
               game_delete(game3);
             return false;
       }
     }
-  }
-*/
+  } */
+
   if(game_is_wrapping(game3) != game_is_wrapping(gamecopyext) || game_is_unique(game3) != game_is_unique(gamecopyext)){
             game_delete(gamecopyext);
             game_delete(game3);
