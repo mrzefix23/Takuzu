@@ -237,15 +237,15 @@ bool test2_game_undo()
 {
   game g = game_default();
 
-  game_play_move(g, 1, 0, S_ONE);
-  game_play_move(g, 1, 0, S_ZERO);
+  game_play_move(g, 0, 0, S_ONE);
+  game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
-  if (game_get_square(g, 1, 0) != S_ONE) {
+  if (game_get_square(g, 0, 0) != S_ONE) {
     game_delete(g);
     return false;
   }
   game_undo(g);
-  if (game_get_square(g, 1, 0) != S_EMPTY) {
+  if (game_get_square(g, 0, 0) != S_EMPTY) {
     game_delete(g);
     return false;
   }
