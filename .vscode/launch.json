@@ -6,7 +6,7 @@
         "request": "launch",
         // Resolved by CMake Tools:
         "program": "${command:cmake.launchTargetPath}",
-        "args": ["game_default_solution"], // Add arguments if necessary
+        "args": ["game_copy"], // Add arguments if necessary
         "stopAtEntry": true,
         "cwd": "${workspaceFolder}",
         "environment": [{
