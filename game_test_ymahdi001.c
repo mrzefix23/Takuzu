@@ -233,10 +233,8 @@ bool test_game_get_square()
 
 ///////////// TEST GAME_UNDO ///////////
 
-bool test2_game_undo()
-{
+bool testv2_game_undo() {
   game g = game_default();
-
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
@@ -249,7 +247,6 @@ bool test2_game_undo()
     game_delete(g);
     return false;
   }
-
   game_delete(g);
   return true;
 }
