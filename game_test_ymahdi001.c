@@ -297,9 +297,8 @@ bool testv2_new_ext()
   bool unique = false;
   square tab[nb_rows * nb_cols];
   for (int i = 0; i < nb_rows * nb_cols; i++) {
-      tab[i] = S_EMPTY;
-    }
-  
+    tab[i] = S_EMPTY;
+  }
 
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   ASSERT(g);
