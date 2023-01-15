@@ -31,8 +31,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->tab = tab;
   g->width = nb_cols;
   g->height = nb_rows;
-  g->unique = unique;
-  g->wrapping = wrapping;
+  g->unique = false;
+  g->wrapping = false;
 
   g->file_joue = queue_new();
   g->file_supp = queue_new();
