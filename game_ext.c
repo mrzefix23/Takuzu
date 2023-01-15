@@ -46,11 +46,13 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
   if (nb_rows % 2 != 0 || nb_cols % 2 != 0) {
     exit(EXIT_FAILURE);
   }
-  square s[nb_cols * nb_rows];
-  for (int i = 0; i < nb_cols * nb_rows; i++) {
-    s[i] = S_EMPTY;
+  square* s[nb_cols * nb_rows];
+  for (int i = 0; i < nb_cols; i++) {
+    for (int j = 0; j < nb_rows; j++) {
+      s[i][j] = S_EMPTY;
+    }
   }
-  game g = game_new_ext(nb_rows, nb_cols, s, wrapping, unique);
+  game g = game_new_ext(nb_rows, nb_cols, *s, wrapping, unique);
   return g;
 }
 
