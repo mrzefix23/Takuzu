@@ -47,8 +47,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
     exit(EXIT_FAILURE);
   }
   square* s[nb_cols * nb_rows];
-  for (int i = 0; i < nb_cols; i++) {
-    for (int j = 0; j < nb_rows; j++) {
+  for (int i = 0; i < nb_rows; i++) {
+    for (int j = 0; j < nb_cols; j++) {
       s[i][j] = S_EMPTY;
     }
   }
