@@ -20,9 +20,10 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     exit(EXIT_FAILURE);
   }
 
-  square* tab = malloc((nb_rows * nb_cols) * sizeof(square));
+  square* tab = malloc(nb_rows * nb_cols * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
+    free(g);
     exit(EXIT_FAILURE);
   }
   for (int i = 0; i < nb_rows * nb_cols; i++) {
@@ -31,8 +32,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   g->tab = tab;
   g->width = nb_cols;
   g->height = nb_rows;
-  g->unique = false;
-  g->wrapping = false;
+  g->unique = unique;
+  g->wrapping = wrapping;
 
   g->file_joue = queue_new();
   g->file_supp = queue_new();

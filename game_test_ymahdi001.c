@@ -291,7 +291,6 @@ bool testv2_swipe()
 
 bool testv2_new_ext()
 {
-
   uint nb_rows = 4;
   uint nb_cols = 4;
   bool wrapping = false;
@@ -302,10 +301,10 @@ bool testv2_new_ext()
       tab[i][j] = S_EMPTY;
     }
   }
-  
+
   game g = game_new_ext(nb_rows, nb_cols, *tab, wrapping, unique);
   ASSERT(g);
-  
+
   if (game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4) {
     game_delete(g);
     return false;
