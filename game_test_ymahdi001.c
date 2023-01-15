@@ -235,7 +235,7 @@ bool test_game_get_square()
 
 bool testv2_game_undo()
 {
-  game g = game_default();
+  game g = game_new_empty_ext(6, 4, true, true);
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
@@ -315,6 +315,7 @@ bool testv2_new_ext()
   game_delete(g);
   return true;
 }
+//////// TEST GAME EQUAL EXT /////
 
 bool testv2_equal_ext()
 {
@@ -325,70 +326,42 @@ bool testv2_equal_ext()
   bool wrapping = false;
   game game1ext = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
   game game2ext = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
+  bool ok;
 
-  if (!game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test1 = (game_equal(game1ext, game2ext) == false);
 
   game_set_square(game1ext, 0, 4, S_ONE);
   game_set_square(game1ext, 0, 0, S_ZERO);
   game_set_square(game1ext, 2, 1, S_IMMUTABLE_ZERO);
   game_set_square(game1ext, 4, 1, S_IMMUTABLE_ONE);
 
-  if (game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test2 = (game_equal(game1ext, game2ext) == true);
 
   game_set_square(game2ext, 0, 4, S_ONE);
   game_set_square(game2ext, 0, 0, S_ZERO);
   game_set_square(game2ext, 2, 1, S_IMMUTABLE_ZERO);
   game_set_square(game2ext, 4, 1, S_IMMUTABLE_ONE);
 
-  if (!game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test3 = game_equal(game1ext, game2ext) == false;
 
   game_set_square(game1ext, 3, 2, S_IMMUTABLE_ONE);
   game_set_square(game2ext, 3, 2, S_ONE);
 
-  if (game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test4 = game_equal(game1ext, game2ext) == true;
 
   game_set_square(game1ext, 4, 2, S_IMMUTABLE_ZERO);
   game_set_square(game2ext, 4, 2, S_ZERO);
 
-  if (game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test5 = game_equal(game1ext, game2ext) == true;
 
   game1ext->wrapping = true;
   game1ext->unique = true;
-
-  if (game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test6 = game_equal(game1ext, game2ext) == true;
 
   game2ext->wrapping = true;
   game2ext->unique = true;
 
-  if (!game_equal(game1ext, game2ext)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
+  bool test7 = game_equal(game1ext, game2ext) == false;
 
   if (queue_length(game1ext->file_joue) != queue_length(game2ext->file_joue)) {
     game_delete(game1ext);
@@ -401,9 +374,10 @@ bool testv2_equal_ext()
     return false;
   }
 
+  ok = test1 && test2 && test3 && test4 && test5 && test6 && test7;
   game_delete(game1ext);
   game_delete(game2ext);
-  return true;
+  return ok;
 }
 
 ///////////// TEST GAME_DELETE ///////////////
