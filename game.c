@@ -73,21 +73,27 @@ game game_copy(cgame g)
     fprintf(stderr, "Invalid arguments");
     exit(EXIT_FAILURE);
   }
-  game g2 = game_new_ext(game_nb_rows(g), game_nb_cols(g), g->tab, game_is_wrapping(g), game_is_unique(g));
+  uint rows = game_nb_rows(g);
+  uint cols =game_nb_cols(g);
+  square* tab= g->tab;
+  bool wrap = game_is_wrapping(g);
+  bool unique = game_is_unique(g);
+  game g2 = game_new_ext(rows, cols, tab, wrap, unique);
 
   return g2;
 }
 
 bool game_equal(cgame g1, cgame g2)
 {
+  if (g1->wrapping != g2->wrapping || g1->unique != g2->unique || g1->width != g2->width || g1->height != g2->height) {
+    return false;
+  }
   for (int i = 0; i < g1->width * g1->height; i++) {
     if (g1->tab[i] != g2->tab[i]) {
       return false;
     }
   }
-  if (g1->wrapping != g2->wrapping || g1->unique != g2->unique) {
-    return false;
-  }
+  
   return true;
 }
 
@@ -133,9 +139,9 @@ int game_get_number(cgame g, uint i, uint j)
     fprintf(stderr, "Invalid parameters");
     exit(EXIT_FAILURE);
   }
-  if (g->tab[i * g->height + j] == S_IMMUTABLE_ZERO || g->tab[i * g->height + j] == S_ZERO) {
+  if (game_get_square(g, i, j) == S_IMMUTABLE_ZERO || game_get_square(g, i, j) == S_ZERO) {
     return 0;
-  } else if (g->tab[i * g->height + j] == S_IMMUTABLE_ONE || g->tab[i * g->height + j] == S_ONE) {
+  } else if (game_get_square(g, i, j) == S_IMMUTABLE_ONE || g->tab[i * g->height + j] == S_ONE) {
     return 1;
   } else {
     return -1;

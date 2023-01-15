@@ -16,13 +16,16 @@ bool test_dummy() { return true; }
 bool test_game_get_number()
 {
   game g = game_default();
-  game_play_move(g, 0, 0, S_ZERO);
+  game_play_move(g, 0, 1, S_ZERO);
+  game_play_move(g, 0, 2, S_ONE);
   bool test1 = game_get_number(g, 0, 1) == 1;
   bool test2 = game_get_number(g, 0, 2) == 0;
   bool test3 = game_get_number(g, 0, 0) == -1;
-  bool test4 = game_get_number(g, 1, 0) == -1;
+  bool test4 = game_get_number(g, 0, 1) == 0;
+  bool test5 = game_get_number(g, 0, 2) == 1;
 
-  if (test1 && test2 && test3 && test4) {
+
+  if (test1 && test2 && test3 && test4 && test5) {
     game_delete(g);
     return true;
   }
@@ -120,7 +123,8 @@ bool test_game_check_move()
   bool test3 = game_check_move(g, 0, 0, S_IMMUTABLE_ZERO) == false;
   bool test4 = game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false;
   bool test5 = game_check_move(g, 5, 5, S_ZERO) == false;
-  if (test1 && test2 && test3 && test4 && test5) {
+  bool test6 = game_check_move(g, 0, 0, S_ZERO) == true;
+  if (test1 && test2 && test3 && test4 && test5 && test6) {
     game_delete(g);
     return true;
   }
