@@ -291,18 +291,21 @@ bool testv2_swipe()
 
 bool testv2_new_ext()
 {
-  uint nb_rows = 2;
+
+  uint nb_rows = 4;
   uint nb_cols = 4;
   bool wrapping = false;
   bool unique = false;
-  square tab[8] = {S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY, S_ONE, S_EMPTY};
-
-  game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
-
-  if (g == 0) {
-    game_delete(g);
-    return false;
+  square tab[nb_rows][nb_cols];
+  for (int i = 0; i < nb_rows; i++) {
+    for (int j = 0; j < nb_cols; j++) {
+      tab[i][j] = S_EMPTY;
+    }
   }
+  
+  game g = game_new_ext(nb_rows, nb_cols, *tab, wrapping, unique);
+  ASSERT(g);
+  
   if (game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4) {
     game_delete(g);
     return false;
