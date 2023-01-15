@@ -29,8 +29,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
     tab[i] = squares[i];
   }
   g->tab = tab;
-  g->width = nb_cols;
-  g->height = nb_rows;
+  g->width = nb_rows;
+  g->height = nb_cols;
   g->unique = unique;
   g->wrapping = wrapping;
 
