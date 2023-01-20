@@ -15,20 +15,21 @@ bool test_dummy() { return true; }
 
 bool test_game_play_move()
 {
+  bool ok;
   game g = game_default();
   game_play_move(g, 0, 0, S_ZERO);
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
+  
+  ok = test1;
   game_delete(g);
-  if (test1) {
-    return true;
-  }
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_is_over ********** */
 
 bool test_game_is_over()
 {
+  bool ok;
   game g = game_default_solution();
   bool test1 = game_is_over(g) == true;
   game_play_move(g, 1, 1, S_ZERO);
@@ -37,26 +38,24 @@ bool test_game_is_over()
   bool test2 = game_is_over(g) != true;
   game_play_move(g, 1, 1, S_ONE);
   bool test3 = game_is_over(g) != true;
+  
+  ok = test1 && test2 && test3;
   game_delete(g);
-  if (test1 && test2 && test3) {
-    return true;
-  }
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_restart ********** */
 bool test_game_restart()
 {
+  bool ok;
   game g = game_default_solution();
   game_restart(g);
-  bool test1 = game_is_over(g) == 1;
-  if (test1 == 0) {
-    game_delete(g);
-    return true;
-  }
+  bool test1 = game_is_over(g) != 1;
+
+  ok = test1;
 
   game_delete(g);
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_print ********** */
@@ -71,6 +70,7 @@ bool test_game_print()
 /* ********** TEST game_default ********** */
 bool test_game_default()
 {
+  bool ok;
   game g1 = game_default();
   bool test1 = game_get_square(g1, 0, 1) == S_IMMUTABLE_ONE;
   bool test2 = game_get_square(g1, 0, 2) == S_IMMUTABLE_ZERO;
@@ -81,17 +81,16 @@ bool test_game_default()
   bool test7 = game_get_square(g1, 4, 2) == S_IMMUTABLE_ONE;
   bool test8 = game_get_square(g1, 4, 5) == S_IMMUTABLE_ZERO;
   bool test9 = game_get_square(g1, 5, 5) == S_IMMUTABLE_ZERO;
-  if (test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9) {
-    game_delete(g1);
-    return true;
-  }
+
+  ok = test1 && test2 && test3 && test4 && test5 && test6 && test7 && test8 && test9;
   game_delete(g1);
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_default_solution ********** */
 bool test_game_default_solution()
 {
+  bool ok;
   game g = game_default_solution();
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
   bool test2 = game_get_square(g, 0, 3) == S_ONE;
@@ -101,12 +100,9 @@ bool test_game_default_solution()
   bool test5 = game_get_square(g, 1, 0) == S_ZERO;
   bool test6 = game_get_square(g, 1, 1) == S_ONE;
 
-  if (test1 && test2 && test3 && test4 && test5 && test6) {
-    game_delete(g);
-    return true;
-  }
+  ok = test1 && test2 && test3 && test4 && test5 && test6;
   game_delete(g);
-  return false;
+  return ok;
 }
 
 /* ********** USAGE ********** */

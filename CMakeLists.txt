@@ -1,21 +1,26 @@
 cmake_minimum_required(VERSION 2.6)
 project(src C)
-enable_testing()
-
 include(CTest)
 enable_testing()
-
 set(CMAKE_VERBOSE_MAKEFILE OFF)
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall") 
 
-add_executable(game_text game_text.c game.h game_aux.h game_ext.h queue.h game)
-add_library(game game.c game_aux.c game_ext.c queue.c game_struct.h)
-target_link_libraries(game_text game m)
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall --coverage" )
+add_executable(game_text game_text.c)
+target_link_libraries(game_text game)
+
+
+add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
+add_executable(game_test_lopineaud game_test_lopineaud.c )
+add_executable(game_test_nboillot game_test_nboillot.c )
+
+add_library(game game.c game_aux.c game_ext.c queue.c)
+
+target_link_libraries(game_test_lopineaud game)
+target_link_libraries(game_test_ymahdi001 game)
+target_link_libraries(game_test_nboillot game)
 
 #test Loris Pineaud
 add_test(test_lopineaud_dummy ./game_test_lopineaud dummy)
-add_executable(game_test_lopineaud game_test_lopineaud.c game.h game_aux.h)
-target_link_libraries(game_test_lopineaud game m)
 
 add_test(test_lopineaud_game_get_number ./game_test_lopineaud game_get_number)
 add_test(test_lopineaud_game_get_next_square ./game_test_lopineaud game_get_next_square)
@@ -27,8 +32,6 @@ add_test(test_lopineaud_game_check_move ./game_test_lopineaud game_check_move)
 
 #test Yanis Mahdi
 add_test(test_ymahdi001_dummy ./game_test_ymahdi001 dummy)
-add_executable(game_test_ymahdi001 game_test_ymahdi001.c game.h game_aux.h)
-target_link_libraries(game_test_ymahdi001 game m)
  
 add_test(test_ymahdi001_game_new ./game_test_ymahdi001 game_new)
 add_test(test_ymahdi001_game_new_empty ./game_test_ymahdi001 game_new_empty)
@@ -41,8 +44,6 @@ add_test(test_ymahdi001_game_get_square ./game_test_ymahdi001 game_get_square)
 
 #test Nolan Boillot
 add_test(test_nboillot_dummy ./game_test_nboillot dummy)
-add_executable(game_test_nboillot game_test_nboillot.c game.h game_aux.h)
-target_link_libraries(game_test_nboillot game m)
 
 add_test(test_nboillot_game_play_move ./game_test_nboillot game_play_move)
 add_test(test_nboillot_game_is_over ./game_test_nboillot game_is_over)
