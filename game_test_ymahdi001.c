@@ -62,6 +62,7 @@ bool test_game_new_empty()
 
 bool test_game_copy()
 {
+  bool ok;
   game game2 = game_default();
   game gamecopy = game_copy(game2);
   for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -74,13 +75,7 @@ bool test_game_copy()
     }
   }
   game_set_square(game2, 0, 0, S_ONE);
-  if (game_get_square(gamecopy, 0, 0) == S_ONE) {
-    game_delete(gamecopy);
-    game_delete(game2);
-    return false;
-  }
-  game_delete(gamecopy);
-  game_delete(game2);
+  bool test1 = game_get_square(gamecopy, 0, 0) != S_ONE;
 
   //// test sur les nouvelles régles game_copy_ext ///
   uint nb_rows = 2;
@@ -92,21 +87,13 @@ bool test_game_copy()
   game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
 
-  if (game_is_wrapping(game3) != game_is_wrapping(gamecopyext) ||
-      game_is_unique(game3) != game_is_unique(gamecopyext)) {
-    game_delete(gamecopyext);
-    game_delete(game3);
-    return false;
-  }
+  bool test2 = (game_is_wrapping(game3) == game_is_wrapping(gamecopyext) || game_is_unique(game3) == game_is_unique(gamecopyext));
+  bool test3 = (game_nb_rows(game3) == game_nb_rows(gamecopyext) || game_nb_cols(game3) == game_nb_cols(gamecopyext));
 
-  if (game_nb_rows(game3) != game_nb_rows(gamecopyext) || game_nb_cols(game3) != game_nb_cols(gamecopyext)) {
-    game_delete(gamecopyext);
-    game_delete(game3);
-    return false;
-  }
+  ok = test1 && test2 && test3;
   game_delete(gamecopyext);
   game_delete(game3);
-  return true;
+  return ok;
 }
 ///////////// TEST GAME_EQUAL ///////////////
 /* Cette fonction teste si deux games vides crées sont égales ou pas,
@@ -259,6 +246,7 @@ bool testv2_swipe()
 
 bool testv2_new_ext()
 {
+  bool ok;
   uint nb_rows = 4;
   uint nb_cols = 4;
   bool wrapping = false;
@@ -271,17 +259,13 @@ bool testv2_new_ext()
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   ASSERT(g);
 
-  if (game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4) {
-    game_delete(g);
-    return false;
-  }
-  if (game_get_square(g, 0, 0) != S_ONE) {
-    game_delete(g);
-    return false;
-  }
+  bool test1 = game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4;
+  bool test2 = game_get_square(g, 0, 0) != S_ONE;
+  
+  ok = test1 && test2;
 
   game_delete(g);
-  return true;
+  return ok;
 }
 //////// TEST GAME_EQUAL_EXT /////
 
