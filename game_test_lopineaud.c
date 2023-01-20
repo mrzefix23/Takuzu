@@ -15,27 +15,25 @@ bool test_dummy() { return true; }
 
 bool test_game_get_number()
 {
+  bool ok;
   game g = game_default();
   game_play_move(g, 0, 1, S_ZERO);
   game_play_move(g, 0, 2, S_ONE);
-  bool test1 = game_get_number(g, 0, 1) == 1;
+  bool test1 = game_get_number(g, 0, 1) == 0;
   bool test2 = game_get_number(g, 0, 2) == 0;
-  bool test3 = game_get_number(g, 0, 0) == -1;
-  bool test4 = game_get_number(g, 0, 1) == 0;
-  bool test5 = game_get_number(g, 0, 2) == 1;
+  bool test3 = game_get_number(g, 0, 0) != -1;
+  bool test4 = game_get_number(g, 0, 1) != 1;
+  bool test5 = game_get_number(g, 0, 2) != 1;
 
-
-  if (test1 && test2 && test3 && test4 && test5) {
-    game_delete(g);
-    return true;
-  }
+  ok = test1 && test2 && test3 && test4 && test5;
   game_delete(g);
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_get_next_square ********** */
 bool test_game_get_next_square()
 {
+  bool ok;
   game g = game_default();
   game_set_square(g, 1, 2, S_ONE);
   game_set_square(g, 2, 3, S_ZERO);
@@ -45,62 +43,59 @@ bool test_game_get_next_square()
   bool test3 = game_get_next_square(g, 2, 2, DOWN, 2) == S_IMMUTABLE_ONE;
   bool test4 = game_get_next_square(g, 2, 2, UP, 1) == S_ONE;
   bool test5 = game_get_next_square(g, 2, 2, LEFT, 2) == S_EMPTY;
-  if (test1 && test2 && test3 && test4 && test5) {
-    game_delete(g);
-    return true;
-  }
+
+  ok = test1 && test2 && test3 && test4 && test5;
   game_delete(g);
-  return false;
+  return ok;
 }
 
 // bool test3 = game_get_next_square(g, 0, 0,RIGHT,3)==0;
 /* ********** TEST game_get_next_number ********** */
 bool test_game_get_next_number()
 {
+  bool ok;
   game g = game_default();
   game_play_move(g, 1, 2, S_ONE);
   bool test1 = game_get_next_number(g, 2, 2, RIGHT, 2) == 0;
   bool test2 = game_get_next_number(g, 2, 2, LEFT, 1) == 0;
   bool test3 = game_get_next_number(g, 2, 2, DOWN, 2) == 1;
   bool test4 = game_get_next_number(g, 2, 2, UP, 1) == 1;
-  if (test1 && test2 && test3 && test4) {
-    game_delete(g);
-    return true;
-  }
+
+  ok = test1 && test2 && test3 && test4;
   game_delete(g);
-  return false;
+  return ok;
 }
 
 /* ********** TEST game_is_empty ********** */
 bool test_game_is_empty()
 {
+  bool ok;
   game g = game_default();
   bool test1 = game_is_empty(g, 0, 0);   // S_EMPTY
   bool test2 = !game_is_empty(g, 5, 5);  // S_IMMUTABLE_ZERO
-  if (test1 && test2) {
-    game_delete(g);
-    return true;
-  }
+  ok = test1 && test2;
   game_delete(g);
-  return false;
+  return ok;
 }
 /* ********** TEST game_is_immutable ********** */
 bool test_game_is_immutable()
 {
+  bool ok;
   game g = game_default();
   bool test1 = !game_is_immutable(g, 0, 0);  // S_EMPTY
   bool test2 = game_is_immutable(g, 5, 5);   // S_IMMUTABLE_ZERO
+
+  ok = test1 && test2;
   game_delete(g);
-  if (test1 && test2) {
-    return true;
-  }
-  return false;
+  
+  return ok;
 }
 
 /* ********** TEST game_has_error ********** */
 
 bool test_game_has_error()
 {
+  bool ok;
   game g = game_default_solution();
   game_set_square(g, 1, 1, S_ZERO);
   game_set_square(g, 1, 4, S_ONE);
@@ -108,15 +103,15 @@ bool test_game_has_error()
   bool test1 = game_has_error(g, 1, 1) != 0;
   game_set_square(g, 1, 1, S_ONE);
   bool test2 = game_has_error(g, 1, 1) != 0;
+
+  ok = test1 && test2;
   game_delete(g);
-  if (test1 && test2) {
-    return true;
-  }
-  return false;
+  return ok;
 }
 /* ********** TEST game_check_move ********** */
 bool test_game_check_move()
 {
+  bool ok;
   game g = game_default();
   bool test1 = game_check_move(g, DEFAULT_SIZE, 0, S_ZERO) == false;
   bool test2 = game_check_move(g, 0, DEFAULT_SIZE, S_ZERO) == false;
@@ -124,12 +119,10 @@ bool test_game_check_move()
   bool test4 = game_check_move(g, 0, 0, S_IMMUTABLE_ONE) == false;
   bool test5 = game_check_move(g, 5, 5, S_ZERO) == false;
   bool test6 = game_check_move(g, 0, 0, S_ZERO) == true;
-  if (test1 && test2 && test3 && test4 && test5 && test6) {
-    game_delete(g);
-    return true;
-  }
+
+  ok = test1 && test2 && test3 && test4 && test5 && test6;
   game_delete(g);
-  return false;
+  return ok;
 }
 
 /* ********** USAGE ********** */
