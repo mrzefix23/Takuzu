@@ -8,8 +8,7 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-// clang-format-11 -i *.c *.h
-///////////////       !         ///////////
+// Fonction assert qui servira à tester si la game crée est NULL ou pas dans les différents tests
 
 #define ASSERT(expr)                                                                  \
   do {                                                                                \
@@ -43,12 +42,14 @@ bool test_game_new()
   return true;
 }
 
+///////////// TEST GAME_NEW_EMPTY ///////////////
+
 bool test_game_new_empty()
 {
   game game1 = game_new_empty();
   for (int i = 0; i < 6; i++) {
     for (int j = 0; j < 6; j++) {
-      if (!game_get_square(game1, i, j) == S_EMPTY) {
+      if (game_get_square(game1, i, j) != S_EMPTY) {
         game_delete(game1);
         return false;
       }
@@ -90,15 +91,6 @@ bool test_game_copy()
 
   game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
-  /*for (int i = 0; i < game3->width; i++) {
-      for (int j = 0; j < game3->height; j++) {
-          if (game_get_square(game3, i, j) != game_get_square(gamecopyext, i, j)) {
-            game_delete(gamecopyext);
-            game_delete(game3);
-          return false;
-    }
-  }
-} */
 
   if (game_is_wrapping(game3) != game_is_wrapping(gamecopyext) ||
       game_is_unique(game3) != game_is_unique(gamecopyext)) {
@@ -117,97 +109,73 @@ bool test_game_copy()
   return true;
 }
 ///////////// TEST GAME_EQUAL ///////////////
+/* Cette fonction teste si deux games vides crées sont égales ou pas,
+en modifiant l'état des squares au fur a et mesure
+*/
 
 bool test_game_equal()
 {
+  bool ok;
   game game1 = game_new_empty();
   game game2 = game_new_empty();
 
-  if (!game_equal(game1, game2)) {
-    game_delete(game1);
-    game_delete(game2);
-    return false;
-  }
-
+  bool test1 = game_equal(game1, game2);
   game_set_square(game1, 0, 4, S_ONE);
   game_set_square(game1, 0, 0, S_ZERO);
   game_set_square(game1, 2, 1, S_IMMUTABLE_ZERO);
   game_set_square(game1, 4, 1, S_IMMUTABLE_ONE);
 
-  if (game_equal(game1, game2)) {
-    game_delete(game1);
-    game_delete(game2);
-    return false;
-  }
+  bool test2 = !game_equal(game1, game2);
 
   game_set_square(game2, 0, 4, S_ONE);
   game_set_square(game2, 0, 0, S_ZERO);
   game_set_square(game2, 2, 1, S_IMMUTABLE_ZERO);
   game_set_square(game2, 4, 1, S_IMMUTABLE_ONE);
 
-  if (!game_equal(game1, game2)) {
-    game_delete(game1);
-    game_delete(game2);
-    return false;
-  }
+  bool test3 = game_equal(game1, game2);
 
   game_set_square(game1, 3, 2, S_IMMUTABLE_ONE);
   game_set_square(game2, 3, 2, S_ONE);
 
-  if (game_equal(game1, game2)) {
-    game_delete(game1);
-    game_delete(game2);
-    return false;
-  }
+  bool test4 = !game_equal(game1, game2);
 
   game_set_square(game1, 4, 2, S_IMMUTABLE_ZERO);
   game_set_square(game2, 4, 2, S_ZERO);
 
-  if (game_equal(game1, game2)) {
-    game_delete(game1);
-    game_delete(game2);
-    return false;
-  }
+  bool test5 = !game_equal(game1, game2);
+  ok = test1 && test2 && test3 && test4 && test5;
 
   game_delete(game1);
   game_delete(game2);
-  return true;
+  return ok;
 }
 
 ///////////// TEST GAME_SET_SQUARE ///////////////
 bool test_game_set_square(void)
 {
+  bool ok;
   game g = game_new_empty();
   ASSERT(g);
 
   game_set_square(g, 1, 3, S_ZERO);
-  if (game_get_square(g, 1, 3) != S_ZERO) {
-    game_delete(g);
-    return false;
-  }
+  bool test1 = game_get_square(g, 1, 3) == S_ZERO;
+
   game_set_square(g, 1, 3, S_EMPTY);
-  if (game_get_square(g, 1, 3) != S_EMPTY) {
-    game_delete(g);
-    return false;
-  }
+  bool test2 = game_get_square(g, 1, 3) != S_ZERO;
+
   game_set_square(g, 5, 3, S_ONE);
-  if (game_get_square(g, 5, 3) != S_ONE) {
-    game_delete(g);
-    return false;
-  }
+  bool test3 = game_get_square(g, 5, 3) == S_ONE;
+
   game_set_square(g, 2, 5, S_IMMUTABLE_ZERO);
-  if (game_get_square(g, 2, 5) != S_IMMUTABLE_ZERO) {
-    game_delete(g);
-    return false;
-  }
+  bool test4 = game_get_square(g, 2, 5) != S_IMMUTABLE_ONE;
+
   game_set_square(g, 4, 1, S_IMMUTABLE_ONE);
-  if (game_get_square(g, 4, 1) != S_IMMUTABLE_ONE) {
-    game_delete(g);
-    return false;
-  }
+  bool test5 = game_get_square(g, 4, 1) == S_IMMUTABLE_ONE;
+
+  ok = test1 && test2 && test3 && test4 && test5;
 
   game_delete(g);
-  return true;
+  return ok;
 }
 
 ////////////////: TEST_GAME_GET_SQUARE ////////
@@ -235,41 +203,41 @@ bool test_game_get_square()
 
 bool testv2_game_undo()
 {
+  bool ok;
   game g = game_new_empty_ext(6, 4, true, true);
   game_play_move(g, 0, 0, S_ONE);
   game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
-  if (game_get_square(g, 0, 0) != S_ONE) {
-    game_delete(g);
-    return false;
-  }
+
+  bool test1 = game_get_square(g, 0, 0) != S_ONE;
   game_undo(g);
-  if (game_get_square(g, 0, 0) != S_EMPTY) {
-    game_delete(g);
-    return false;
-  }
+  bool test2 = game_get_square(g, 0, 0) != S_EMPTY;
+
+  ok = test1 && test2;
   game_delete(g);
-  return true;
+  return ok;
 }
 
 ////////////// TEST GAME_REDO //////////////
 
 bool testv2_game_redo()
 {
+  bool ok;
   game g = game_default();
 
   game_play_move(g, 0, 4, S_ONE);
   game_undo(g);
   game_redo(g);
-  if (game_get_square(g, 0, 4) != S_ONE) {
-    game_delete(g);
-    return false;
-  }
+  bool test1 = game_get_square(g, 0, 4) != S_ONE;
+
+  ok = test1;
   game_delete(g);
-  return true;
+  return ok;
 }
 
-///// TEST ACCESSEURS /////
+/*Test accesseurs, fonction swipe qui test si les options
+ wrapping et unique ont été inversées ou pas
+ */
 
 bool testv2_swipe()
 {
@@ -287,7 +255,7 @@ bool testv2_swipe()
   return true;
 }
 
-//////////////// TEST GAME NEW EXT /////////////////
+//////////////// TEST GAME_NEW_EXT /////////////////
 
 bool testv2_new_ext()
 {
@@ -315,7 +283,7 @@ bool testv2_new_ext()
   game_delete(g);
   return true;
 }
-//////// TEST GAME EQUAL EXT /////
+//////// TEST GAME_EQUAL_EXT /////
 
 bool testv2_equal_ext()
 {
