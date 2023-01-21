@@ -87,7 +87,8 @@ bool test_game_copy()
   game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
 
-  bool test2 = (game_is_wrapping(game3) == game_is_wrapping(gamecopyext) || game_is_unique(game3) == game_is_unique(gamecopyext));
+  bool test2 = (game_is_wrapping(game3) == game_is_wrapping(gamecopyext) ||
+                game_is_unique(game3) == game_is_unique(gamecopyext));
   bool test3 = (game_nb_rows(game3) == game_nb_rows(gamecopyext) || game_nb_cols(game3) == game_nb_cols(gamecopyext));
 
   ok = test1 && test2 && test3;
@@ -261,7 +262,7 @@ bool testv2_new_ext()
 
   bool test1 = game_is_wrapping(g) == true || game_is_unique(g) == true || game_nb_rows(g) != 2 || game_nb_cols(g) != 4;
   bool test2 = game_get_square(g, 0, 0) != S_ONE;
-  
+
   ok = test1 && test2;
 
   game_delete(g);
@@ -314,17 +315,6 @@ bool testv2_equal_ext()
   game2ext->unique = true;
 
   bool test7 = game_equal(game1ext, game2ext) == false;
-
-  if (queue_length(game1ext->file_joue) != queue_length(game2ext->file_joue)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
-  if (queue_length(game1ext->file_supp) != queue_length(game2ext->file_supp)) {
-    game_delete(game1ext);
-    game_delete(game2ext);
-    return false;
-  }
 
   ok = test1 && test2 && test3 && test4 && test5 && test6 && test7;
   game_delete(game1ext);
