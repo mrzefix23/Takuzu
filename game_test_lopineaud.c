@@ -87,7 +87,7 @@ bool test_game_is_immutable()
 
   ok = test1 && test2;
   game_delete(g);
-  
+
   return ok;
 }
 

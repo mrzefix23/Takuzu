@@ -74,8 +74,8 @@ game game_copy(cgame g)
     exit(EXIT_FAILURE);
   }
   uint rows = game_nb_rows(g);
-  uint cols =game_nb_cols(g);
-  square* tab= g->tab;
+  uint cols = game_nb_cols(g);
+  square* tab = g->tab;
   bool wrap = game_is_wrapping(g);
   bool unique = game_is_unique(g);
   game g2 = game_new_ext(rows, cols, tab, wrap, unique);
@@ -93,7 +93,7 @@ bool game_equal(cgame g1, cgame g2)
       return false;
     }
   }
-  
+
   return true;
 }
 

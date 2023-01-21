@@ -19,7 +19,7 @@ bool test_game_play_move()
   game g = game_default();
   game_play_move(g, 0, 0, S_ZERO);
   bool test1 = game_get_square(g, 0, 0) == S_ZERO;
-  
+
   ok = test1;
   game_delete(g);
   return ok;
@@ -38,7 +38,7 @@ bool test_game_is_over()
   bool test2 = game_is_over(g) != true;
   game_play_move(g, 1, 1, S_ONE);
   bool test3 = game_is_over(g) != true;
-  
+
   ok = test1 && test2 && test3;
   game_delete(g);
   return ok;
