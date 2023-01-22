@@ -35,7 +35,8 @@ bool test_game_get_number()
 
 /* ********** TEST game_get_next_square ********** */
 
-/*Cette fonction test si la foction game_get_next_square a bien récuperé le bon état du square suivant d'un square donné en parametre*/
+/*Cette fonction test si la foction game_get_next_square a bien récuperé le bon état du square suivant d'un square donné
+ * en parametre*/
 bool test_game_get_next_square()
 {
   bool ok;
@@ -56,7 +57,8 @@ bool test_game_get_next_square()
 
 /* ********** TEST game_get_next_number ********** */
 
-/*Cette fonction test si la foction game_get_next_number a bien récuperé le bon état du square suivant d'un square donné en parametre*/
+/*Cette fonction test si la foction game_get_next_number a bien récuperé le bon état du square suivant d'un square donné
+ * en parametre*/
 bool test_game_get_next_number()
 {
   bool ok;
@@ -106,7 +108,7 @@ bool test_game_is_immutable()
 
 /* ********** TEST game_has_error ********** */
 
-/* Test si un square donné en parametre a une erreur ou pas, à laide de la fonction 
+/* Test si un square donné en parametre a une erreur ou pas, à laide de la fonction
 game_has_error qui est disponible dans game.c*/
 
 bool test_game_has_error()
@@ -130,7 +132,7 @@ bool test_game_has_error()
  Plus précisément, un coup est dit légal si les coordonnées (i,j) sont à
   l'intérieur de la grille, si le carré s est soit vide,soit zéro,
   soit un, et si le carré actuel en (i,j) n'est pas un carré immutable.*/
-  
+
 bool test_game_check_move()
 {
   bool ok;
