@@ -43,6 +43,7 @@ bool test_game_new()
 }
 
 ///////////// TEST GAME_NEW_EMPTY ///////////////
+/* Cette fonction test si la fonction game_new créé bien un jeu vide avec tous les squares vides*/
 
 bool test_game_new_empty()
 {
