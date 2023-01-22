@@ -13,7 +13,7 @@
 bool test_dummy() { return true; }
 
 /* ********** TEST game_play_move ********** */
-// test si un coup a bien été joué grace a test_game_play_move//
+// test si un coup a bien été joué grace a game_play_move//
 bool test_game_play_move()
 {
   bool ok;
@@ -27,7 +27,7 @@ bool test_game_play_move()
 }
 
 /* ********** TEST game_is_over ********** */
-// test si la partie est gagné ou non sur une partie fini et une autre non fini//
+// test si la partie est gagné ou non (fonction game_is_over) sur une partie fini et une autre non fini//
 bool test_game_is_over()
 {
   bool ok;
@@ -46,6 +46,7 @@ bool test_game_is_over()
 }
 
 /* ********** TEST game_restart ********** */
+// test si game_restart recommence bien la partie aprés utilisation de game_is_over sur une partie gagné//
 bool test_game_restart()
 {
   bool ok;
