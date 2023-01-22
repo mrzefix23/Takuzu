@@ -71,7 +71,7 @@ bool test_game_print()
 }
 
 /* ********** TEST game_default ********** */
-// test seulement si la fonction tourne normalement, ne créé pas de problème de compilation//
+// test si les case non modifiable du jeu sont bien placées//
 bool test_game_default()
 {
   bool ok;
@@ -92,6 +92,7 @@ bool test_game_default()
 }
 
 /* ********** TEST game_default_solution ********** */
+// test si les cases jouées sont bien celles correspondant a la solution//
 bool test_game_default_solution()
 {
   bool ok;
