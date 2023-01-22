@@ -61,6 +61,7 @@ bool test_game_restart()
 }
 
 /* ********** TEST game_print ********** */
+// test seulement si la fonction tourne normalement, ne créé pas de problème de compilation//
 bool test_game_print()
 {
   game g = game_default_solution();
@@ -70,6 +71,7 @@ bool test_game_print()
 }
 
 /* ********** TEST game_default ********** */
+// test seulement si la fonction tourne normalement, ne créé pas de problème de compilation//
 bool test_game_default()
 {
   bool ok;
