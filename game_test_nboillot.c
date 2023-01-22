@@ -111,7 +111,7 @@ bool test_game_default_solution()
 }
 
 /* ********** USAGE ********** */
-
+// affichage//
 void usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s <testname> [<...>]\n", argv[0]);
