@@ -11,15 +11,22 @@
 #include "game_struct.h"
 #include "queue.h"
 
+// Fonction assert qui servira à tester si la game crée est NULL ou pas dans les différents tests
+
+#define ASSERT(expr)                                                                  \
+  do {                                                                                \
+    if ((expr) == 0) {                                                                \
+      fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
+      abort();                                                                        \
+    }                                                                                 \
+  } while (0)
+
 ////////////////////// YANIS ////////////////////
 
 game game_new(square* squares)
 {
   game g = malloc(sizeof(struct game_s));
-  if (g == NULL) {
-    fprintf(stderr, "Error on allocating memory");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
@@ -43,10 +50,7 @@ game game_new(square* squares)
 game game_new_empty(void)
 {
   game g = malloc(sizeof(struct game_s));
-  if (g == NULL) {
-    fprintf(stderr, "Error on allocating memory");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   square* tab = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(square));
   if (tab == NULL) {
     fprintf(stderr, "Error on allocating memory");
@@ -69,10 +73,7 @@ game game_new_empty(void)
 
 game game_copy(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   uint rows = game_nb_rows(g);
   uint cols = game_nb_cols(g);
   square* tab = g->tab;
@@ -99,10 +100,7 @@ bool game_equal(cgame g1, cgame g2)
 
 void game_delete(game g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   queue_free_full(g->file_joue, free);
   queue_free_full(g->file_supp, free);
   if (g->tab != NULL) {
@@ -286,10 +284,7 @@ int game_has_error(cgame g, uint i, uint j)
 
 bool game_check_move(cgame g, uint i, uint j, square s)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid parameters");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   if (i > g->height || j > g->width) {
     return false;
   }
@@ -308,9 +303,7 @@ void game_play_move(game g, uint i, uint j, square s)
     exit(EXIT_FAILURE);
   }
   move* data = malloc(sizeof(struct move));
-  if (data == NULL) {
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(data);
   data->s_before = game_get_square(g, i, j);
   data->s_after = s;
   data->indicei = i;
@@ -321,10 +314,7 @@ void game_play_move(game g, uint i, uint j, square s)
 
 bool game_is_over(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid parameters");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   for (int i = 0; i < g->height; i++) {
     for (int j = 0; j < g->width; j++) {
       if (game_has_error(g, i, j) != 0 || game_get_number(g, i, j) == -1) {

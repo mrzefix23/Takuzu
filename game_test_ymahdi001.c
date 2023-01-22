@@ -59,6 +59,8 @@ bool test_game_new_empty()
   return true;
 }
 ///////////// TEST GAME_COPY ///////////////
+/*Cette fonction teste si deux games ont bien été copiés ou pas avec la fonction game_copy
+et teste donc les squares, ainsi que les options wrapping et unique*/
 
 bool test_game_copy()
 {
@@ -77,12 +79,14 @@ bool test_game_copy()
   game_set_square(game2, 0, 0, S_ONE);
   bool test1 = game_get_square(gamecopy, 0, 0) != S_ONE;
 
-  //// test sur les nouvelles régles game_copy_ext ///
+  /*test sur les nouvelles régles avec de nouvelles lignes et colonnes,
+  et les nouvelles options wrapping et unique*/
   uint nb_rows = 2;
   uint nb_cols = 4;
   bool wrapping = false;
   bool unique = false;
-  square tab[8] = {S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE, S_ONE};
+  square tab[8] = {S_ONE, S_ONE, S_ONE, S_ONE,
+                   S_ONE, S_ONE, S_ONE, S_ONE};  // tableau à une dimension rempli manuellement qui sevira pour un test
 
   game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
@@ -139,6 +143,8 @@ bool test_game_equal()
 }
 
 ///////////// TEST GAME_SET_SQUARE ///////////////
+/*Cette fonction teste si la fonction game_set_square a bien mit le bon état dans le bon square*/
+
 bool test_game_set_square(void)
 {
   bool ok;
@@ -167,6 +173,7 @@ bool test_game_set_square(void)
 }
 
 ////////////////: TEST_GAME_GET_SQUARE ////////
+/*Cette fonction test si la foction game_get_square a bien récuperé le bon état d'un square donné en parametre*/
 
 bool test_game_get_square()
 {
@@ -188,6 +195,7 @@ bool test_game_get_square()
 }
 
 ///////////// TEST GAME_UNDO ///////////
+/*Cette fonction test si la fonction game_undo a bien annulé le dernier coup joué*/
 
 bool testv2_game_undo()
 {
@@ -207,6 +215,7 @@ bool testv2_game_undo()
 }
 
 ////////////// TEST GAME_REDO //////////////
+/*Cette fonction test si la fonction game_redo a bien rejoué le dernier coup annulé*/
 
 bool testv2_game_redo()
 {
@@ -244,6 +253,9 @@ bool testv2_swipe()
 }
 
 //////////////// TEST GAME_NEW_EXT /////////////////
+/*Cette fonction test si la fonction game_new_ext créé bien uj joeu non NULL
+avec les nouvelles options wrapping et unique, et avec des nombres de lignes et colonnes
+données en parametre*/
 
 bool testv2_new_ext()
 {
@@ -269,6 +281,8 @@ bool testv2_new_ext()
   return ok;
 }
 //////// TEST GAME_EQUAL_EXT /////
+/*Cette fonction test si la fonction game_equal compare bien deux games avec leurs
+nombre de lignes et colonnes ainsi que leur options wrapping et unique*/
 
 bool testv2_equal_ext()
 {
@@ -323,6 +337,7 @@ bool testv2_equal_ext()
 }
 
 ///////////// TEST GAME_DELETE ///////////////
+/*Cette fonction test si la fonction game_delete supprime bien une game donnée en parametre*/
 
 bool test_game_delete()
 {

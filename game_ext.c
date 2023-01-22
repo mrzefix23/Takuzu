@@ -5,6 +5,16 @@
 #include "queue.c"
 #include "queue.h"
 
+// Fonction assert qui servira à tester si la game crée est NULL ou pas dans les différents tests
+
+#define ASSERT(expr)                                                                  \
+  do {                                                                                \
+    if ((expr) == 0) {                                                                \
+      fprintf(stderr, "[%s:%d] Assertion '%s' failed!\n", __FILE__, __LINE__, #expr); \
+      abort();                                                                        \
+    }                                                                                 \
+  } while (0)
+
 game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bool unique)
 {
   if (nb_rows < 2 || nb_rows > 10 || nb_cols < 2 || nb_cols > 10) {
@@ -15,17 +25,10 @@ game game_new_ext(uint nb_rows, uint nb_cols, square* squares, bool wrapping, bo
   }
 
   game g = malloc(sizeof(struct game_s));
-  if (g == NULL) {
-    fprintf(stderr, "Error on allocating memory");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
 
   square* tab = malloc(nb_rows * nb_cols * sizeof(square));
-  if (tab == NULL) {
-    fprintf(stderr, "Error on allocating memory");
-    free(g);
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(tab);
   for (int i = 0; i < nb_rows * nb_cols; i++) {
     tab[i] = squares[i];
   }
@@ -56,28 +59,19 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, bool unique)
 
 uint game_nb_rows(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   return g->height;
 }
 
 uint game_nb_cols(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   return g->width;
 }
 
 bool game_is_wrapping(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   if (g->wrapping) {
     return true;
   }
@@ -86,10 +80,7 @@ bool game_is_wrapping(cgame g)
 
 bool game_is_unique(cgame g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   if (g->unique) {
     return true;
   }
@@ -98,10 +89,7 @@ bool game_is_unique(cgame g)
 
 void game_undo(game g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments\n");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   if (queue_is_empty(g->file_joue) == true) {
     return;
   }
@@ -112,10 +100,7 @@ void game_undo(game g)
 
 void game_redo(game g)
 {
-  if (g == NULL) {
-    fprintf(stderr, "Invalid arguments\n");
-    exit(EXIT_FAILURE);
-  }
+  ASSERT(g);
   if (queue_is_empty(g->file_supp) == true) {
     return;
   }
