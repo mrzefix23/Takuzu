@@ -13,7 +13,7 @@ add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
 add_executable(game_test_lopineaud game_test_lopineaud.c )
 add_executable(game_test_nboillot game_test_nboillot.c )
 
-add_library(game game.c game_aux.c game_ext.c queue.c)
+add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
 
 target_link_libraries(game_test_lopineaud game)
 target_link_libraries(game_test_ymahdi001 game)
