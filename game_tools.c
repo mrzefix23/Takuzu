@@ -25,14 +25,19 @@ game game_load(char* filename)
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
 }
 
-void game_save(cgame g, char* filename) {
-    int rows = g->nb_rows;
-    int cols = g->nb_cols;
-    bool wrap = g->wrapping;
-    bool unique = g->unique;
-    // printf de ces donnés 1er ligne fichier (forme int)
-    
-    //boucle for parcourir etat case tout jeu
-    //et print en ascii dans fichier
-    return; 
+void game_save(cgame g, char* filename)
+{
+  FILE* fp;
+  fp = fopen("filename", "w");
+
+  fprintf(fp, "%d %d %d %d\n", g->nb_rows, g->nb_cols, g->wrapping, g->unique);
+  for (int i = 0; i < nb_rows; i++) {
+    for (int j = 0; i < nb_cols; j++) {
+      // printf de ces donnés 1er ligne fichier (forme int)
+
+      // boucle for parcourir etat case tout jeu
+      // et print en ascii dans fichier
+      return;
     }
+  }
+}
