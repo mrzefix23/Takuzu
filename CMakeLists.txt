@@ -13,7 +13,7 @@ add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
 add_executable(game_test_lopineaud game_test_lopineaud.c )
 add_executable(game_test_nboillot game_test_nboillot.c )
 
-add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
+add_library(game game.c game_aux.c game_ext.c game_private.c queue.c game_tools.c)
 
 target_link_libraries(game_test_lopineaud game)
 target_link_libraries(game_test_ymahdi001 game)
@@ -29,6 +29,8 @@ add_test(test_lopineaud_game_game_is_empty ./game_test_lopineaud game_is_empty)
 add_test(test_lopineaud_game_game_is_immutable ./game_test_lopineaud game_is_immutable)
 add_test(test_lopineaud_game_has_error ./game_test_lopineaud game_has_error)
 add_test(test_lopineaud_game_check_move ./game_test_lopineaud game_check_move)
+add_test(test_lopineaud_game_load ./game_test_lopineaud game_load)
+add_test(test_lopineaud_game_save ./game_test_lopineaud game_save)
 
 #test Yanis Mahdi
 add_test(test_ymahdi001_dummy ./game_test_ymahdi001 dummy)
@@ -51,3 +53,7 @@ add_test(test_nboillot_game_restart ./game_test_nboillot game_restart)
 add_test(test_nboillot_game_print ./game_test_nboillot game_print)
 add_test(test_nboillot_game_default ./game_test_nboillot game_default)
 add_test(test_nboillot_game_default_solution ./game_test_nboillot game_default_solution)
+
+
+# file copy
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/default.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

@@ -1,5 +1,6 @@
 #include "game_tools.h"
 
+#include <assert.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,22 +8,26 @@
 
 #include "game_private.h"
 #include "game_struct.h"
+#include "game_ext.h"
 
 game game_load(char* filename)
 {
   FILE* fp;
   fp = fopen("filename", "r");  // ouvrir un fichier en mode lecture (r)
-  int nb_rows, nb_cols, wrapping, unique;
-  char c;
-  square* tab[] = malloc(sizeof(square));
+  assert(fp);
+  uint nb_rows, nb_cols, wrapping, unique;
   fscanf(fp, "%d %d %d %d", &nb_rows, &nb_cols, &wrapping, &unique);
+  char str[nb_cols];
+  game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
   for (int i = 0; i < nb_rows; i++) {
-    for (int j = 0; i < nb_cols; j++) {
-      fscanf(fp, "%c", &c);
-      tab[i * nb_rows + j] = _str2square(c);  // fonction qui convertit un char en etat de square
+    fscanf(fp, "%s", str);
+    for (int j = 0; j <= nb_cols; j++) {
+      char c = str[j];
+      game_set_square(g, i, j, _str2square(c));       // fonction qui convertit un char en etat de square
+        
     }
   }
-  game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
+  return g;
 }
 
 void game_save(cgame g, char* filename)
@@ -30,14 +35,14 @@ void game_save(cgame g, char* filename)
   FILE* fp;
   fp = fopen("filename", "w");
 
-  fprintf(fp, "%d %d %d %d\n", g->nb_rows, g->nb_cols, g->wrapping, g->unique);
-  for (int i = 0; i < nb_rows; i++) {
-    for (int j = 0; i < nb_cols; j++) {
-      // printf de ces donnés 1er ligne fichier (forme int)
-
-      // boucle for parcourir etat case tout jeu
-      // et print en ascii dans fichier
-      return;
+  fprintf(fp, "%d %d %d %d \n", g->nb_rows, g->nb_cols, g->wrapping,
+          g->unique);  // printf de ces donnés 1er ligne fichier (forme int)
+  for (int i = 0; i < g->nb_rows; i++) {
+    for (int j = 0; j < g->nb_cols; j++) {  // boucle for parcourir etat case tout jeu
+      square s = game_get_square(g, i, j);
+      char c = _square2str(s);
+      fprintf(fp, "%c", c);
     }
+    fprintf(fp, " \n");
   }
 }

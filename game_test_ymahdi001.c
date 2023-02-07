@@ -90,7 +90,7 @@ bool test_game_copy()
                    S_ONE, S_ONE, S_ONE, S_ONE};  // tableau à une dimension rempli manuellement qui sevira pour un test
 
   game game3 = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
-  game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->tab, game3->wrapping, game3->unique);
+  game gamecopyext = game_new_ext(nb_rows, nb_cols, game3->squares, game3->wrapping, game3->unique);
 
   bool test2 = (game_is_wrapping(game3) == game_is_wrapping(gamecopyext) ||
                 game_is_unique(game3) == game_is_unique(gamecopyext));

@@ -4,10 +4,19 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.c"
+#include "game_tools.h"
 
-int main(void)
+int main(int argc, char* argv[])
 {
-  game g = game_default();
+  game g;
+  if(argc > 1){
+    g = game_load(argv[1]);
+
+  }
+  else{
+    g = game_default();
+  }
+  
   while (game_is_over(g) != true) {
     game_print(g);
     for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -26,20 +35,20 @@ int main(void)
           "to put an x and an y(betwin 0 and %d) after",
           DEFAULT_SIZE);
     }
-    if (c == 'r') {
+    else if (c == 'r') {
       game_restart(g);
     }
-    if (c == 'z') {
+    else if (c == 'z') {
       game_undo(g);
     }
-    if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
+    else if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
       game_redo(g);
     }
-    if (c == 'q') {
+    else if (c == 'q') {
       printf("shame\n");
       return EXIT_SUCCESS;
     }
-    if (c == 'w' || c == 'b' || c == 'e') {
+    else if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
       if (x <= DEFAULT_SIZE && y <= DEFAULT_SIZE) {
