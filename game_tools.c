@@ -6,9 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game_ext.h"
 #include "game_private.h"
 #include "game_struct.h"
-#include "game_ext.h"
 
 game game_load(char* filename)
 {
@@ -17,15 +17,15 @@ game game_load(char* filename)
   assert(fp);
   uint nb_rows, nb_cols, wrapping, unique;
   fscanf(fp, "%d %d %d %d", &nb_rows, &nb_cols, &wrapping, &unique);
-  char str[nb_cols];
+  char buffer[nb_cols];
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, unique);
   for (int i = 0; i < nb_rows; i++) {
-    fscanf(fp, "%s", str);
+    fscanf(fp, "%[^\n]", buffer);
     for (int j = 0; j <= nb_cols; j++) {
-      char c = str[j];
-      game_set_square(g, i, j, _str2square(c));       // fonction qui convertit un char en etat de square
-        
+      char c = buffer[j];
+      game_set_square(g, i, j, _str2square(c));  // fonction qui convertit un char en etat de square
     }
+    fgetc(stdin);
   }
   return g;
 }

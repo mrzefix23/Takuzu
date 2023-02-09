@@ -1,14 +1,13 @@
 #define __USE_GNU
+#include <assert.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <assert.h>
 
 #include "game.h"
 #include "game_aux.h"
 #include "game_private.h"
-
 
 /* ********** TEST DUMMY ********** */
 
@@ -23,13 +22,13 @@ bool test_game_get_number()
 {
   bool ok;
   game g = game_default();
-  game_play_move(g, 0, 1, S_ZERO);
-  game_play_move(g, 0, 2, S_ONE);
-  bool test1 = game_get_number(g, 0, 1) == 0;
-  bool test2 = game_get_number(g, 0, 2) == 0;
-  bool test3 = game_get_number(g, 0, 0) != -1;
-  bool test4 = game_get_number(g, 0, 1) != 1;
-  bool test5 = game_get_number(g, 0, 2) != 1;
+  game_set_square(g, 1, 1, S_ZERO);
+  game_set_square(g, 1, 2, S_ONE);
+  bool test1 = game_get_number(g, 1, 1) == 0;
+  bool test2 = game_get_number(g, 1, 2) == 1;
+  bool test3 = game_get_number(g, 0, 0) == -1;
+  bool test4 = game_get_number(g, 1, 1) != 1;
+  bool test5 = game_get_number(g, 1, 2) != -1;
 
   ok = test1 && test2 && test3 && test4 && test5;
   game_delete(g);
@@ -152,42 +151,37 @@ bool test_game_check_move()
   return ok;
 }
 
-
 /* ********** TEST game_load ********** */
-bool test_game_load(){
+bool test_game_load()
+{
   bool ok;
   game g1 = game_load("default.txt");
   game g2 = game_default();
   game g3 = game_new_empty_ext(6, 6, 1, 0);
   game g4 = game_new_empty_ext(6, 6, 0, 1);
-  bool test1 = game_equal(g1,g2);
+  bool test1 = game_equal(g1, g2);
 
-  game_set_square(g1,0,0,S_ONE);
-  bool test2 = !game_equal(g1,g2);
-  bool test3 = !game_equal(g1,g3);
-  bool test4 = !game_equal(g1,g4);
+  game_set_square(g1, 0, 0, S_ONE);
+  bool test2 = !game_equal(g1, g2);
+  bool test3 = !game_equal(g1, g3);
+  bool test4 = !game_equal(g1, g4);
 
-  game_delete(g1); 
-  game_delete(g2); 
-  game_delete(g3); 
-  game_delete(g4); 
+  game_delete(g1);
+  game_delete(g2);
+  game_delete(g3);
+  game_delete(g4);
   ok = test1 && test2 && test3 && test4;
   return ok;
 }
 
-
-
 /* ********** TEST game_save ********** */
 
-bool test_game_save(){
+bool test_game_save()
+{
   bool ok;
-
-
 
   return false;
 }
-
-
 
 /* ********** USAGE ********** */
 
