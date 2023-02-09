@@ -40,6 +40,15 @@ game game_load(char* filename) {
       if(s == 'W'){
           squares[i * nb_cols + j] = S_IMMUTABLE_ZERO;
       }
+      if(s == 'w'){
+          squares[i * nb_cols + j] = S_ZERO;
+      }
+      if(s == 'b'){
+          squares[i * nb_cols + j] = S_ONE;
+      }
+      if(j == nb_cols -1){
+        fscanf(fp, "\n");
+      }
       
     }
     fscanf(fp, "\n");
