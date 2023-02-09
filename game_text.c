@@ -9,14 +9,13 @@
 int main(int argc, char* argv[])
 {
   game g;
-  if(argc > 1){
+  if (argc > 1) {
     g = game_load(argv[1]);
 
-  }
-  else{
+  } else {
     g = game_default();
   }
-  
+
   while (game_is_over(g) != true) {
     game_print(g);
     for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -34,21 +33,16 @@ int main(int argc, char* argv[])
           "Comandes:\n-r: restart\n-q: leave\n\nHow to play:\n-w for white\n-b for black\n-e for empty\nand you need "
           "to put an x and an y(betwin 0 and %d) after",
           DEFAULT_SIZE);
-    }
-    else if (c == 'r') {
+    } else if (c == 'r') {
       game_restart(g);
-    }
-    else if (c == 'z') {
+    } else if (c == 'z') {
       game_undo(g);
-    }
-    else if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
+    } else if (c == 'y') { /*|| !queue_is_empty(g->file_supp)*/
       game_redo(g);
-    }
-    else if (c == 'q') {
+    } else if (c == 'q') {
       printf("shame\n");
       return EXIT_SUCCESS;
-    }
-    else if (c == 'w' || c == 'b' || c == 'e') {
+    } else if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
       if (x <= DEFAULT_SIZE && y <= DEFAULT_SIZE) {

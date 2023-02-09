@@ -10,11 +10,12 @@
 #include "game_private.h"
 #include "game_struct.h"
 
-game game_load(char* filename) {
+game game_load(char* filename)
+{
   FILE* fp = fopen(filename, "r");
   if (fp == NULL) {
     printf("Error: unable to open file %s\n", filename);
-    return NULL; 
+    return NULL;
   }
 
   // Read the number of rows and cols
@@ -25,34 +26,42 @@ game game_load(char* filename) {
   bool wrapping, unique;
   fscanf(fp, "%u %u\n", (uint*)&wrapping, (uint*)&unique);
 
-  // Read the squares of the tab 
+  // Read the squares of the tab
   square* squares = (square*)malloc(nb_rows * nb_cols * sizeof(square));
-  for (uint i = 0; i < nb_rows; i++) {
-    for (uint j = 0; j < nb_cols; j++) {
-      uint s;
-      fscanf(fp, "%u ", &s);
-      if(s == 'e'){
-          squares[i * nb_cols + j] = S_EMPTY;
-      }
-      if(s == 'B'){
-          squares[i * nb_cols + j] = S_IMMUTABLE_ONE;
-      }
-      if(s == 'W'){
-          squares[i * nb_cols + j] = S_IMMUTABLE_ZERO;
-      }
-      if(s == 'w'){
-          squares[i * nb_cols + j] = S_ZERO;
-      }
-      if(s == 'b'){
-          squares[i * nb_cols + j] = S_ONE;
-      }
-      if(j == nb_cols -1){
-        fscanf(fp, "\n");
-      }
-      
+  char c;
+  uint y = 0;
+  square s[nb_rows * nb_cols];
+  for (uint i = 0; i < nb_rows * nb_cols; i++) {
+    /* To skip a line in the queue  */
+    y++;
+    if (y == nb_rows) {
+      fscanf(fp, "%c\n", &c);
+      y = 0;
+    } else {
+      fscanf(fp, "%c", &c);
     }
-    fscanf(fp, "\n");
+    if (c == 'e') {
+      s[i] = S_EMPTY;
+
+    } else if (c == 'w') {
+      s[i] = S_ZERO;
+
+    } else if (c == 'b') {
+      s[i] = S_ONE;
+
+    } else if (c == 'W') {
+      s[i] = S_IMMUTABLE_ZERO;
+
+    } else if (c == 'B') {
+      s[i] = S_IMMUTABLE_ONE;
+
+    } else {
+      printf("Error in the Square %d !\n", i);
+    }
   }
+  // to skip a line when we finish reading one line
+  fscanf(fp, "\n");
+
   fclose(fp);
   // Create the game
   game g = game_new_ext(nb_rows, nb_cols, squares, wrapping, unique);
