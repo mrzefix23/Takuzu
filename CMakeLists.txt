@@ -42,6 +42,9 @@ add_test(test_ymahdi001_game_equal ./game_test_ymahdi001 game_equal)
 add_test(test_ymahdi001_game_delete ./game_test_ymahdi001 game_delete)
 add_test(test_ymahdi001_game_set_square ./game_test_ymahdi001 game_set_square)
 add_test(test_ymahdi001_game_get_square ./game_test_ymahdi001 game_get_square)
+add_test(test_ymahdi001_testv2_game_undo ./game_test_ymahdi001 game_undo)
+add_test(test_ymahdi001_testv2_new_ext ./game_test_ymahdi001 game_new_ext)
+
  
 
 #test Nolan Boillot

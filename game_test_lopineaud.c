@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game_tools.h"
+#include "game_ext.h"
 #include "game.h"
 #include "game_aux.h"
 #include "game_private.h"
