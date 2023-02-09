@@ -17,27 +17,34 @@ game game_load(char* filename) {
     return NULL; 
   }
 
-  // Read the number of rows and columns
+  // Read the number of rows and cols
   uint nb_rows, nb_cols;
-  fscanf(fp, "%u %u\n", &nb_rows, &nb_cols);
+  fscanf(fp, "%u %u ", &nb_rows, &nb_cols);
 
   // Read the wrapping and unique properties
   bool wrapping, unique;
   fscanf(fp, "%u %u\n", (uint*)&wrapping, (uint*)&unique);
 
-  // Read the squares
+  // Read the squares of the tab 
   square* squares = (square*)malloc(nb_rows * nb_cols * sizeof(square));
   for (uint i = 0; i < nb_rows; i++) {
     for (uint j = 0; j < nb_cols; j++) {
       uint s;
       fscanf(fp, "%u ", &s);
-      squares[i * nb_cols + j] = (square)s;
+      if(s == 'e'){
+          squares[i * nb_cols + j] = S_EMPTY;
+      }
+      if(s == 'B'){
+          squares[i * nb_cols + j] = S_IMMUTABLE_ONE;
+      }
+      if(s == 'W'){
+          squares[i * nb_cols + j] = S_IMMUTABLE_ZERO;
+      }
+      
     }
     fscanf(fp, "\n");
   }
-
   fclose(fp);
-
   // Create the game
   game g = game_new_ext(nb_rows, nb_cols, squares, wrapping, unique);
   free(squares);
