@@ -37,11 +37,9 @@ game game_load(char* filename)
     y++;
     if (y == nb_rows) {
       fscanf(fp, "%c \n", &c);
-      printf("%c", c);
       y = 0;
     } else {
       fscanf(fp, "%c", &c);
-      printf("%c", c);
     }
     if (c == 'e') {
       tab[i] = S_EMPTY;
@@ -77,14 +75,25 @@ void game_save(cgame g, char* filename)
   fp = fopen("filename", "w");
 
   fprintf(fp, "%d %d %d %d \n", g->nb_rows, g->nb_cols, g->wrapping,
-          g->unique);  // printf de ces donnés 1er ligne fichier (forme int)
+          g->unique); /* printf of this data 1st line file (int form) */
+
+  uint y = 0;
   for (int i = 0; i < g->nb_rows; i++) {
-    for (int j = 0; j < g->nb_cols; j++) {  // boucle for parcourir etat case tout jeu
+    for (int j = 0; j < g->nb_cols; j++) { /* loop to browse the cell state of the whole array */
       square s = game_get_square(g, i, j);
       char c = _square2str(s);
-      fprintf(fp, "%c", c);
+      /* To skip a line in the queue  */
+      y++;
+      if (y == g->nb_rows) {
+        fprintf(fp, "%c \n", c);
+        y = 0;
+      } else {
+        fprintf(fp, "%c", c);
+      }
     }
-    fprintf(fp, " \n");
+    
   }
+  fprintf(fp, " \n");
+  
   fclose(fp);
 }
