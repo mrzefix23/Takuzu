@@ -41,24 +41,7 @@ game game_load(char* filename)
     } else {
       fscanf(fp, "%c", &c);
     }
-    if (c == 'e') {
-      tab[i] = S_EMPTY;
-
-    } else if (c == 'w') {
-      tab[i] = S_ZERO;
-
-    } else if (c == 'b') {
-      tab[i] = S_ONE;
-
-    } else if (c == 'W') {
-      tab[i] = S_IMMUTABLE_ZERO;
-
-    } else if (c == 'B') {
-      tab[i] = S_IMMUTABLE_ONE;
-
-    } else {
-      printf("Error in the Square %d !\n", i);
-    }
+    tab[i] = _str2square(c);
   }
   // to skip a line when we finish reading one line
   fscanf(fp, "\n");
@@ -91,9 +74,8 @@ void game_save(cgame g, char* filename)
         fprintf(fp, "%c", c);
       }
     }
-    
   }
   fprintf(fp, " \n");
-  
+
   fclose(fp);
 }
