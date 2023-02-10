@@ -43,7 +43,7 @@ int main(int argc, char* argv[])
       printf("shame\n");
       return EXIT_SUCCESS;
     } else if (c == 's') {
-      char* filename;
+      char filename[80];
       scanf("%s", filename);
       game_save(g, filename);
       return EXIT_SUCCESS;
