@@ -24,13 +24,12 @@ game game_load(char* filename)
 
   // Read the wrapping and unique properties
   bool wrapping, unique;
-  fscanf(fp, "%u %u\n", (uint*)&wrapping, (uint*)&unique);
+  fscanf(fp, "%u %u \n", (uint*)&wrapping, (uint*)&unique);
 
   // Read the squares of the tab
-  square* squares = (square*)malloc(nb_rows * nb_cols * sizeof(square));
+  square tab[nb_cols * nb_rows];
   char c;
   uint y = 0;
-  square s[nb_rows * nb_cols];
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     /* To skip a line in the queue  */
     y++;
@@ -41,19 +40,19 @@ game game_load(char* filename)
       fscanf(fp, "%c", &c);
     }
     if (c == 'e') {
-      s[i] = S_EMPTY;
+      tab[i] = S_EMPTY;
 
     } else if (c == 'w') {
-      s[i] = S_ZERO;
+      tab[i] = S_ZERO;
 
     } else if (c == 'b') {
-      s[i] = S_ONE;
+      tab[i] = S_ONE;
 
     } else if (c == 'W') {
-      s[i] = S_IMMUTABLE_ZERO;
+      tab[i] = S_IMMUTABLE_ZERO;
 
     } else if (c == 'B') {
-      s[i] = S_IMMUTABLE_ONE;
+      tab[i] = S_IMMUTABLE_ONE;
 
     } else {
       printf("Error in the Square %d !\n", i);
@@ -62,11 +61,9 @@ game game_load(char* filename)
   // to skip a line when we finish reading one line
   fscanf(fp, "\n");
 
+    // Create the game
+  game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   fclose(fp);
-  // Create the game
-  game g = game_new_ext(nb_rows, nb_cols, squares, wrapping, unique);
-  free(squares);
-
   return g;
 }
 

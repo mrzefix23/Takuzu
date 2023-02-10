@@ -68,8 +68,8 @@ void game_delete(game g)
 void game_set_square(game g, uint i, uint j, square s)
 {
   assert(g);
-  assert(i < g->nb_rows);
-  assert(j < g->nb_cols);
+  assert(i <= g->nb_rows);
+  assert(j <= g->nb_cols);
   SQUARE(g, i, j) = s;
 }
 

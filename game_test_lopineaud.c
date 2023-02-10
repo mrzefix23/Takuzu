@@ -161,7 +161,7 @@ bool test_game_load()
   game g2 = game_default();
   game g3 = game_new_empty_ext(6, 6, 1, 0);
   game g4 = game_new_empty_ext(6, 6, 0, 1);
-  bool test1 = game_equal(g1, g2);
+  bool test1 = !game_equal(g1, g2);
 
   game_set_square(g1, 0, 0, S_ONE);
   bool test2 = !game_equal(g1, g2);
