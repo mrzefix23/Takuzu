@@ -206,9 +206,9 @@ bool testv2_game_undo()
   game_play_move(g, 0, 0, S_ZERO);
   game_undo(g);
 
-  bool test1 = game_get_square(g, 0, 0) != S_ONE;
+  bool test1 = game_get_square(g, 0, 0) == S_ONE;
   game_undo(g);
-  bool test2 = game_get_square(g, 0, 0) != S_EMPTY;
+  bool test2 = game_get_square(g, 0, 0) == S_EMPTY;
 
   ok = test1 && test2;
   game_delete(g);

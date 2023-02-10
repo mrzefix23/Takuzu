@@ -181,20 +181,23 @@ bool test_game_load()
 bool test_game_save()
 {
   bool ok;
-  game g = game_new_empty_ext(6, 6, false, false);
+  game g1 = game_default();
+  game g2 = game_default_solution();
 
-  game_set_square(g, 0, 0, S_IMMUTABLE_ONE);
-  game_set_square(g, 0, 1, S_IMMUTABLE_ZERO);
-  game_set_square(g, 1, 0, S_ONE);
-  game_set_square(g, 1, 1, S_ZERO);
-  game_save(g, "test.txt");
+  game_save(g1, "test1.txt");
+  game g_test1 = game_load("test1.txt");
 
-  game g_loaded = game_load("test.txt");
+  game_save(g2, "test2.txt");
+  game g_test2 = game_load("test2.txt");
 
-  bool test1 = g->nb_cols == g_loaded->nb_cols && g->nb_rows == g_loaded->nb_rows;
+  bool test1 = game_equal(g1, g_test1);
+  bool test2 = game_equal(g2, g_test2);
+  bool test3 = !game_equal(g1, g_test2);
 
-  ok = test1;
 
+  ok = test1 && test2 && test3;
+  game_delete(g1);
+  game_delete(g2);
   return ok;
 }
 

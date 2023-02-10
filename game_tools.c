@@ -55,9 +55,9 @@ game game_load(char* filename)
 void game_save(cgame g, char* filename)
 {
   FILE* fp;
-  fp = fopen("filename", "w");
+  fp = fopen(filename, "w");
 
-  fprintf(fp, "%d %d %d %d \n", g->nb_rows, g->nb_cols, g->wrapping,
+  fprintf(fp, "%u %u %u %u \n", g->nb_rows, g->nb_cols, g->wrapping,
           g->unique); /* printf of this data 1st line file (int form) */
 
   uint y = 0;
@@ -76,6 +76,5 @@ void game_save(cgame g, char* filename)
     }
   }
   fprintf(fp, " \n");
-
   fclose(fp);
 }

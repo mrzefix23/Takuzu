@@ -42,6 +42,11 @@ int main(int argc, char* argv[])
     } else if (c == 'q') {
       printf("shame\n");
       return EXIT_SUCCESS;
+    } else if (c == 's') {
+      char* filename;
+      scanf("%s", filename);
+      game_save(g, filename);
+      return EXIT_SUCCESS;
     } else if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
