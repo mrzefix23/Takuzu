@@ -8,7 +8,7 @@
             // Resolved by CMake Tools:
             "program": "${command:cmake.launchTargetPath}",
             "args": [
-                "game_load"
+                "game_save"
             ], // Add arguments if necessary
             "stopAtEntry": true,
             "cwd": "${workspaceFolder}",

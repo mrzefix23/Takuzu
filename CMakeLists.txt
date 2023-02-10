@@ -60,3 +60,4 @@ add_test(test_nboillot_game_default_solution ./game_test_nboillot game_default_s
 
 # file copy
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/default.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/solution.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

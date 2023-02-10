@@ -180,20 +180,18 @@ bool test_game_load()
 
 bool test_game_save()
 {
-  uint nb_rows = 6;
-  uint nb_cols = 6;
-  bool unique = false;
-  bool wrapping = false;
-  game g0 = game_new_empty_ext(nb_rows,nb_cols,unique,wrapping);
   bool ok;
-  game g1 = game_default_solution();
-  game_save(g0, "game_g0");
-  game_save(g1,"game_g1");
+  game g = game_new_empty_ext(6, 6, false, false);
 
-  bool test1 = !game_equal(g0, g1); // il faudra tester les cases des fichiers game_g0 et game_g1
+  game_set_square(g, 0, 0, S_IMMUTABLE_ONE);
+  game_set_square(g, 0, 1, S_IMMUTABLE_ZERO);
+  game_set_square(g, 1, 0, S_ONE);
+  game_set_square(g, 1, 1, S_ZERO);
+  game_save(g, "game_g");
 
-  game_delete(g0);
-  game_delete(g1);
+  game g_loaded = game_load("game_g");
+
+  bool test1 = g->nb_cols == g_loaded->nb_cols && g->nb_rows == g_loaded->nb_rows;
 
   ok = test1;
 
