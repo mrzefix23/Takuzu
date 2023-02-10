@@ -161,7 +161,7 @@ bool test_game_load()
   game g2 = game_default();
   game g3 = game_new_empty_ext(6, 6, 1, 0);
   game g4 = game_new_empty_ext(6, 6, 0, 1);
-  bool test1 = !game_equal(g1, g2);
+  bool test1 = game_equal(g1, g2);
 
   game_set_square(g1, 0, 0, S_ONE);
   bool test2 = !game_equal(g1, g2);
@@ -187,9 +187,9 @@ bool test_game_save()
   game_set_square(g, 0, 1, S_IMMUTABLE_ZERO);
   game_set_square(g, 1, 0, S_ONE);
   game_set_square(g, 1, 1, S_ZERO);
-  game_save(g, "game_g");
+  game_save(g, "test.txt");
 
-  game g_loaded = game_load("game_g");
+  game g_loaded = game_load("test.txt");
 
   bool test1 = g->nb_cols == g_loaded->nb_cols && g->nb_rows == g_loaded->nb_rows;
 
