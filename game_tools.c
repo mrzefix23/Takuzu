@@ -34,7 +34,7 @@ game game_load(char* filename)
     /* To skip a line in the queue  */
     y++;
     if (y == nb_rows) {
-      fscanf(fp, "%c\n", &c);
+      fscanf(fp, "%c \n", &c);
       y = 0;
     } else {
       fscanf(fp, "%c", &c);
@@ -58,9 +58,7 @@ game game_load(char* filename)
       printf("Error in the Square %d !\n", i);
     }
   }
-  // to skip a line when we finish reading one line
-  fscanf(fp, "\n");
-
+ 
     // Create the game
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
   fclose(fp);
