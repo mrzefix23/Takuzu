@@ -194,7 +194,6 @@ bool test_game_save()
   bool test2 = game_equal(g2, g_test2);
   bool test3 = !game_equal(g1, g_test2);
 
-
   ok = test1 && test2 && test3;
   game_delete(g1);
   game_delete(g2);
