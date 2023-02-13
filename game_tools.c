@@ -69,6 +69,6 @@ void game_save(cgame g, char* filename)
     }
     fprintf(fp, "\n");
   }
-  
+
   fclose(fp);
 }

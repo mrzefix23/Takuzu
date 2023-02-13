@@ -46,7 +46,6 @@ int main(int argc, char* argv[])
       char filename[80];
       scanf("%s", filename);
       game_save(g, filename);
-      return EXIT_SUCCESS;
     } else if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
       scanf("%d %d", &x, &y);
