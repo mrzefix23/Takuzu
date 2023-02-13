@@ -68,11 +68,21 @@ void game_print(cgame g)
     printf("%d |", i);
     for (uint j = 0; j < game_nb_cols(g); j++) {
       square s = game_get_square(g, i, j);
-      char c = _square2str(s);
-      if (c == 'e') {
-        printf("");
+      if (s == S_EMPTY) {
+        printf(" ");
       }
-      printf("%c", c);
+      if (s == S_ZERO) {
+        printf("w");
+      }
+      if (s == S_ONE) {
+        printf("b");
+      }
+      if (s == S_IMMUTABLE_ZERO) {
+        printf("W");
+      }
+      if (s == S_IMMUTABLE_ONE) {
+        printf("B");
+      }
     }
     printf("|\n");
   }
