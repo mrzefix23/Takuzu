@@ -35,7 +35,7 @@ game game_load(char* filename)
   for (uint i = 0; i < nb_rows * nb_cols; i++) {
     /* To skip a line in the queue  */
     y++;
-    if (y == nb_rows) {
+    if (y == nb_cols) {
       fscanf(fp, "%c \n", &c);
       y = 0;
     } else {
@@ -65,16 +65,10 @@ void game_save(cgame g, char* filename)
     for (int j = 0; j < g->nb_cols; j++) { /* loop to browse the cell state of the whole array */
       square s = game_get_square(g, i, j);
       char c = _square2str(s);
-      /* To skip a line in the queue  */
-      y++;
-      if (y == g->nb_rows) {
-        fprintf(fp, "%c \n", c);
-        y = 0;
-      } else {
-        fprintf(fp, "%c", c);
-      }
+      fprintf(fp, "%c", c);
     }
+    fprintf(fp, "\n");
   }
-  fprintf(fp, " \n");
+  
   fclose(fp);
 }
