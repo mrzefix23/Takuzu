@@ -220,7 +220,7 @@ bool _unique_col(cgame g, uint j, bool forward)
 
 int _str2square(char c)
 {
-  if (c == 'e') return S_EMPTY;
+  if (c == ' ') return S_EMPTY;
   if (c == 'w') return S_ZERO;
   if (c == 'W') return S_IMMUTABLE_ZERO;
   if (c == 'b') return S_ONE;
@@ -230,7 +230,7 @@ int _str2square(char c)
 
 /* ************************************************************************** */
 
-char image[255] = {[S_EMPTY] = 'e', [S_ZERO] = 'w', [S_ONE] = 'b', [S_IMMUTABLE_ZERO] = 'W', [S_IMMUTABLE_ONE] = 'B'};
+char image[255] = {[S_EMPTY] = ' ', [S_ZERO] = 'w', [S_ONE] = 'b', [S_IMMUTABLE_ZERO] = 'W', [S_IMMUTABLE_ONE] = 'B'};
 
 char _square2str(square s) { return image[s]; }
 

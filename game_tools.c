@@ -60,7 +60,6 @@ void game_save(cgame g, char* filename)
   fprintf(fp, "%u %u %u %u \n", g->nb_rows, g->nb_cols, g->wrapping,
           g->unique); /* printf of this data 1st line file (int form) */
 
-  uint y = 0;
   for (int i = 0; i < g->nb_rows; i++) {
     for (int j = 0; j < g->nb_cols; j++) { /* loop to browse the cell state of the whole array */
       square s = game_get_square(g, i, j);
