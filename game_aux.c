@@ -69,6 +69,9 @@ void game_print(cgame g)
     for (uint j = 0; j < game_nb_cols(g); j++) {
       square s = game_get_square(g, i, j);
       char c = _square2str(s);
+      if (c == 'e') {
+        printf("");
+      }
       printf("%c", c);
     }
     printf("|\n");
