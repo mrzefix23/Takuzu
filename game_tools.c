@@ -77,10 +77,20 @@ void game_save(cgame g, char* filename)
 
 void game_print_solutions(game g)
 {
-  uint size = (g->nb_rows) * (g->nb_cols);
+  uint size = (g->nb_cols) * (g->nb_rows);
+  int c = 1;
   for (int i = 0; i < size; i++) {
-    printf("%u", g->squares[i]);
+    if (g->squares[i] == S_ZERO || g->squares[i] == S_IMMUTABLE_ZERO) {
+      printf("0");
+    }
+    else{
+      printf("1");
+    }
   }
+  if(c < g->nb_cols){
+    printf("|");
+  }
+  c++;
   
 }
 
