@@ -81,13 +81,30 @@ void game_print_solutions(game g)
   for (int i = 0; i < size; i++) {
     printf("%u", g->squares[i]);
   }
-  
 }
 
-void game_solutions(int pos, int len, game *games, unsigned long *count){
-  if(pos == len){
-    if(*(solutions))
+void game_genSolutions(int pos, game game, unsigned long* count)
+{
+  uint size = (g->nb_rows) * (g->nb_cols);
+  if (pos == size) {
+    if (game_is_over(game)) {
+      *(count)++;
+      game_print_solutions(game);
+    }
     return;
   }
-
+  int i = pos % game->nb_cols;
+  int j = pos / game->nb_cols;
+  if (game_get_square(game, i, j) != S_IMMUTABLE_ONE || game_get_square(game, i, j) != S_IMMUTABLE_ZERO) {
+    game_set_square(game, i, j, S_ZERO);
+    game_genSolutions(pos + 1, game, count);
+  } else {
+    game_genSolutions(pos + 1, game, count);
+  }
+  if (game_get_square(game, i, j) != S_IMMUTABLE_ONE || game_get_square(game, i, j) != S_IMMUTABLE_ZERO) {
+    game_set_square(game, i, j, S_ONE);
+    game_genSolutions(pos + 1, game, count);
+  } else {
+    game_genSolutions(pos + 1, game, count);
+  }
 }
