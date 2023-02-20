@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game_aux.h"
 #include "game_ext.h"
 #include "game_private.h"
 #include "game_struct.h"
@@ -70,4 +71,17 @@ void game_save(cgame g, char* filename)
   }
 
   fclose(fp);
+}
+
+/* Fonction qui affiche toutes les solutions d'un jeu dans terminal (juste un test pr le moment) */
+
+void print_solutions(game g)
+{
+  g = game_default();
+  uint size = (g->nb_rows) * (g->nb_cols);
+  if (game_is_over(g)) {
+    for (int i = 0; i < size; i++) {
+      printf("%u", g->squares[i]);
+    }
+  }
 }
