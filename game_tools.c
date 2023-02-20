@@ -107,4 +107,4 @@ void game_genSolutions(int pos, game game, unsigned long* count)
   } else {
     game_genSolutions(pos + 1, game, count);
   }
-}
+} 
