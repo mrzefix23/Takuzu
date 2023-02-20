@@ -75,29 +75,13 @@ void game_save(cgame g, char* filename)
 
 /* Fonction qui affiche toutes les solutions d'un jeu dans terminal (juste un test pr le moment) */
 
-void game_print_solutions(game g)
+void print_solutions(game g)
 {
-  uint size = (g->nb_cols) * (g->nb_rows);
-  int c = 1;
-  for (int i = 0; i < size; i++) {
-    if (g->squares[i] == S_ZERO || g->squares[i] == S_IMMUTABLE_ZERO) {
-      printf("0");
-    }
-    else{
-      printf("1");
+  g = game_default();
+  uint size = (g->nb_rows) * (g->nb_cols);
+  if (game_is_over(g)) {
+    for (int i = 0; i < size; i++) {
+      printf("%u", g->squares[i]);
     }
   }
-  if(c < g->nb_cols){
-    printf("|");
-  }
-  c++;
-  
-}
-
-void game_solutions(int pos, int len, game *games, unsigned long *count){
-  if(pos == len){
-    if(*(solutions))
-    return;
-  }
-
 }
