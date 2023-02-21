@@ -92,11 +92,16 @@ void game_print_solutions(game g)
   c++;
 }
 
-void game_genSolutions(int pos, game g, unsigned long* count)
+void game_genSolutions(int pos, int max; game g, uint *count)
 {
+
   uint size = (g->nb_rows) * (g->nb_cols);
   if (pos == size) {
-    if (game_is_over(g)) {
+    if (game_is_over(g) && max == -1) {
+      *(count)++;
+      game_print_solutions(g);
+    }
+    else if(game_is_over(g) && count<= max) {
       *(count)++;
       game_print_solutions(g);
     }
@@ -116,4 +121,16 @@ void game_genSolutions(int pos, game g, unsigned long* count)
   } else {
     game_genSolutions(pos + 1, g, count);
   }
+}
+
+bool game_solve(game g){
+  uint nb_solutions;
+  game_genSolutions(0, g, 1, &nb_solutions);
+  return g;
+}
+
+uint game_nb_solutions(cgame g){
+  uint nb_solutions = 0;
+  game_genSolutions(0, g, -1, &nb_solutions);
+  return nb_solutions;
 }
