@@ -8,6 +8,9 @@ set(CMAKE_C_FLAGS "-std=c99 -g -Wall --coverage" )
 add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
 
+add_executable(game_solve game_solve.c)
+target_link_libraries(game_solve game)
+
 
 add_executable(game_test_ymahdi001 game_test_ymahdi001.c)
 add_executable(game_test_lopineaud game_test_lopineaud.c )
