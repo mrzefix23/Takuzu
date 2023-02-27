@@ -23,7 +23,7 @@ int main(int argc, char* argv[])
     if (!game_solve(input)) {
       return EXIT_FAILURE;
     } else {
-      game solution = game_genSolutions(0, -1, g, &nb_solutions);
+      game solution = game_genSolutions(0, false, g, solution, &nb_solutions);
       game_save(solution, output);
     }
 

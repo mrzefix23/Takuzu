@@ -76,12 +76,17 @@ void game_save(cgame g, char* filename)
 
 bool game_solve(game g){
   uint nb_solutions;
-  game_genSolutions(0, 1, g, &nb_solutions);
-  return g;
+  game solution = game_new_empty();
+  game_genSolutions(0, true, g, solution, &nb_solutions);
+  if(game_is_empty(solution)){
+    return false
+  }
+  return true;
 }
 
 uint game_nb_solutions(cgame g){
   uint nb_solutions = 0;
-  game_genSolutions(0, -1,g, &nb_solutions);
+  game solution = game_new_empty();
+  game_genSolutions(0, false,g, solution, &nb_solutions);
   return nb_solutions;
 }

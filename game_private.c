@@ -265,16 +265,17 @@ void game_print_solutions(game g)
   c++;
 }
 
-void game_genSolutions(int pos, int max, game g, uint* count)
+void game_genSolutions(int pos, bool all, game g, game solution, uint* count)
 {
   uint size = (g->nb_rows) * (g->nb_cols);
   if (pos == size) {
-    if (game_is_over(g) && max == -1) {
+    if (game_is_over(g) && all) {
       (*count)++;
-      //game_print_solutions(g);
-    } else if (game_is_over(g) && *count <= max) {
+      solution = game_copy(g);
+
+    } else if (game_is_over(g) && !all) {
       (*count)++;
-      //game_print_solutions(g);
+      solution = game_copy(g);
     }
     return;
   }
