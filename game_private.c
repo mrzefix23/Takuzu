@@ -275,7 +275,7 @@ void game_genSolutions(int pos, bool all, game g, game solution, uint* count)
       (*count)++;
       solution = game_copy(g);
 
-    } else if (game_is_over(g)) {
+    } else if (game_is_over(g) && !all) {
       (*count)++;
       solution = game_copy(g);
     }
