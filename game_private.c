@@ -258,11 +258,11 @@ void game_print_solutions(game g)
     } else {
       printf("1");
     }
+    if (c % 4 == 0) {  // affiche une barre verticale toutes les 4 cases
+      printf("|");
+    }
+    c++;
   }
-  if (c < g->nb_cols) {
-    printf("|");
-  }
-  c++;
 }
 
 /* ************************************************************************** */
