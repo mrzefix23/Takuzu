@@ -17,16 +17,13 @@ int main(int argc, char* argv[])
   char* output;
   if (argc == 4) {
     output = argv[3];
-  } else {
-    output = "standard";
   }
   if (strcmp(argv[1], "-s") == 0) {
-    game solution = game_solve(input);
 
-    if (solution == NULL) {
+    if (!game_solve(input)) {
       return EXIT_FAILURE;
     } else {
-      
+      game solution = game_genSolutions(0, -1, g, &nb_solutions);
       game_save(solution, output);
     }
 
