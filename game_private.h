@@ -77,4 +77,8 @@ char _square2str(square s);
 /** convert a char into its square representation */
 int _str2square(char c);
 
+void game_print_solutions(game g);
+
+void game_genSolutions(int pos, int max, game g, uint* count);
+
 #endif  // __GAME_PRIVATE_H__

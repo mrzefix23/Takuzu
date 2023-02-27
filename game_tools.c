@@ -73,64 +73,15 @@ void game_save(cgame g, char* filename)
   fclose(fp);
 }
 
-/* Fonction qui affiche toutes les solutions d'un jeu dans terminal (juste un test pr le moment) */
-
-void game_print_solutions(game g)
-{
-  uint size = (g->nb_cols) * (g->nb_rows);
-  int c = 1;
-  for (int i = 0; i < size; i++) {
-    if (g->squares[i] == S_ZERO || g->squares[i] == S_IMMUTABLE_ZERO) {
-      printf("0");
-    } else {
-      printf("1");
-    }
-  }
-  if (c < g->nb_cols) {
-    printf("|");
-  }
-  c++;
-}
-
-void game_genSolutions(int pos, int max; game g, uint *count)
-{
-
-  uint size = (g->nb_rows) * (g->nb_cols);
-  if (pos == size) {
-    if (game_is_over(g) && max == -1) {
-      *(count)++;
-      game_print_solutions(g);
-    }
-    else if(game_is_over(g) && count<= max) {
-      *(count)++;
-      game_print_solutions(g);
-    }
-    return;
-  }
-  int i = pos % g->nb_cols;
-  int j = pos / g->nb_cols;
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
-    game_set_square(g, i, j, S_ZERO);
-    game_genSolutions(pos + 1, g, count);
-  } else {
-    game_genSolutions(pos + 1, g, count);
-  }
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
-    game_set_square(g, i, j, S_ONE);
-    game_genSolutions(pos + 1, g, count);
-  } else {
-    game_genSolutions(pos + 1, g, count);
-  }
-}
 
 bool game_solve(game g){
   uint nb_solutions;
-  game_genSolutions(0, g, 1, &nb_solutions);
+  game_genSolutions(0, 1, g, &nb_solutions);
   return g;
 }
 
 uint game_nb_solutions(cgame g){
   uint nb_solutions = 0;
-  game_genSolutions(0, g, -1, &nb_solutions);
+  game_genSolutions(0, -1,g, &nb_solutions);
   return nb_solutions;
 }
