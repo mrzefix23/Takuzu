@@ -10,9 +10,6 @@
 
 int main(int argc, char* argv[])
 {
-  if (argc < 3) {
-    return EXIT_FAILURE;
-  }
   game input = game_load(argv[2]);
   char* output;
   if (argc == 4) {
@@ -24,7 +21,7 @@ int main(int argc, char* argv[])
       return EXIT_FAILURE;
     } else {
       if (argc == 3) {
-        game_print_solutions(input);
+        game_print(input);
       } else if (argc == 4) {
         game_save(input, output);
       }

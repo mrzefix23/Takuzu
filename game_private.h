@@ -79,6 +79,6 @@ int _str2square(char c);
 
 void game_print_solutions(game g);
 
-void game_genSolutions(int pos, bool all, game g, game solution, uint* count);
+void game_genSolutions(int pos, game g, game solution, uint* count);
 
 #endif  // __GAME_PRIVATE_H__
