@@ -78,15 +78,18 @@ bool game_solve(game g){
   uint nb_solutions;
   game solution = game_new_empty();
   game_genSolutions(0, true, g, solution, &nb_solutions);
-  if(game_is_empty(solution)){
-    return false
+  if(solution == game_new_empty()){
+    return false;
   }
+  g = solution;
   return true;
 }
 
 uint game_nb_solutions(cgame g){
+  game g2 = game_copy(g);
   uint nb_solutions = 0;
   game solution = game_new_empty();
-  game_genSolutions(0, false,g, solution, &nb_solutions);
+  game_genSolutions(0, false, g2, solution, &nb_solutions);
+
   return nb_solutions;
 }

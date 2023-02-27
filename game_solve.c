@@ -23,15 +23,25 @@ int main(int argc, char* argv[])
     if (!game_solve(input)) {
       return EXIT_FAILURE;
     } else {
-      game solution = game_genSolutions(0, false, g, solution, &nb_solutions);
-      game_save(solution, output);
+      if(argc == 3){
+        game_print_solutions(input);
+      }
+      else if(argc == 4){
+        game_save(input, output);
+      }
+      
     }
 
   } else if (strcmp(argv[1], "-c") == 0) {
     uint nb_solutions = game_nb_solutions(input);
-    FILE* fp;
-    fp = fopen(output, "w");
-    fprintf(fp, "%u\n", nb_solutions);
-    fclose(fp);
+    
+    if (argc == 3) {
+      printf("%u", nb_solutions);
+    } else if (argc == 4) {
+      FILE* fp;
+      fp = fopen(output, "w");
+      fprintf(fp, "%u\n", nb_solutions);
+      fclose(fp);
+    }
   }
 }
