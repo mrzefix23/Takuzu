@@ -275,11 +275,11 @@ void game_genSolutions(int pos, game g, game solution, uint* count)
       (*count)++;
       if(*count == 1){
         solution = game_copy(g);
-      }      
+      }  
     }
     return;
-    }
   }
+  
   int i = pos % g->nb_cols;
   int j = pos / g->nb_cols;
   if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {

@@ -36,10 +36,7 @@ int main(int argc, char* argv[])
     if (argc == 3) {
       printf("%u\n", nb_solutions);
     } else if (argc == 4) {
-      FILE* fp;
-      fp = fopen(output, "w");
-      fprintf(fp, "%u\n", nb_solutions);
-      fclose(fp);
+      printf("nb_solutions = %u\n", nb_solutions);
     }
   }
 }

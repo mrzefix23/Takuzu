@@ -80,7 +80,7 @@ bool game_solve(game g)
   game solution = game_copy(g);
   game_genSolutions(0, g2, solution, &nb_solutions);
   if (game_is_over(solution)) {
-    g = solution;
+    g = game_copy(solution);
     return true;
   }
   return false;
