@@ -270,11 +270,11 @@ void game_print_solutions(game g)
 void game_genSolutions(int pos, game g, game solution, uint* count)
 {
   uint size = (g->nb_rows) * (g->nb_cols);
-  if (pos == size) {
+  if (pos == size-1) {
     if (game_is_over(g)) {
       (*count)++;
-      if(!game_is_over(solution)){
-        
+      if(count == 1){
+        solution = game_copy(g);
       }
     return;
   }

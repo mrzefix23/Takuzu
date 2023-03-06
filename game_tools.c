@@ -75,7 +75,7 @@ void game_save(cgame g, char* filename)
 
 bool game_solve(game g)
 {
-  uint nb_solutions;
+  uint nb_solutions = 0;
   game g2 = game_copy(g);
   game solution = game_copy(g);
   game_genSolutions(0, g2, solution, &nb_solutions);

@@ -10,6 +10,10 @@
 
 int main(int argc, char* argv[])
 {
+  if (argc < 3) {
+    return EXIT_FAILURE;
+  }
+
   game input = game_load(argv[2]);
   char* output;
   if (argc == 4) {
@@ -21,7 +25,7 @@ int main(int argc, char* argv[])
       return EXIT_FAILURE;
     } else {
       if (argc == 3) {
-        game_print(input);
+        game_print_solutions(input);
       } else if (argc == 4) {
         game_save(input, output);
       }
@@ -31,7 +35,7 @@ int main(int argc, char* argv[])
     uint nb_solutions = game_nb_solutions(input);
 
     if (argc == 3) {
-      printf("%u", nb_solutions);
+      printf("%u\n", nb_solutions);
     } else if (argc == 4) {
       FILE* fp;
       fp = fopen(output, "w");
