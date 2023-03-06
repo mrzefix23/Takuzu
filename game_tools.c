@@ -83,18 +83,14 @@ bool game_solve(game g)
     return false;
   }
   g = solution;
-  game_delete(solution);
-  game_delete(g2);
   return true;
 }
 
-uint game_nb_solutions(cgame g)
-{
-  uint nb_solutions = 0;
+uint game_nb_solutions(cgame g){
   game g2 = game_copy(g);
-  game solution = game_copy(g);
-  game_genSolutions(0, g2, solution, &nb_solutions);
-  game_delete(g2);
-  game_delete(solution);
+  uint nb_solutions = 0;
+  game solution = game_new_empty();
+  game_genSolutions(0,g2, solution, &nb_solutions);
+
   return nb_solutions;
 }

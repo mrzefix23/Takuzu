@@ -13,7 +13,6 @@ int main(int argc, char* argv[])
   if (argc < 3) {
     return EXIT_FAILURE;
   }
-
   game input = game_load(argv[2]);
   char* output;
   if (argc == 4) {

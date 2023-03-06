@@ -29,7 +29,7 @@ extern const int __PT2_UBX_TEACHER__;
  */
 struct move_s {
   uint i, j;
-  square old, new;
+  square old, new;  
 };
 
 typedef struct move_s move;
@@ -79,6 +79,6 @@ int _str2square(char c);
 
 void game_print_solutions(game g);
 
-void game_genSolutions(int pos, game g, game solution, uint* count);
+void game_genSolutions(int pos,game g, game solution, uint* count);
 
 #endif  // __GAME_PRIVATE_H__
