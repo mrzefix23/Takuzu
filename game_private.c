@@ -277,6 +277,7 @@ void game_genSolutions(int pos, game g, game solution, uint* count)
         solution = game_copy(g);
       }
     return;
+    }
   }
   int i = pos % g->nb_cols;
   int j = pos / g->nb_cols;
