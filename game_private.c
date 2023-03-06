@@ -267,15 +267,15 @@ void game_print_solutions(game g)
 
 /* ************************************************************************** */
 
-void game_genSolutions(int pos, bool all, game g, game solution, uint* count)
+void game_genSolutions(int pos, game g, game solution, uint* count)
 {
   uint size = (g->nb_rows) * (g->nb_cols);
   if (pos == size) {
-    if (game_is_over(g) && all) {
+    if (game_is_over(g)){
       (*count)++;
       solution = game_copy(g);
 
-    } else if (game_is_over(g) && !all) {
+    } else if (game_is_over(g)) {
       (*count)++;
       solution = game_copy(g);
     }
@@ -285,14 +285,14 @@ void game_genSolutions(int pos, bool all, game g, game solution, uint* count)
   int j = pos / g->nb_cols;
   if (game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
     game_set_square(g, i, j, S_ZERO);
-    game_genSolutions(pos + 1, all, g, solution, count);
+    game_genSolutions(pos + 1, g, solution, count);
   } else {
-    game_genSolutions(pos + 1, all, g, solution, count);
+    game_genSolutions(pos + 1, g, solution, count);
   }
   if (game_get_square(g, i, j) != S_IMMUTABLE_ONE || game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
     game_set_square(g, i, j, S_ONE);
-    game_genSolutions(pos + 1, all, g, solution, count);
+    game_genSolutions(pos + 1, g, solution, count);
   } else {
-    game_genSolutions(pos + 1, all, g, solution, count);
+    game_genSolutions(pos + 1, g, solution, count);
   }
 }
