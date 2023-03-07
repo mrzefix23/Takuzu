@@ -250,19 +250,14 @@ void __attribute__((constructor)) watermark()
 
 void game_print_solutions(game g)
 {
-  uint size = (g->nb_cols) * (g->nb_rows);
-  int c = 1;
-  for (int i = 0; i < size; i++) {
-    if (g->squares[i] == S_ZERO || g->squares[i] == S_IMMUTABLE_ZERO) {
-      printf("0");
-    } else {
-      printf("1");
+  printf("|");
+  for (int i = 0; i < g->nb_cols; i++) {
+    for (int j = 0; j < g->nb_rows; j++) {   
+      printf("%d", game_get_number(g,i,j));          
     }
-    if (c % 4 == 0) {  // affiche une barre verticale toutes les 4 cases
-      printf("|");
-    }
-    c++;
+    printf("|");
   }
+  printf("\n");
 }
 
 
@@ -277,15 +272,9 @@ void game_genSolutions_aux(int pos, game g, game solution, uint* count){
   if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
     game_set_square(g, i, j, S_ZERO);
     game_genSolutions(pos + 1, g, solution, count);
-  } else {
-    game_set_square(g, i, j, S_IMMUTABLE_ONE);
-    game_genSolutions_aux(pos + 1, g, solution, count);
-  }
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
     game_set_square(g, i, j, S_ONE);
     game_genSolutions(pos + 1, g, solution, count);
   } else {
-    game_set_square(g, i, j, S_IMMUTABLE_ZERO);
     game_genSolutions_aux(pos + 1, g, solution, count);
   }
 }
@@ -299,6 +288,7 @@ void game_genSolutions(int pos, game g, game solution, uint* count)
       (*count)++;
       if(*count == 1){
         solution = game_copy(g);
+        
       }  
     }
     return;

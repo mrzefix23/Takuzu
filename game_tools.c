@@ -77,10 +77,13 @@ bool game_solve(game g)
 {
   uint nb_solutions = 0;
   game g2 = game_copy(g);
+  game_print_solutions(g);
   game solution = game_copy(g);
   game_genSolutions(0, g2, solution, &nb_solutions);
+  game_print_solutions(solution);
   if (game_is_over(solution)) {
     g = game_copy(solution);
+    game_print_solutions(g);
     return true;
   }
   return false;
@@ -91,6 +94,5 @@ uint game_nb_solutions(cgame g){
   uint nb_solutions = 0;
   game solution = game_new_empty();
   game_genSolutions(0,g2, solution, &nb_solutions);
-
   return nb_solutions;
 }

@@ -16,7 +16,6 @@ int main(int argc, char* argv[])
   game input = game_load(argv[2]);
   char* output;
   if (argc == 4) {
-    
     output = argv[3];
   }
   if (strcmp(argv[1], "-s") == 0) {
