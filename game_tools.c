@@ -76,14 +76,10 @@ void game_save(cgame g, char* filename)
 bool game_solve(game g)
 {
   uint nb_solutions = 0;
+  int state = 1;
   game g2 = game_copy(g);
-  game_print_solutions(g);
-  game solution = game_copy(g);
-  game_genSolutions(0, g2, solution, &nb_solutions);
-  game_print_solutions(solution);
-  if (game_is_over(solution)) {
-    g = game_copy(solution);
-    game_print_solutions(g);
+  game_genSolutions(0, &state, g2, g, &nb_solutions);
+  if (nb_solutions>0 ) {
     return true;
   }
   return false;
@@ -92,7 +88,8 @@ bool game_solve(game g)
 uint game_nb_solutions(cgame g){
   game g2 = game_copy(g);
   uint nb_solutions = 0;
+  int state = 2;
   game solution = game_new_empty();
-  game_genSolutions(0,g2, solution, &nb_solutions);
+  game_genSolutions(0, &state, g2, solution, &nb_solutions);
   return nb_solutions;
 }
