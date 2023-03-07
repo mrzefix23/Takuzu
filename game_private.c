@@ -278,12 +278,14 @@ void game_genSolutions_aux(int pos, game g, game solution, uint* count){
     game_set_square(g, i, j, S_ZERO);
     game_genSolutions(pos + 1, g, solution, count);
   } else {
+    game_set_square(g, i, j, S_IMMUTABLE_ONE);
     game_genSolutions_aux(pos + 1, g, solution, count);
   }
   if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
     game_set_square(g, i, j, S_ONE);
     game_genSolutions(pos + 1, g, solution, count);
   } else {
+    game_set_square(g, i, j, S_IMMUTABLE_ZERO);
     game_genSolutions_aux(pos + 1, g, solution, count);
   }
 }
