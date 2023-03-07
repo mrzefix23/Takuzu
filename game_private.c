@@ -291,7 +291,12 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
       (*count)++;
       if(*state == 1){
         *state = -1;
-        solution = game_copy(g);
+        //solution = game_copy(g);
+        for (int i = 0; i < g->nb_rows; i++) {
+            for (int j = 0; j < g->nb_cols; j++) {
+            game_set_square(solution, i, j, game_get_square(g, i, j));
+          }
+        }
       }
     }
     return;
