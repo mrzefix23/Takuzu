@@ -264,27 +264,35 @@ void game_print_solutions(game g)
 
 void game_genSolutions_aux(int pos, int* state, game g, game solution, uint* count){
   uint size = (g->nb_rows) * (g->nb_cols);
+  int i = pos % g->nb_cols;
+  int j = pos / g->nb_cols;
   if(pos == size){
     return;
   }
-  int i = pos % g->nb_cols;
-  int j = pos / g->nb_cols;
-  if (game_get_square(g, i, j) != S_IMMUTABLE_ONE && game_get_square(g, i, j) != S_IMMUTABLE_ZERO) {
-    game_set_square(g, i, j, S_ZERO);
-    game_genSolutions(pos + 1, state, g, solution, count);
-    game_set_square(g, i, j, S_ONE);
-    game_genSolutions(pos + 1, state, g, solution, count);
-  } else {
-    game_genSolutions_aux(pos + 1, state, g, solution, count);
+  while(game_get_square(g, i, j) == S_IMMUTABLE_ONE || game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
+    pos++;
   }
+  
+    game_set_square(g, i, j, S_ZERO);
+    if(game_has_error(g,i,j) != 0){
+      game_genSolutions(pos + 1, state, g, solution, count);
+    }
+    game_set_square(g, i, j, S_ONE);
+    if(game_has_error(g,i,j) != 0){
+      game_genSolutions(pos + 1, state, g, solution, count);
+    }
+    game_set_square(g, i, j, S_EMPTY);
+  
 }
 /* ************************************************************************** */
 
 void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
 {
-  if(*state == -1){
+  if(*state == -1 ){
     return;
   }
+  int i;
+  int j;
   uint size = (g->nb_rows) * (g->nb_cols);
   if (pos == size) {
     if (game_is_over(g)) {
@@ -301,6 +309,21 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
     }
     return;
   }
-  game_genSolutions_aux(pos, state, g, solution, count);
+  i = pos % g->nb_cols;
+  j = pos / g->nb_cols;
+  while(game_is_immutable(g, i, j) && pos <size-1){
+    pos++;
+    i = pos % g->nb_cols;
+    j = pos / g->nb_cols;
+  }
   
+  game_set_square(g, i, j, S_ZERO);
+  if(game_has_error(g,i,j) == 0){
+    game_genSolutions(pos + 1, state, g, solution, count);
+  }
+  game_set_square(g, i, j, S_ONE);
+  if(game_has_error(g,i,j) == 0){
+    game_genSolutions(pos + 1, state, g, solution, count);
+  }
+  game_set_square(g, i, j, S_EMPTY);   
 }
