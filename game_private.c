@@ -262,28 +262,6 @@ void game_print_solutions(game g)
 
 
 
-void game_genSolutions_aux(int pos, int* state, game g, game solution, uint* count){
-  uint size = (g->nb_rows) * (g->nb_cols);
-  int i = pos % g->nb_cols;
-  int j = pos / g->nb_cols;
-  if(pos == size){
-    return;
-  }
-  while(game_get_square(g, i, j) == S_IMMUTABLE_ONE || game_get_square(g, i, j) == S_IMMUTABLE_ZERO){
-    pos++;
-  }
-  
-    game_set_square(g, i, j, S_ZERO);
-    if(game_has_error(g,i,j) != 0){
-      game_genSolutions(pos + 1, state, g, solution, count);
-    }
-    game_set_square(g, i, j, S_ONE);
-    if(game_has_error(g,i,j) != 0){
-      game_genSolutions(pos + 1, state, g, solution, count);
-    }
-    game_set_square(g, i, j, S_EMPTY);
-  
-}
 /* ************************************************************************** */
 
 void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
