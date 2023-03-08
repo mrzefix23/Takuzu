@@ -77,7 +77,7 @@ void game_save(cgame g, char* filename)
 
 void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
 {
-  if(*state == -1 ){
+  if (*state == -1) {
     return;
   }
   int i;
@@ -86,11 +86,11 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
   if (pos == size) {
     if (game_is_over(g)) {
       (*count)++;
-      if(*state == 1){
+      if (*state == 1) {
         *state = -1;
-        //solution = game_copy(g);
+        // solution = game_copy(g);
         for (int i = 0; i < g->nb_rows; i++) {
-            for (int j = 0; j < g->nb_cols; j++) {
+          for (int j = 0; j < g->nb_cols; j++) {
             game_set_square(solution, i, j, game_get_square(g, i, j));
           }
         }
@@ -100,21 +100,21 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
   }
   i = pos % g->nb_cols;
   j = pos / g->nb_cols;
-  while(game_is_immutable(g, i, j) && pos <size-1){
+  while (game_is_immutable(g, i, j) && pos < size - 1) {
     pos++;
     i = pos % g->nb_cols;
     j = pos / g->nb_cols;
   }
-  
+
   game_set_square(g, i, j, S_ZERO);
-  if(game_has_error(g,i,j) == 0){
+  if (game_has_error(g, i, j) == 0) {
     game_genSolutions(pos + 1, state, g, solution, count);
   }
   game_set_square(g, i, j, S_ONE);
-  if(game_has_error(g,i,j) == 0){
+  if (game_has_error(g, i, j) == 0) {
     game_genSolutions(pos + 1, state, g, solution, count);
   }
-  game_set_square(g, i, j, S_EMPTY);   
+  game_set_square(g, i, j, S_EMPTY);
 }
 
 /* ************************************************************************************************* */
@@ -125,7 +125,7 @@ bool game_solve(game g)
   int state = 1;
   game g2 = game_copy(g);
   game_genSolutions(0, &state, g2, g, &nb_solutions);
-  if (nb_solutions>0 ) {
+  if (nb_solutions > 0) {
     return true;
   }
   return false;
@@ -133,7 +133,8 @@ bool game_solve(game g)
 
 /* ***************************************************************************************** */
 
-uint game_nb_solutions(cgame g){
+uint game_nb_solutions(cgame g)
+{
   game g2 = game_copy(g);
   uint nb_solutions = 0;
   int state = 2;
