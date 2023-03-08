@@ -78,7 +78,7 @@ bool game_solve(game g)
   uint nb_solutions = 0;
   int state = 1;
   game g2 = game_copy(g);
-  game_genSolutions(0, &state, g2, g, &nb_solutions);
+  game_genSolutionsEmpty(0, &state, g2, g, &nb_solutions);
   if (nb_solutions>0 ) {
     return true;
   }
@@ -90,6 +90,6 @@ uint game_nb_solutions(cgame g){
   uint nb_solutions = 0;
   int state = 2;
   game solution = game_new_empty();
-  game_genSolutions(0, &state, g2, solution, &nb_solutions);
+  game_genSolutionsEmpty(0, &state, g2, solution, &nb_solutions);
   return nb_solutions;
 }

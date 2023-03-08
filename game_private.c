@@ -266,9 +266,9 @@ void game_print_solutions(game g)
 
 void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
 {
-  if(*state == -1 ){
-    return;
-  }
+//  if(*state == -1 ){
+  //  return;
+  //}
   int i;
   int j;
   uint size = (g->nb_rows) * (g->nb_cols);
@@ -277,12 +277,12 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
       (*count)++;
       if(*state == 1){
         *state = -1;
-        //solution = game_copy(g);
-        for (int i = 0; i < g->nb_rows; i++) {
+        solution = game_copy(g);
+        /*for (int i = 0; i < g->nb_rows; i++) {
             for (int j = 0; j < g->nb_cols; j++) {
             game_set_square(solution, i, j, game_get_square(g, i, j));
           }
-        }
+        }*/
       }
     }
     return;
@@ -304,4 +304,31 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
     game_genSolutions(pos + 1, state, g, solution, count);
   }
   game_set_square(g, i, j, S_EMPTY);   
+}
+
+
+//fonction qui traite les solutions pour une game empty (plus rapidement)
+void game_genSolutionsEmpty(int pos, int* state, game g, game solution, uint* count) {
+    uint size = (g->nb_rows) * (g->nb_cols);
+    if (pos == size) {
+        if (game_is_over(g)) {
+            (*count)++;
+            if (*state == 1) {
+                *state = -1;
+                solution = game_copy(g);
+            }
+        }
+        return;
+    }
+    int i = pos % g->nb_cols;
+    int j = pos / g->nb_cols;
+    game_set_square(g, i, j, S_ZERO);
+    if (game_has_error(g, i, j) == 0) {
+        game_genSolutionsEmpty(pos + 1, state, g, solution, count);
+    }
+    game_set_square(g, i, j, S_ONE);
+    if (game_has_error(g, i, j) == 0) {
+        game_genSolutionsEmpty(pos + 1, state, g, solution, count);
+    }
+    game_set_square(g, i, j, S_EMPTY);
 }
