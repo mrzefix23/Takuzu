@@ -29,7 +29,7 @@ extern const int __PT2_UBX_TEACHER__;
  */
 struct move_s {
   uint i, j;
-  square old, new;  
+  square old, new;
 };
 
 typedef struct move_s move;

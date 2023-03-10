@@ -252,13 +252,10 @@ void game_print_solutions(game g)
 {
   printf("|");
   for (int i = 0; i < g->nb_cols; i++) {
-    for (int j = 0; j < g->nb_rows; j++) {   
-      printf("%d", game_get_number(g,i,j));          
+    for (int j = 0; j < g->nb_rows; j++) {
+      printf("%d", game_get_number(g, i, j));
     }
     printf("|");
   }
   printf("\n");
 }
-
-
-
