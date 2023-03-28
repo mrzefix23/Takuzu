@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.0)
 project(src C)
 include(CTest)
 enable_testing()
@@ -9,9 +9,17 @@ set(CMAKE_C_FLAGS "-std=c99 -Wall")            # options de compilation généri
 set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
 set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
 
+## find SDL2
+include(SDL2.cmake)
+message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
+message(STATUS "SDL2 all libraries: ${SDL2_ALL_LIBS}")
+include_directories(${SDL2_ALL_INC})
+
 add_executable(game_text game_text.c)
 add_executable(game_solve game_solve.c)
+add_executable(game_sdl main.c game_sdl.c)
 
+target_link_libraries(game_sdl ${SDL2_ALL_LIBS} game)
 target_link_libraries(game_text game)
 target_link_libraries(game_solve game)
 
@@ -68,3 +76,8 @@ add_test(test_nboillot_game_default_solution ./game_test_nboillot game_default_s
 # file copy
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/default.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/solution.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+
+## copy useful data files in build dir
+foreach(file "sprites/one.png" "sprites/zero.png" "sprites/arial.ttf" "sprites/background.png" "sprites/immu_one.png" "sprites/immu_zero.png" "sprites/empty.png")
+  file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+endforeach(file)
