@@ -33,6 +33,7 @@ struct Env_t {
   SDL_Texture* immu_one;
   SDL_Texture* immu_zero;
   SDL_Texture* one;
+  SDL_Texture* zero;
   SDL_Texture* empty;
 };
 
@@ -40,7 +41,9 @@ struct Env_t {
 
 Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[]) {
   Env* env = malloc(sizeof(struct Env_t));
-  assert(env);
+  if(!env){
+    ERROR("Memory allocation error");
+  }
 /* create default game if no file is provided */
   if (argc < 2) {
     env->g = game_default();
@@ -84,19 +87,21 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[]) {
 }
 
 /* **************************************************************** */
-
+/*
 int getGridSize(int w, int h, SDL_Rect *grid){
   SDL_Rect square;
   square->x = game_grid->x;
   square->y = game_grid->y;
   square->w = game_grid->w / game_nb_cols(g);
   square->h = game_grid->h / game_nb_rows(g);
+  
 
 }
+*/
 
 /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
 void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
-  game g = game_default();
+  game g = env->g;
   SDL_Rect game_grid;
   SDL_Rect square;
 
@@ -107,14 +112,28 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
   /* render background texture */
   SDL_RenderCopy(ren, env->background, NULL, NULL); /* stretch it */
 
+  /* calculate game grid dimensions*/
+  game_grid.x = w/4;
+  game_grid.y = w/4;
+  game_grid.w = w/2;
+  game_grid.h = h/2;
+
+  /* calculate square dimensions*/
+  square.w = game_grid.w / game_nb_cols(g);
+  square.h = game_grid.h / game_nb_rows(g);
+
  for(uint i = 0; i < game_nb_rows(g);i++){
  for (uint j = 0; j < game_nb_cols(g); j++) {
+
+  square.x = game_grid.x + j * square.w;
+  square.y = game_grid.y + i * square.h;
+
     switch (game_get_square(g, i, j)) {
         case S_IMMUTABLE_ONE:
             SDL_RenderCopy(ren, env->immu_one, NULL, &square);
             break;
         case S_IMMUTABLE_ZERO:
-            SDL_RenderCopy(ren, env->immu_zero NULL, &square);
+            SDL_RenderCopy(ren, env->immu_zero, NULL, &square);
             break;
         case S_ONE:
             SDL_RenderCopy(ren, env->one, NULL, &square);
@@ -126,39 +145,102 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
             SDL_RenderCopy(ren, env->empty, NULL, &square);
             break;
     }
-    square.x += square.w;
   }
 }
-square.y += square.h;
+
+SDL_RenderPresent(ren);
 
 }
 
-/* PUT YOUR CODE HERE TO PROCESS EVENTS */
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
-  /* generic events */
-  if (e->type == SDL_QUIT) {
-    return true;
+  switch (e->type) {
+    case SDL_MOUSEBUTTONDOWN: {
+      int x,y;
+      SDL_GetMouseState(&x,&y);
+
+      uint square_size = w / game_nb_cols(env->g);
+      uint row = y / square_size;
+      uint col = x / square_size;
+
+      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g)) {
+        if (game_get_square(env->g,row,col) == S_EMPTY) {
+          game_play_move(env->g,row,col,S_ONE);
+        } else if (game_get_square(env->g,row,col) == S_ONE) {
+          game_play_move(env->g,row,col,S_ZERO);
+        } else if (game_get_square(env->g,row,col) == S_ZERO) {
+          game_play_move(env->g,row,col,S_EMPTY);
+        }
+      }
+      break;
+    }
+    case SDL_QUIT: {
+      return true;
+    }
+    case SDL_KEYDOWN: {
+      switch (e->key.keysym.sym) {
+        case SDLK_r:
+          game_restart(env->g);
+          break;
+        case SDLK_u:
+          game_undo(env->g);
+          break;
+        case SDLK_e:
+          game_redo(env->g);
+          break;
+        case SDLK_s:
+          game_solve(env->g);
+          break;
+        case SDLK_h: {
+  // Créer la nouvelle fenêtre
+  SDL_Window* new_win = SDL_CreateWindow("help", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, SDL_WINDOW_SHOWN);
+  SDL_Renderer* new_ren = SDL_CreateRenderer(new_win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+
+  // Charger une police TTF pour le texte
+  TTF_Font* font = TTF_OpenFont(FONT, 24);
+  if (!font) {
+    printf("Erreur lors du chargement de la police : %s\n", TTF_GetError());
+    break;
   }
-  if (e->type == SDL_KEYDOWN) {
-    switch (e->key.keysym.sym) {
-      case SDLK_r:
-        game_restart(env->g);
-        break;
-      case SDLK_u:
-        game_undo(env->g);
-        break;
-      case SDLK_e:
-        game_redo(env->g);
-        break;
-      case SDLK_s:
-        game_solve(env->g);
-        break;
-      case SDLK_ESCAPE:
-        return true;
-        break;
+
+  // Créer une texture avec le texte des raccourcis clavier
+  SDL_Surface* text_surface = TTF_RenderText_Solid(font, "Raccourcis clavier :\n r: restart the game", (SDL_Color){255, 255, 255});
+  if (!text_surface) {
+    printf("Erreur lors de la création de la surface de texte : %s\n", SDL_GetError());
+    TTF_CloseFont(font);
+    break;
+  }
+  SDL_Texture* text_texture = SDL_CreateTextureFromSurface(new_ren, text_surface);
+  if (!text_texture) {
+    printf("Erreur lors de la création de la texture de texte : %s\n", SDL_GetError());
+    SDL_FreeSurface(text_surface);
+    TTF_CloseFont(font);
+    break;
+  }
+
+  // Libérer la surface de texte et la police
+  SDL_FreeSurface(text_surface);
+  TTF_CloseFont(font);
+
+  // Obtenir les dimensions de la texture de texte
+  int text_w, text_h;
+  SDL_QueryTexture(text_texture, NULL, NULL, &text_w, &text_h);
+
+  // Afficher la texture de texte dans la nouvelle fenêtre
+  SDL_Rect text_rect = {20, 20, text_w, text_h};
+  SDL_RenderCopy(new_ren, text_texture, NULL, &text_rect);
+
+  // Afficher la nouvelle fenêtre
+  SDL_RenderPresent(new_ren);
+  break;
+}
+        case SDLK_ESCAPE:
+          return true;
+          break;
+      }
+      break;
     }
   }
 
@@ -173,6 +255,8 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env) {
   SDL_DestroyTexture(env->background);
   SDL_DestroyTexture(env->immu_one);
   SDL_DestroyTexture(env->immu_zero);
+  SDL_DestroyTexture(env->one);
+  SDL_DestroyTexture(env->zero);
  
   free(env);
 }
