@@ -151,12 +151,12 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
   }
 }
 
-SDL_Rect help_rect = {0, h-80, w, 50}; // define the rectangle for the help message
+SDL_Rect help_rect = {w/4, h-80, w/2, 50}; // define the rectangle for the help message
 TTF_Font* font = TTF_OpenFont(FONT2, 30); // load the font
 if (!font) ERROR("TTF_OpenFont: %s\n", TTF_GetError());
 
 
-   SDL_Surface* help_surface = TTF_RenderText_Blended(font, "Press h for help", (SDL_Color){245, 214,12, 255}); // create the surface with the help message
+   SDL_Surface* help_surface = TTF_RenderText_Blended(font, "Press h for help", (SDL_Color){0, 0,0, 255}); // create the surface with the help message
 
 if (!help_surface) ERROR("TTF_RenderText_Blended: %s\n", TTF_GetError());
 
