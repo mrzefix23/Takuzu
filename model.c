@@ -201,15 +201,25 @@ SDL_RenderPresent(ren);
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
+  game g = env->g;
+  SDL_Rect game_grid;
+  game_grid.x = w/4;
+  game_grid.y = w/4;
+  game_grid.w = w/2;
+  game_grid.h = h/2;
+
+  /* calculate square dimensions*/
+  int square_w = game_grid.w / game_nb_cols(g);
+  int square_h = game_grid.h / game_nb_rows(g);
 
   switch (e->type) {
     case SDL_MOUSEBUTTONDOWN: {
       int x,y;
       SDL_GetMouseState(&x,&y);
 
-      uint square_size = w / game_nb_cols(env->g);
-      uint row = y / square_size;
-      uint col = x / square_size;
+      uint row = (y-game_grid.y) / square_h;
+      uint col = (x -game_grid.x)  / square_w;
+      printf("row = %d col = %d\n",row,col);
 
       if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g)) {
         if (game_get_square(env->g,row,col) == S_EMPTY) {
