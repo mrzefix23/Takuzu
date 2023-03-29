@@ -1,265 +1,66 @@
+// SDL2 Demo by aurelien.esnard@u-bordeaux.fr
+
 #include <SDL2/SDL.h>
 #include <SDL_image.h>  // required to load transparent texture from PNG
 #include <SDL_ttf.h>    // required to use TTF fonts
-
-#include <math.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include "model.h"
-#include "game.h"
-#include "game_tools.h"
-#include "game_ext.h"
-#include "game_aux.h"
 
 /* **************************************************************** */
 
-#define FONT "arial.ttf"
-#define FONTSIZE 36
-#define BACKGROUND "background.png"
-#define EMPTY "empty.png"
-#define IMMU_ONE "immu_one.png"
-#define IMMU_ZERO "immu_zero.png"
-#define ONE "one.png"
-#define ZERO "zero.png"
-#define DEFAULT_SIZE 6
+int main(int argc, char* argv[]) {
+  /* initialize SDL2 and some extensions */
+  if (SDL_Init(SDL_INIT_VIDEO) != 0)
+    ERROR("Error: SDL_Init VIDEO (%s)", SDL_GetError());
+  if (IMG_Init(IMG_INIT_PNG & IMG_INIT_PNG) != IMG_INIT_PNG)
+    ERROR("Error: IMG_Init PNG (%s)", SDL_GetError());
+  if (TTF_Init() != 0) ERROR("Error: TTF_Init (%s)", SDL_GetError());
 
-/* **************************************************************** */
+  /* create window and renderer */
+  SDL_Window* win = SDL_CreateWindow(
+      APP_NAME, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH,
+      SCREEN_HEIGHT, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
+  if (!win) ERROR("Error: SDL_CreateWindow (%s)", SDL_GetError());
+  SDL_Renderer* ren = SDL_CreateRenderer(
+      win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+  if (!ren) ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
+  if (!ren) ERROR("Error: SDL_CreateRenderer (%s)", SDL_GetError());
 
-/* PUT YOUR VARIABLES HERE */
-struct Env_t {
-  game g;
-  SDL_Texture* background;
-  SDL_Texture* immu_one;
-  SDL_Texture* immu_zero;
-  SDL_Texture* one;
-  SDL_Texture* zero;
-  SDL_Texture* empty;
-};
+  /* initialize your environment */
+  Env* env = init(win, ren, argc, argv);
 
-/* **************************************************************** */
-
-Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[]) {
-  Env* env = malloc(sizeof(struct Env_t));
-  if(!env){
-    ERROR("Memory allocation error");
-  }
-/* create default game if no file is provided */
-  if (argc < 2) {
-    env->g = game_default();
-  } else {
-    /* load game from file */
-    env->g = game_load(argv[1]);
-  }
-  PRINT("make a move by clicking on a square.\n");
-  PRINT("Press ESC to quit. Enjoy Takuzu!\n");
-  /* get current window size */
-  int w, h;
-  SDL_GetWindowSize(win, &w, &h);
-
-  /* init background texture from PNG image */
-  env->background = IMG_LoadTexture(ren, BACKGROUND);
-  if (!env->background) ERROR("IMG_LoadTexture Error: %s\n", BACKGROUND);
-
-  /* init immu_zero texture from PNG image */
-  env->immu_zero = IMG_LoadTexture(ren, IMMU_ZERO);
-  if (!env->immu_zero) ERROR("IMG_LoadTexture Error: %s\n", IMMU_ZERO);
-
-  /* init immu_one texture from PNG image */
-  env->immu_one = IMG_LoadTexture(ren, IMMU_ONE);
-  if (!env->immu_one) ERROR("IMG_LoadTexture Error: %s\n", IMMU_ONE);
-
-  /* init empty texture from PNG image */
-   env->empty = IMG_LoadTexture(ren, EMPTY);
-   if (!env->empty) ERROR("IMG_LoadTexture Error: %s\n", EMPTY);
-
-   /* init one texture from PNG image */
-   env->one = IMG_LoadTexture(ren, ONE);
-   if (!env->one) ERROR("IMG_LoadTexture Error: %s\n", ONE);
-
-   /* init zero texture from PNG image */
-   env->zero = IMG_LoadTexture(ren, ZERO);
-   if (!env->zero) ERROR("IMG_LoadTexture Error: %s\n", ZERO);
-
-
-  return env;
-
-}
-
-/* **************************************************************** */
-/*
-int getGridSize(int w, int h, SDL_Rect *grid){
-  SDL_Rect square;
-  square->x = game_grid->x;
-  square->y = game_grid->y;
-  square->w = game_grid->w / game_nb_cols(g);
-  square->h = game_grid->h / game_nb_rows(g);
-  
-
-}
-*/
-
-/* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
-void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
-  game g = env->g;
-  SDL_Rect game_grid;
-  SDL_Rect square;
-
-/* get current window size */
-  int w, h;
-  SDL_GetWindowSize(win, &w, &h);
-
-  /* render background texture */
-  SDL_RenderCopy(ren, env->background, NULL, NULL); /* stretch it */
-
-  /* calculate game grid dimensions*/
-  game_grid.x = w/4;
-  game_grid.y = w/4;
-  game_grid.w = w/2;
-  game_grid.h = h/2;
-
-  /* calculate square dimensions*/
-  square.w = game_grid.w / game_nb_cols(g);
-  square.h = game_grid.h / game_nb_rows(g);
-
- for(uint i = 0; i < game_nb_rows(g);i++){
- for (uint j = 0; j < game_nb_cols(g); j++) {
-
-  square.x = game_grid.x + j * square.w;
-  square.y = game_grid.y + i * square.h;
-
-    switch (game_get_square(g, i, j)) {
-        case S_IMMUTABLE_ONE:
-            SDL_RenderCopy(ren, env->immu_one, NULL, &square);
-            break;
-        case S_IMMUTABLE_ZERO:
-            SDL_RenderCopy(ren, env->immu_zero, NULL, &square);
-            break;
-        case S_ONE:
-            SDL_RenderCopy(ren, env->one, NULL, &square);
-            break;
-        case S_ZERO:
-            SDL_RenderCopy(ren, env->zero, NULL, &square);
-            break;
-        default:
-            SDL_RenderCopy(ren, env->empty, NULL, &square);
-            break;
+  /* main render loop */
+  SDL_Event e;
+  bool quit = false;
+  while (!quit) {
+    /* manage events */
+    while (SDL_PollEvent(&e)) {
+      /* process your events */
+      quit = process(win, ren, env, &e);
+      if (quit) break;
     }
-  }
-}
 
-SDL_RenderPresent(ren);
+    /* background in gray */
+    //SDL_SetRenderDrawColor(ren, 0xA0, 0xA0, 0xA0, 0xFF);
+    SDL_RenderClear(ren);
 
-}
-
-bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
-  int w, h;
-  SDL_GetWindowSize(win, &w, &h);
-
-  switch (e->type) {
-    case SDL_MOUSEBUTTONDOWN: {
-      int x,y;
-      SDL_GetMouseState(&x,&y);
-
-      uint square_size = w / game_nb_cols(env->g);
-      uint row = y / square_size;
-      uint col = x / square_size;
-
-      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g)) {
-        if (game_get_square(env->g,row,col) == S_EMPTY) {
-          game_play_move(env->g,row,col,S_ONE);
-        } else if (game_get_square(env->g,row,col) == S_ONE) {
-          game_play_move(env->g,row,col,S_ZERO);
-        } else if (game_get_square(env->g,row,col) == S_ZERO) {
-          game_play_move(env->g,row,col,S_EMPTY);
-        }
-      }
-      break;
-    }
-    case SDL_QUIT: {
-      return true;
-    }
-    case SDL_KEYDOWN: {
-      switch (e->key.keysym.sym) {
-        case SDLK_r:
-          game_restart(env->g);
-          break;
-        case SDLK_u:
-          game_undo(env->g);
-          break;
-        case SDLK_e:
-          game_redo(env->g);
-          break;
-        case SDLK_s:
-          game_solve(env->g);
-          break;
-        case SDLK_h: {
-  // Créer la nouvelle fenêtre
-  SDL_Window* new_win = SDL_CreateWindow("help", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, SDL_WINDOW_SHOWN);
-  SDL_Renderer* new_ren = SDL_CreateRenderer(new_win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
-
-  // Charger une police TTF pour le texte
-  TTF_Font* font = TTF_OpenFont(FONT, 24);
-  if (!font) {
-    printf("Erreur lors du chargement de la police : %s\n", TTF_GetError());
-    break;
+    /* render all what you want */
+    render(win, ren, env);
+    SDL_RenderPresent(ren);
+    SDL_Delay(DELAY);
   }
 
-  // Créer une texture avec le texte des raccourcis clavier
-  SDL_Surface* text_surface = TTF_RenderText_Solid(font, "Raccourcis clavier :\n r: restart the game", (SDL_Color){255, 255, 255});
-  if (!text_surface) {
-    printf("Erreur lors de la création de la surface de texte : %s\n", SDL_GetError());
-    TTF_CloseFont(font);
-    break;
-  }
-  SDL_Texture* text_texture = SDL_CreateTextureFromSurface(new_ren, text_surface);
-  if (!text_texture) {
-    printf("Erreur lors de la création de la texture de texte : %s\n", SDL_GetError());
-    SDL_FreeSurface(text_surface);
-    TTF_CloseFont(font);
-    break;
-  }
+  /* clean your environment */
+  clean(win, ren, env);
 
-  // Libérer la surface de texte et la police
-  SDL_FreeSurface(text_surface);
-  TTF_CloseFont(font);
+  SDL_DestroyRenderer(ren);
+  SDL_DestroyWindow(win);
+  IMG_Quit();
+  TTF_Quit();
+  SDL_Quit();
 
-  // Obtenir les dimensions de la texture de texte
-  int text_w, text_h;
-  SDL_QueryTexture(text_texture, NULL, NULL, &text_w, &text_h);
-
-  // Afficher la texture de texte dans la nouvelle fenêtre
-  SDL_Rect text_rect = {20, 20, text_w, text_h};
-  SDL_RenderCopy(new_ren, text_texture, NULL, &text_rect);
-
-  // Afficher la nouvelle fenêtre
-  SDL_RenderPresent(new_ren);
-  break;
-}
-        case SDLK_ESCAPE:
-          return true;
-          break;
-      }
-      break;
-    }
-  }
-
-  return false; /* don't quit */
+  return EXIT_SUCCESS;
 }
 
-
-/* **************************************************************** */
-
-/* PUT YOUR CODE HERE TO CLEAN MEMORY */
-void clean(SDL_Window* win, SDL_Renderer* ren, Env* env) {
-  SDL_DestroyTexture(env->background);
-  SDL_DestroyTexture(env->immu_one);
-  SDL_DestroyTexture(env->immu_zero);
-  SDL_DestroyTexture(env->one);
-  SDL_DestroyTexture(env->zero);
- 
-  free(env);
-}
-
-/* **************************************************************** */
 

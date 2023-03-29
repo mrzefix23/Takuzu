@@ -17,7 +17,7 @@ include_directories(${SDL2_ALL_INC})
 
 add_executable(game_text game_text.c)
 add_executable(game_solve game_solve.c)
-add_executable(game_sdl main.c game_sdl.c)
+add_executable(game_sdl model.c game_sdl.c)
 
 target_link_libraries(game_sdl ${SDL2_ALL_LIBS} game)
 target_link_libraries(game_text game)
@@ -78,6 +78,6 @@ file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/default.txt DESTINATION ${CMAKE_CURRENT_BI
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/solution.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 ## copy useful data files in build dir
-foreach(file "sprites/one.png" "sprites/zero.png" "sprites/arial.ttf" "sprites/background.png" "sprites/immu_one.png" "sprites/immu_zero.png" "sprites/empty.png")
+foreach(file "sprites/Toriko.ttf" "sprites/one.png" "sprites/zero.png" "sprites/arial.ttf" "sprites/background.png" "sprites/immu_one.png" "sprites/immu_zero.png" "sprites/empty.png")
   file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 endforeach(file)
