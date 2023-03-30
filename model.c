@@ -15,9 +15,9 @@
 
 /* **************************************************************** */
 
-#define FONT "arial.ttf"
-#define FONT2 "Toriko.ttf"
-#define FONTSIZE 75
+#define FONT2 "edo.ttf"
+#define FONTSIZE 50
+#define FONTSIZE2 30
 #define BACKGROUND "background.jpg"
 #define EMPTY "empty2.png"
 #define IMMU_ONE "one.jpg"
@@ -59,7 +59,7 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
     /* load game from file */
     env->g = game_load(argv[1]);
   }
-  PRINT("make a move by clicking on a square.\n");
+  PRINT("Make a move by clicking on a square.\n");
   PRINT("Press ESC to quit. Enjoy the game!\n");
   /* get current window size */
   int w, h;
@@ -93,14 +93,15 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   env->gameover = IMG_LoadTexture(ren, GAMEOVER);
   if (!env->gameover) ERROR("IMG_LoadTexture Error: %s\n", GAMEOVER);
 
-  /* init text texture using Arial font */
+  /* init text texture using Toriko font */
   SDL_Color color = {41, 128, 185, 255};
   TTF_Font* font = TTF_OpenFont(FONT2, FONTSIZE);
+  TTF_Font* font2 = TTF_OpenFont(FONT2, FONTSIZE2);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT2);
   TTF_SetFontStyle(font, TTF_STYLE_BOLD);
   SDL_Surface* surf = TTF_RenderText_Blended(font, "TAKUZU", color);  // blended rendering for ultra nice text
   env->title = SDL_CreateTextureFromSurface(ren, surf);
-  surf = TTF_RenderText_Blended(font, "Press [h] for help", color);
+  surf = TTF_RenderText_Blended(font2, "Press h for help", color);
   env->text = SDL_CreateTextureFromSurface(ren, surf);
   SDL_FreeSurface(surf);
   TTF_CloseFont(font);
@@ -247,10 +248,16 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           game_save(env->g, "takuzu_save.txt");
           break;
         case SDLK_h:
-          SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Help",
-                                   "Keyboard shortcuts: \n 'r' Restarts the game \n 's' Solves the game \n 'u' Undoes "
-                                   "the last move \n 'e' Redoes the last move \n 'k' Saves the game in a text file",
-                                   win);
+          SDL_ShowSimpleMessageBox(
+              SDL_MESSAGEBOX_INFORMATION, "Help",
+              "Keyboard shortcuts: \n - 'r' Restarts the game \n - 's' Solves the game \n - 'u' Undoes the last move "
+              "\n - 'e' Redoes the last move \n - 'k' Saves the game in a text file \n \n Rules: \n -Fill the boxes "
+              "with 0 which corresponds to an orange in the game case or 1 which corresponds to a blue case.\n - Each "
+              "row or column must not have more than two 0s or two 1s in a row.\n - The number of 0s and 1s must be "
+              "equal on the same row and the same column.\n - Finally, no row or column can be identical.\n \n   Happy "
+              "thinking and have fun!",
+              win);
+
           break;
         case SDLK_ESCAPE:
           return true;
