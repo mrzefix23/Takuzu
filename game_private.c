@@ -237,9 +237,6 @@ char _square2str(square s) { return image[s]; }
 /* ************************************************************************** */
 /*                             WATERMARK                                      */
 
-
-
-
 /* ************************************************************************** */
 
 /* Fonction qui affiche toutes les solutions d'un jeu dans terminal (juste un test pr le moment) */
