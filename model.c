@@ -16,7 +16,7 @@
 
 #define FONT "arial.ttf"
 #define FONT2 "Toriko.ttf"
-#define FONTSIZE 36
+#define FONTSIZE 86
 #define BACKGROUND "background.png"
 #define EMPTY "empty.png"
 #define IMMU_ONE "immu_one.png"
@@ -36,6 +36,8 @@ struct Env_t {
   SDL_Texture* one;
   SDL_Texture* zero;
   SDL_Texture* empty;
+  SDL_Texture* title;
+  SDL_Texture* text;
 };
 
 /* **************************************************************** */
@@ -82,7 +84,17 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[]) {
    env->zero = IMG_LoadTexture(ren, ZERO);
    if (!env->zero) ERROR("IMG_LoadTexture Error: %s\n", ZERO);
 
-
+  /* init text texture using Arial font */
+  SDL_Color color = {0, 0, 255, 255}; // blue color in RGBA
+  TTF_Font* font = TTF_OpenFont(FONT2, FONTSIZE);
+  if (!font) ERROR("TTF_OpenFont: %s\n", FONT2);
+  TTF_SetFontStyle(font, TTF_STYLE_BOLD);                                   // TTF_STYLE_ITALIC | TTF_STYLE_NORMAL
+  SDL_Surface* surf = TTF_RenderText_Blended(font, "TAKUZU", color);  // blended rendering for ultra nice text
+  env->title = SDL_CreateTextureFromSurface(ren, surf);
+  surf = TTF_RenderText_Blended(font, "Press h for help", color);
+  env->text = SDL_CreateTextureFromSurface(ren, surf);
+  SDL_FreeSurface(surf);
+  TTF_CloseFont(font);
 
 
   return env;
@@ -107,6 +119,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
   game g = env->g;
   SDL_Rect game_grid;
   SDL_Rect square;
+  SDL_Rect rect;
 
 /* get current window size */
   int w, h;
@@ -114,6 +127,18 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
 
   /* render background texture */
   SDL_RenderCopy(ren, env->background, NULL, NULL); /* stretch it */
+
+  /* render title texture */
+  SDL_QueryTexture(env->title, NULL, NULL, &rect.w, &rect.h);
+  rect.x = w / 2 - rect.w / 2;
+  rect.y = h / 10 - rect.h / 2;
+  SDL_RenderCopy(ren, env->title, NULL, &rect);
+
+  /* render text texture */
+  SDL_QueryTexture(env->text, NULL, NULL, &rect.w, &rect.h);
+  rect.x = w / 2 - rect.w / 2;
+  rect.y = h*9 / 10 - rect.h / 2;
+  SDL_RenderCopy(ren, env->text, NULL, &rect);
 
   /* calculate game grid dimensions*/
   game_grid.x = w/4;
@@ -151,7 +176,11 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env){
   }
 }
 
+<<<<<<< HEAD
 SDL_Rect help_rect = {w/4, h-80, w/2, 50}; // define the rectangle for the help message
+=======
+/*SDL_Rect help_rect = {0, h-80, w, 50}; // define the rectangle for the help message
+>>>>>>> b92af94d8da0399accd2cda03701805782be9cee
 TTF_Font* font = TTF_OpenFont(FONT2, 30); // load the font
 if (!font) ERROR("TTF_OpenFont: %s\n", TTF_GetError());
 
@@ -170,7 +199,7 @@ SDL_DestroyTexture(help_texture); // destroy the texture
 TTF_CloseFont(font); // close the font
 
 SDL_RenderPresent(ren);
-
+*/
 }
 
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e) {
