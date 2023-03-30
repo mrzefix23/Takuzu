@@ -55,7 +55,9 @@ int main(int argc, char* argv[])
       game_save(g, g_save);
     } else if (c == 'w' || c == 'b' || c == 'e') {
       int x, y;
-      scanf("%d %d", &x, &y);
+      if(scanf("%d %d", &x, &y) != 2){
+        printf("Error: scanf failed to read x and y\n");
+      }
       if (x <= DEFAULT_SIZE && y <= DEFAULT_SIZE) {
         if (c == 'w' && game_check_move(g, x, y, S_ZERO)) {
           game_play_move(g, x, y, S_ZERO);

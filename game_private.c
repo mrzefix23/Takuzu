@@ -236,13 +236,9 @@ char _square2str(square s) { return image[s]; }
 
 /* ************************************************************************** */
 /*                             WATERMARK                                      */
-/* ************************************************************************** */
 
-void __attribute__((constructor)) watermark()
-{
-  fprintf(stderr, "Copyright: Takuzu Game by University of Bordeaux, 2022.\n");
-  system("date >> watermark");
-}
+
+
 
 /* ************************************************************************** */
 
