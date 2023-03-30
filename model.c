@@ -19,11 +19,12 @@
 #define FONT2 "Toriko.ttf"
 #define FONTSIZE 75
 #define BACKGROUND "background.jpg"
-#define EMPTY "empty.png"
-#define IMMU_ONE "one.png"
+#define EMPTY "empty2.png"
+#define IMMU_ONE "one.jpg"
 #define IMMU_ZERO "zero.jpeg"
-#define ONE "one.jpeg"
+#define ONE "one.jpg"
 #define ZERO "zero.jpeg"
+#define GAMEOVER "gameover.png"
 #define DEFAULT_SIZE 6
 
 /* **************************************************************** */
@@ -36,6 +37,7 @@ struct Env_t {
   SDL_Texture* one;
   SDL_Texture* zero;
   SDL_Texture* empty;
+  SDL_Texture* gameover;
   SDL_Texture* title;
   SDL_Texture* text;
 };
@@ -86,6 +88,10 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
   /* init zero texture from PNG image */
   env->zero = IMG_LoadTexture(ren, ZERO);
   if (!env->zero) ERROR("IMG_LoadTexture Error: %s\n", ZERO);
+
+  /* init gameover texture from PNG image */
+  env->gameover = IMG_LoadTexture(ren, GAMEOVER);
+  if (!env->gameover) ERROR("IMG_LoadTexture Error: %s\n", GAMEOVER);
 
   /* init text texture using Arial font */
   SDL_Color color = {41, 128, 185, 255};
@@ -166,6 +172,16 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
       }
     }
   }
+  if(game_is_over(g)){
+    /* render the image */
+    SDL_Rect image_rect;
+    SDL_QueryTexture(env->gameover, NULL, NULL, &image_rect.w, &image_rect.h);
+    image_rect.x = w / 3;
+    image_rect.y = h / 2 - h/7 ;
+     SDL_RenderCopy(ren, env->gameover, NULL, &image_rect);
+  }
+  /* present the renderer */
+  SDL_RenderPresent(ren);
 }
 
 bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
@@ -192,7 +208,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
       uint col = (x - game_grid.x) / square_w;
 
       /* play a move according to the square that is found at position row and col */
-      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g)) {
+      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g) && x>= game_grid.x && y >=game_grid.y ) {
         if (game_get_square(env->g, row, col) == S_EMPTY) {
           game_play_move(env->g, row, col, S_ONE);
         } else if (game_get_square(env->g, row, col) == S_ONE) {
@@ -220,7 +236,13 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           break;
         case SDLK_s:
           game_solve(env->g);
+          if(!game_solve(env->g)){
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Takuzu", "The game has no solutions!",win);
+          
           break;
+          }
+          break;
+         
         case SDLK_k:
           game_save(env->g, "takuzu_save.txt");
           break;
