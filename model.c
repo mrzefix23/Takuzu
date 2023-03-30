@@ -172,13 +172,13 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
       }
     }
   }
-  if(game_is_over(g)){
+  if (game_is_over(g)) {
     /* render the image */
     SDL_Rect victory;
     SDL_QueryTexture(env->gameover, NULL, NULL, &victory.w, &victory.h);
     victory.x = game_grid.x + game_grid.w / 2 - victory.w / 2;
     victory.y = game_grid.y + game_grid.h / 2 - victory.h / 2;
-     SDL_RenderCopy(ren, env->gameover, NULL, &victory);
+    SDL_RenderCopy(ren, env->gameover, NULL, &victory);
   }
   /* present the renderer */
   SDL_RenderPresent(ren);
@@ -208,7 +208,7 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
       uint col = (x - game_grid.x) / square_w;
 
       /* play a move according to the square that is found at position row and col */
-      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g) && x>= game_grid.x && y >=game_grid.y ) {
+      if (row < game_nb_rows(env->g) && col < game_nb_cols(env->g) && x >= game_grid.x && y >= game_grid.y) {
         if (game_get_square(env->g, row, col) == S_EMPTY) {
           game_play_move(env->g, row, col, S_ONE);
         } else if (game_get_square(env->g, row, col) == S_ONE) {
@@ -236,13 +236,13 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           break;
         case SDLK_s:
           game_solve(env->g);
-          if(!game_solve(env->g)){
-            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Takuzu", "The game has no solutions!",win);
-          
-          break;
+          if (!game_solve(env->g)) {
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Takuzu", "The game has no solutions!", win);
+
+            break;
           }
           break;
-         
+
         case SDLK_k:
           game_save(env->g, "takuzu_save.txt");
           break;
