@@ -174,11 +174,11 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
   }
   if(game_is_over(g)){
     /* render the image */
-    SDL_Rect image_rect;
-    SDL_QueryTexture(env->gameover, NULL, NULL, &image_rect.w, &image_rect.h);
-    image_rect.x = w / 3;
-    image_rect.y = h / 2 - h/7 ;
-     SDL_RenderCopy(ren, env->gameover, NULL, &image_rect);
+    SDL_Rect victory;
+    SDL_QueryTexture(env->gameover, NULL, NULL, &victory.w, &victory.h);
+    victory.x = game_grid.x + game_grid.w / 2 - victory.w / 2;
+    victory.y = game_grid.y + game_grid.h / 2 - victory.h / 2;
+     SDL_RenderCopy(ren, env->gameover, NULL, &victory);
   }
   /* present the renderer */
   SDL_RenderPresent(ren);
@@ -274,6 +274,9 @@ void clean(SDL_Window* win, SDL_Renderer* ren, Env* env)
   SDL_DestroyTexture(env->immu_zero);
   SDL_DestroyTexture(env->one);
   SDL_DestroyTexture(env->zero);
+  SDL_DestroyTexture(env->gameover);
+  SDL_DestroyTexture(env->title);
+  SDL_DestroyTexture(env->text);
 
   free(env);
 }
