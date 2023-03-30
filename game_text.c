@@ -27,7 +27,10 @@ int main(int argc, char* argv[])
       }
     }
     char c;
-    scanf("%c", &c);
+    if (scanf("%c", &c) != 1) {
+      printf("Error: scanf failed to read character\n");
+      return EXIT_FAILURE;
+    }
     if (c == 'h') {
       printf(
           "Comandes:\n-r: restart\n-q: leave\n\nHow to play:\n-w for white\n-b for black\n-e for empty\nand you need "
@@ -44,7 +47,10 @@ int main(int argc, char* argv[])
       return EXIT_SUCCESS;
     } else if (c == 's') {
       char filename[80];
-      scanf("%s", filename);
+      if (scanf("%s", filename) != 1) {
+        printf("Error: scanf failed to read filename\n");
+        return EXIT_FAILURE;
+      }
       char* g_save = filename;
       game_save(g, g_save);
     } else if (c == 'w' || c == 'b' || c == 'e') {

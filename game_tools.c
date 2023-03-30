@@ -21,12 +21,20 @@ game game_load(char* filename)
 
   // Read the number of rows and cols
   uint nb_rows, nb_cols;
-  fscanf(fp, "%u %u ", &nb_rows, &nb_cols);
+  if (fscanf(fp, "%u %u ", &nb_rows, &nb_cols) != 2) {
+    printf("Error: unable to read number of rows and columns\n");
+    fclose(fp);
+    return NULL;
+  }
   printf("%u %u", nb_rows, nb_cols);
 
   // Read the wrapping and unique properties
   uint wrapping, unique;
-  fscanf(fp, "%u %u \n", &wrapping, &unique);
+  if (fscanf(fp, "%u %u \n", &wrapping, &unique) != 2) {
+    printf("Error: unable to read wrapping and unique properties\n");
+    fclose(fp);
+    return NULL;
+  }
   printf("%u %u", wrapping, unique);
 
   // Read the squares of the tab
@@ -37,15 +45,27 @@ game game_load(char* filename)
     /* To skip a line in the queue  */
     y++;
     if (y == nb_cols) {
-      fscanf(fp, "%c \n", &c);
+      if (fscanf(fp, "%c \n", &c) != 1) {
+        printf("Error: unable to read square at row %u, column %u\n", i / nb_cols, i % nb_cols);
+        fclose(fp);
+        return NULL;
+      }
       y = 0;
     } else {
-      fscanf(fp, "%c", &c);
+      if (fscanf(fp, "%c", &c) != 1) {
+        printf("Error: unable to read square at row %u, column %u\n", i / nb_cols, i % nb_cols);
+        fclose(fp);
+        return NULL;
+      }
     }
     tab[i] = _str2square(c);
   }
   // to skip a line when we finish reading one line
-  fscanf(fp, "\n");
+  if (fscanf(fp, "\n") != 0) {
+    printf("Error: unable to read end-of-line character\n");
+    fclose(fp);
+    return NULL;
+  }
 
   // Create the game
   game g = game_new_ext(nb_rows, nb_cols, tab, wrapping, unique);
