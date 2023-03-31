@@ -173,7 +173,7 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
       /* if there is an error when the user plays a move, we display the wrong squares by coloring them */
       if (game_has_error(g, i, j) != 0) {
         SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
-        SDL_SetRenderDrawColor(ren, 255, 255, 255, 200);
+        SDL_SetRenderDrawColor(ren, 255, 255, 255, 220);
         /* Draw the rectangle filled with the background color */
         SDL_RenderFillRect(ren, &square);
       }

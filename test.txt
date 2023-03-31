@@ -1,7 +1,1 @@
-6 6 0 0
-wwBbwb
-wbbwbw
-bWwbWb
-bWWwwW
-wbbwbb
-bwwbbW
+8 8 0 0

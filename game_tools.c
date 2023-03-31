@@ -141,6 +141,7 @@ void game_genSolutions(int pos, int* state, game g, game solution, uint* count)
 
 bool game_solve(game g)
 {
+  game_restart(g);
   uint nb_solutions = 0;
   int state = 1;
   game g2 = game_copy(g);
