@@ -15,15 +15,15 @@
 
 /* **************************************************************** */
 
-#define FONT2 "edo.ttf"
+#define FONT "edo.ttf"
 #define FONTSIZE 50
 #define FONTSIZE2 30
 #define BACKGROUND "background.jpg"
 #define EMPTY "empty2.png"
-#define IMMU_ONE "one.jpg"
-#define IMMU_ZERO "zero.jpeg"
+#define IMMU_ONE "immu_one.png"
+#define IMMU_ZERO "immu_zero.png"
 #define ONE "one.jpg"
-#define ZERO "zero.jpeg"
+#define ZERO "zero.png"
 #define GAMEOVER "gameover.png"
 #define DEFAULT_SIZE 6
 
@@ -95,9 +95,9 @@ Env* init(SDL_Window* win, SDL_Renderer* ren, int argc, char* argv[])
 
   /* init text texture using Toriko font */
   SDL_Color color = {41, 128, 185, 255};
-  TTF_Font* font = TTF_OpenFont(FONT2, FONTSIZE);
-  TTF_Font* font2 = TTF_OpenFont(FONT2, FONTSIZE2);
-  if (!font) ERROR("TTF_OpenFont: %s\n", FONT2);
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  TTF_Font* font2 = TTF_OpenFont(FONT, FONTSIZE2);
+  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
   TTF_SetFontStyle(font, TTF_STYLE_BOLD);
   SDL_Surface* surf = TTF_RenderText_Blended(font, "TAKUZU", color);  // blended rendering for ultra nice text
   env->title = SDL_CreateTextureFromSurface(ren, surf);
@@ -152,7 +152,6 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
     for (uint j = 0; j < game_nb_cols(g); j++) {
       square.x = game_grid.x + j * square.w;
       square.y = game_grid.y + i * square.h;
-
       /* render the square in order to display them according to the box that is found at position i and j */
       switch (game_get_square(g, i, j)) {
         case S_IMMUTABLE_ONE:
@@ -170,6 +169,13 @@ void render(SDL_Window* win, SDL_Renderer* ren, Env* env)
         default:
           SDL_RenderCopy(ren, env->empty, NULL, &square);
           break;
+      }
+      /* if there is an error when the user plays a move, we display the wrong squares by coloring them */
+      if (game_has_error(g, i, j) != 0) {
+        SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(ren, 255, 255, 255, 200);
+        /* Draw the rectangle filled with the background color */
+        SDL_RenderFillRect(ren, &square);
       }
     }
   }
@@ -251,10 +257,11 @@ bool process(SDL_Window* win, SDL_Renderer* ren, Env* env, SDL_Event* e)
           SDL_ShowSimpleMessageBox(
               SDL_MESSAGEBOX_INFORMATION, "Help",
               "Keyboard shortcuts: \n - 'r' Restarts the game \n - 's' Solves the game \n - 'u' Undoes the last move "
-              "\n - 'e' Redoes the last move \n - 'k' Saves the game in a text file \n \n Rules: \n -Fill the boxes "
+              "\n - 'e' Redoes the last move \n - 'k' Saves the game in a text file \n \n Rules: \n - Fill the boxes "
               "with 0 which corresponds to an orange in the game case or 1 which corresponds to a blue case.\n - Each "
               "row or column must not have more than two 0s or two 1s in a row.\n - The number of 0s and 1s must be "
-              "equal on the same row and the same column.\n - Finally, no row or column can be identical.\n \n   Happy "
+              "equal on the same row and the same column.\n - Finally, no row or column can be identical.\n \n         "
+              "                                Happy "
               "thinking and have fun!",
               win);
 

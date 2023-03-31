@@ -78,6 +78,6 @@ file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/default.txt DESTINATION ${CMAKE_CURRENT_BI
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/solution.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 ## copy useful data files in build dir
-foreach(file "sprites/zero.jpeg" "sprites/edo.ttf"  "sprites/one.jpg" "sprites/background.jpg" "sprites/empty2.png" "sprites/gameover.png")
+foreach(file "sprites/immu_one.png" "sprites/immu_zero.png" "sprites/zero.png" "sprites/edo.ttf"  "sprites/one.jpg" "sprites/background.jpg" "sprites/empty2.png" "sprites/gameover.png")
   file(COPY ${file} DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 endforeach(file)

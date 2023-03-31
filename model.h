@@ -36,7 +36,7 @@ typedef struct Env_t Env;
 /* **************************************************************** */
 
 #define APP_NAME "Takuzu Game"
-#define SCREEN_WIDTH 600
+#define SCREEN_WIDTH 650
 #define SCREEN_HEIGHT 600
 #define DELAY 100
 
