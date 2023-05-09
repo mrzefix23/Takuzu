@@ -1,4 +1,6 @@
-Module.onRuntimeInitialized = () => { start(); }
+Module.onRuntimeInitialized = () => {
+    window.addEventListener('load', start);
+}
 
 var g;
 var canvas = document.getElementById('mycanvas');
@@ -23,6 +25,14 @@ win.src = "gameover.png"
 
 
 canvas.addEventListener('click',playMove);
+
+// Récupération du bouton "Restart"
+var restartButton = document.getElementById("restart");
+restartButton.addEventListener("click", function () {
+    Module._restart();
+});
+
+
 
 
 function drawCanvas() {
@@ -106,7 +116,6 @@ function playMove(event) {
     }
     drawCanvas();
 }
-
 
 
 
