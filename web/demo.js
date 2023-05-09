@@ -3,13 +3,10 @@ Module.onRuntimeInitialized = () => { start(); }
 var g;
 var canvas = document.getElementById('mycanvas');
 
-var random = document.getElementById('random');
-var randomsize = document.getElementById('randomsize');
 var undo = document.getElementById('undo');
 var redo = document.getElementById('redo');
 var solve = document.getElementById('solve');
 var restart = document.getElementById('restart');
-var empty = document.getElementById('empty');
 // load  image
 var grille = new Image();
 grille.src = "empty2.png";
@@ -20,10 +17,9 @@ immutable_one.src = "immu_one.png";
 var zero = new Image();
 zero.src = "zero.png"
 var one = new Image();
-one.src = "one.png"
+one.src = "one.jpg"
 var win = new Image();
 win.src = "gameover.png"
-
 
 
 canvas.addEventListener('click',playMove);
@@ -83,23 +79,36 @@ function drawCanvas() {
     ctx.restore();
 }
 
+
+
 function playMove(event) {
-    var rect = canvas.getBoundingClientRect();
-    var x = event.clientX - rect.left;
-    var y = event.clientY - rect.top;
+    event.preventDefault();// prevent default context menu to appear...
+    // get relative cursor position in canvas
+    console.log("left click at position:", event.offsetX, event.offsetY);
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-    var row = Math.floor((y / canvas.height) * nb_rows);
-    var col = Math.floor((x / canvas.width) * nb_cols);
-    if (row < nb_rows && col < nb_cols) {
-        if (Module._get_number(g, row, col) == 1) {
-            Module._play_move(g, row, col, 0);
-        } else if (Module._get_number(g, row, col) == 0) {
-            Module._play_move(g, row, col, 1);
+    var width = canvas.width;
+    var height = canvas.height;
+
+    for (x = 0, x_next = width / nb_rows, j = 0; x < width; x += width / nb_rows, x_next += width / nb_rows, j++) {
+        for (y = 0, y_next = height / nb_cols, i = 0; y < height; y += height / nb_cols, y_next += height / nb_cols, i++) {
+            /Modifies the square after a click/
+            if ((x <= event.offsetX && event.offsetX <= x_next) && (y <= event.offsetY && event.offsetY <= y_next)) {
+                if (Module._get_number(g, i, j) == 1 && !(Module._is_immutable(g, i, j))) {
+                    Module._play_move(g, i, j, 0);
+                } else if (Module._get_number(g, i, j) == 0 && !(Module._is_immutable(g, i, j))) {
+                    Module._play_move(g, i, j, 2);
+                } else {
+                    Module._play_move(g, i, j, 1);
+                }
+            }
         }
-        drawCanvas();
     }
+    drawCanvas();
 }
+
+
+
 
 function start() {
     console.log("call start routine");
