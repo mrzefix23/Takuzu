@@ -1,41 +1,64 @@
 Module.onRuntimeInitialized = () => { start(); }
 
-function printGame(g) {
-    var text = "";
+var canvas = document.getElementById('mycanvas');
+
+
+function drawCanvas() {
+    var ctx = canvas.getContext('2d');
+    var width = canvas.width;
+    var height = canvas.height;
     var nb_rows = Module._nb_rows(g);
     var nb_cols = Module._nb_cols(g);
-    for (var row = 0; row < nb_rows; row++) {
-        for (var col = 0; col < nb_cols; col++) {
-            var number = Module._get_number(g, row, col);
-            var immutable = Module._is_immutable(g, row, col);
-            var empty = Module._is_empty(g, row, col);
-            // var error = Module._has_error(g, row, col);
-            if (empty)
-                text += " ";
-            else if (immutable && number == 0)
-                text += "W";
-            else if (immutable && number == 1)
-                text += "B";
-            else if (number == 0)
-                text += "w";
-            else if (nummber == 1)
-                text += "b";
-            else text += "?";
-        }
-        text += "\n";
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.drawImage(grille, 0, 0, width, height);
+    ctx.strokeStyle = "white";
+    var win_x = 1, win_y = 1, win_w = 1, win_h = 1;
+    if (nb_rows == 10) {
+        win_x = 3, win_y = 3, win_w = 4, win_h = 3;
     }
-
-    // put this text in <div> element with ID 'result'
-    var elm = document.getElementById('result');
-    elm.innerHTML = text;
+    if (nb_rows == 8) {
+        win_x = 2, win_y = 2, win_w = 4, win_h = 3;
+    }
+    if (nb_rows == 6) {
+        win_x = 1, win_y = 1.5, win_w = 4, win_h = 3;
+    }
+    if (nb_rows == 4) {
+        win_x = 1, win_y = 1.5, win_w = 2, win_h = 1;
+    }
+    if (nb_rows == 2) {
+        win_x = 0, win_y = 0.5, win_w = 2, win_h = 1;
+    }
+    for (i = 0, x = 0; i < width && x < nb_rows; i += width / nb_rows, x++) {
+        for (j = 0, y = 0; j < height && y < nb_cols; j += height / nb_cols, y++) {
+            //Drawing the grill of the game
+            ctx.strokeRect(i, j, width / nb_rows, height / nb_cols);
+            //Put the zero or one in the square and print the game
+            if (Module._get_number(g, x, y) == 1 && Module._is_immutable(g, x, y))
+                ctx.drawImage(immutable_one, j, i, width / nb_rows, height / nb_cols);
+            if (Module._get_number(g, x, y) == 1 && !(Module._is_immutable(g, x, y)))
+                ctx.drawImage(one, j, i, width / nb_rows, height / nb_cols);
+            if (Module._get_number(g, x, y) == 0 && Module._is_immutable(g, x, y))
+                ctx.drawImage(immutable_zero, j, i, width / nb_rows, height / nb_cols);
+            if (Module._get_number(g, x, y) == 0 && !(Module._is_immutable(g, x, y)))
+                ctx.drawImage(zero, j, i, width / nb_rows, height / nb_cols);
+            if (Module._has_error(g, x, y)) {
+                // draw a red square if we have error in some square
+                ctx.save();
+                ctx.fillStyle = "rgba(255, 0, 0, .5)";
+                ctx.fillRect(j, i, width / nb_rows, height / nb_cols);
+                ctx.restore();
+            }
+            if (Module._is_over(g)) {
+                ctx.drawImage(win, (width / nb_rows) * win_x, ((height / nb_cols) * win_y), ((width / nb_rows) * win_w), ((height / nb_cols) * win_h));
+            }
+        }
+    }
+    ctx.restore();
 }
 
 function start() {
     console.log("call start routine");
-    var g = Module._new_default();
-    const LIGHTBULB = 1;
-    Module._play_move(g, 0, 0, LIGHTBULB);
-    printGame(g);
-    Module._delete(g);
+    g = Module._new_default();
+    drawCanvas();
 }
-
