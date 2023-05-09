@@ -1,6 +1,28 @@
 Module.onRuntimeInitialized = () => { start(); }
 
+var g;
 var canvas = document.getElementById('mycanvas');
+
+var random = document.getElementById('random');
+var randomsize = document.getElementById('randomsize');
+var undo = document.getElementById('undo');
+var redo = document.getElementById('redo');
+var solve = document.getElementById('solve');
+var restart = document.getElementById('restart');
+var empty = document.getElementById('empty');
+// load  image
+var grille = new Image();
+grille.src = "empty2.png";
+var immutable_zero = new Image();
+immutable_zero.src = "immu_zero.png";
+var immutable_one = new Image();
+immutable_one.src = "immu_one.png";
+var zero = new Image();
+zero.src = "zero.png"
+var one = new Image();
+one.src = "one.png"
+var win = new Image();
+win.src = "gameover.png"
 
 
 function drawCanvas() {
