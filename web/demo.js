@@ -25,6 +25,10 @@ var win = new Image();
 win.src = "gameover.png"
 
 
+
+canvas.addEventListener('click',playMove);
+
+
 function drawCanvas() {
     var ctx = canvas.getContext('2d');
     var width = canvas.width;
@@ -77,6 +81,24 @@ function drawCanvas() {
         }
     }
     ctx.restore();
+}
+
+function playMove(event) {
+    var rect = canvas.getBoundingClientRect();
+    var x = event.clientX - rect.left;
+    var y = event.clientY - rect.top;
+    var nb_rows = Module._nb_rows(g);
+    var nb_cols = Module._nb_cols(g);
+    var row = Math.floor((y / canvas.height) * nb_rows);
+    var col = Math.floor((x / canvas.width) * nb_cols);
+    if (row < nb_rows && col < nb_cols) {
+        if (Module._get_number(g, row, col) == 1) {
+            Module._play_move(g, row, col, 0);
+        } else if (Module._get_number(g, row, col) == 0) {
+            Module._play_move(g, row, col, 1);
+        }
+        drawCanvas();
+    }
 }
 
 function start() {
