@@ -26,13 +26,6 @@ win.src = "gameover.png"
 
 canvas.addEventListener('click',playMove);
 
-// Récupération du bouton "Restart"
-var restartButton = document.getElementById("restart");
-restartButton.addEventListener("click", function () {
-    Module._restart();
-});
-
-
 
 
 function drawCanvas() {
@@ -89,7 +82,18 @@ function drawCanvas() {
     ctx.restore();
 }
 
+// Récupération du bouton "Restart"
+var restartButton = document.getElementById("restart");
+restartButton.addEventListener("click", function () {
+    Module._restart();
+});
 
+canvas.addEventListener('click', restart)
+
+function restart(event){
+    event.preventDefault();// prevent default context menu to appear...
+    console.log("left click at position:", event.offsetX, event.offsetY); 
+}
 
 function playMove(event) {
     event.preventDefault();// prevent default context menu to appear...
