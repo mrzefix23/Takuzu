@@ -82,18 +82,56 @@ function drawCanvas() {
     ctx.restore();
 }
 
+
+//RESTART
 // Récupération du bouton "Restart"
 var restartButton = document.getElementById("restart");
 restartButton.addEventListener("click", function () {
     Module._restart();
 });
-
 canvas.addEventListener('click', restart)
-
 function restart(event){
     event.preventDefault();// prevent default context menu to appear...
-    console.log("left click at position:", event.offsetX, event.offsetY); 
+    console.log("left click at position:", event.offsetX, event.offsetY);  
 }
+
+//UNDO
+//Récupération du bouton "undo"
+var restartButton = document.getElementById("undo");
+restartButton.addEventListener("click", function () {
+    Module._undo();
+});
+canvas.addEventListener('click', undo)
+function undo(event){
+    event.preventDefault();// prevent default context menu to appear...
+    console.log("left click at position:", event.offsetX, event.offsetY);  
+}
+
+//REDO
+//Récupération du bouton "redo"
+var restartButton = document.getElementById("redo");
+restartButton.addEventListener("click", function () {
+    Module._redo();
+});
+canvas.addEventListener('click', redo)
+function redo(event){
+    event.preventDefault();// prevent default context menu to appear...
+    console.log("left click at position:", event.offsetX, event.offsetY);  
+}
+
+//SOLVE
+//Récupération du bouton "solve"
+var restartButton = document.getElementById("solve");
+restartButton.addEventListener("click", function () {
+    Module._solve();
+});
+canvas.addEventListener('click', solve)
+function solve(event){
+    event.preventDefault();// prevent default context menu to appear...
+    console.log("left click at position:", event.offsetX, event.offsetY);  
+}
+
+
 
 function playMove(event) {
     event.preventDefault();// prevent default context menu to appear...
